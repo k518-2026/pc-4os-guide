@@ -29,10 +29,11 @@ python -m src.main -n 1 --push
 python -m src.main -n 1 --category 11
 ```
 
-## 書き溜め済み記事一覧（全 107 本 / 最終更新: 2026-11-30 22:40 JST）
+## 書き溜め済み記事一覧（全 108 本 / 最終更新: 2026-11-30 22:44 JST）
 
 | No. | 17分類カテゴリ | 記事タイトル（Markdown） | 挿絵 | 生成日 |
 | :---: | :--- | :--- | :---: | :---: |
+| #108 | 分類06: 3D・CAD・ものづくり | [【3D/CAD/ものづくり】無料でできる！家具や製品の「簡易的な3Dモデル作成」を Windows/macOS/iOS/Android で比較する実例](content/2026-11-30_art108_3d_cad_modeling_comparison_windows_macos_ios_android.md) | あり | 2026-11-30 |
 | #107 | 分類05: 動画・音声・音楽制作 | [Podcast制作で役立つ「音声編集」の4OS別活用法：ノイズ除去、波形カット、ファイル出力の違いと共通アプリの実例](content/2026-11-30_art107_podcast_audio_editing_comparison_windows_macos_ios_android.md) | あり | 2026-11-30 |
 | #106 | 分類04: 画像・イラスト・デザイン制作 | [AI で自動で背景削除や色調補正をするツール：Windows/macOS/iOS/Androidの4 OS 別機能比較と、PC 制作からスマホ共有への移管実例（第106回）｜Windows・macOS・iOS・Android](content/2026-11-30_art106_ai_image_editing_tools_comparison_across_os.md) | あり | 2026-11-30 |
 | #105 | 分類03: 情報収集・リサーチ・Web利用 | [Web フォーム記入時の「自動入力」機能の OS 間比較：Chrome/Edge/Safari の挙動違いと偽サイト対策｜Windows・macOS・iOS・Android](content/2026-11-28_art105_web_form_filling_across_os_comparison.md) | あり | 2026-11-28 |
