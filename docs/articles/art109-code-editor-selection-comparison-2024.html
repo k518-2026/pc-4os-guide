@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初心者向け「コードエディタ」選定と導入比較：VS Code／Vim／Nova／Acode の OS 別メリット実例｜Windows・macOS・iOS・Android | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#109｜分類07: プログラミング・ソフトウェア開発</span> <small style="color:#64748b;margin-left:0.5rem;">2026-11-30</small></p>
+      <img class="eyecatch" src="../images/2026-11-30_art109_code_editor_selection_comparison_2024.png" alt="初心者向け「コードエディタ」選定と導入比較：VS Code／Vim／Nova／Acode の OS 別メリット実例｜Windows・macOS・iOS・Android">
+      <h1>初心者向け「コードエディタ」選定と導入比較：VS Code／Vim／Nova／Acode の OS 別メリット実例｜Windows・macOS・iOS・Android</h1>
+<p>「プログラミングを始めたいけれど、どのツールを使えばいいのかわからない」「自分の持っているデバイスで、一番快適にコードが書ける環境はどれ？」</p>
+<p>そんな悩みを持つ初心者の多くは、最初の一歩である「エディタ選び」でつまずいてしまいます。開発環境の構築は、料理でいえば「包丁やコンロを選ぶこと」と同じくらい重要です。</p>
+<p>この記事では、世界中で最も利用されている <strong>Visual Studio Code (VS Code)</strong> を軸に、<strong>Vim</strong>、<strong>Nova</strong>、そしてモバイル向けの <strong>Acode</strong> まで、4つのOS（Windows, macOS, iOS, Android）ごとの最適な使い分けと導入手順を徹底解説します。この記事を読み終える頃には、あなたの手元にあるデバイスで最高の開発環境を構築する準備が整っているはずです。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">OS</th>
+<th style="text-align: left;">推奨エディタ</th>
+<th style="text-align: left;">特徴・メリット</th>
+<th style="text-align: left;">向いている用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows</strong></td>
+<td style="text-align: left;">VS Code</td>
+<td style="text-align: left;">高い拡張性、PowerShellとの親和性</td>
+<td style="text-align: left;">Web開発、Python、業務自動化</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS</strong></td>
+<td style="text-align: left;">VS Code / Vim</td>
+<td style="text-align: left;">Apple Silicon最適化、軽量・高速操作</td>
+<td style="text-align: left;">アプリ開発、システム構築、プロ志向</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>iOS</strong></td>
+<td style="text-align: left;">GitHub Codespaces</td>
+<td style="text-align: left;">ブラウザ完結、iCloud連携</td>
+<td style="text-align: left;">外出先でのデバッグ、コード確認</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android</strong></td>
+<td style="text-align: left;">Acode / Web版</td>
+<td style="text-align: left;">自由なUI、モバイル特化の軽量性</td>
+<td style="text-align: left;">スニペット作成、モバイル学習</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windows環境では、Microsoft純正の強力なエコシステムを活かした開発が可能です。</p>
+<h3>推奨エディタ：Visual Studio Code (Microsoft)</h3>
+<p><strong>【導入手順】</strong><br />
+1. <strong>インストール</strong>: Microsoft Storeを開き、「Visual Studio Code」と検索してインストールします。<br />
+2. <strong>拡張機能の追加</strong>: 左サイドバーの「拡張機能（Extensions）」アイコンをクリックし、<code>Python</code> や <code>JavaScript</code> といった言語別拡張機能を検索して「Install」を押します。<br />
+3. <strong>コマンドパレットの活用</strong>: <code>Ctrl + Shift + P</code> を押すとコマンドパレットが開きます。ここで「Settings」と入力すれば、GUIを開かずに素早く設定変更が可能です。</p>
+<p><strong>【OS 特有のメリット】</strong><br />
+- <strong>ターミナル統合</strong>: Windows Terminalとの連携により、PowerShellやCommand Promptをエディタ内でシームレスに操作できます。<br />
+- <strong>標準スクリプト実行</strong>: PowerShellが標準搭載されているため、複雑な環境構築なしでスクリプトを実行可能です。<br />
+- <strong>GUIツールとの併用</strong>: 「GitHub Desktop」を併用することで、Gitのコミットやプッシュを視覚的に行えます。</p>
+<p><strong>【制限事項・注意点】</strong><br />
+- 大規模なプロジェクトではメモリ消費量が増える傾向があります。<br />
+- Vimのキーバインドはデフォルトでは無効です。<code>settings.json</code> を編集して「Vim拡張機能」を導入する必要があります。</p>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>macOSでは、ハードウェアとの親和性と、「軽量さ」を求めるならVimという選択肢も有力です。</p>
+<h3>推奨エディタ A: Visual Studio Code (Apple Silicon対応)</h3>
+<p><strong>【導入手順】</strong><br />
+1. <strong>インストール</strong>: 公式サイトからApple Silicon（M1/M2/M3）用インストーラーをダウンロードして実行します。<br />
+2. <strong>プロジェクトの読み込み</strong>: Finderでフォルダを選択し、VS Codeへドラッグ＆ドロップするだけで一括展開されます。<br />
+3. <strong>監視</strong>: 「アクティビティモニタ」を開き、メモリ使用量が安定しているか確認しながら作業しましょう。</p>
+<p><strong>【OS 特有のメリット】</strong><br />
+- <strong>省電力性能</strong>: Apple Siliconへの最適化により、バッテリー消費を抑えつつ高速な動作を実現します。<br />
+- <strong>Spotlight連携</strong>: <code>Cmd + Space</code> で「Visual Studio Code」と打つだけで瞬時に起動できます。</p>
+<h3>推奨エディタ B: Vim (Homebrew経由)</h3>
+<p><strong>【導入手順】</strong><br />
+1. <strong>インストール</strong>: ターミナルを開き、<code>brew install vim</code> を実行します（最新版を確保するため）。<br />
+2. <strong>起動</strong>: 標準のターミナルから <code>vim ファイル名</code> と入力して操作を開始します。</p>
+<p><strong>【OS 特有のメリット】</strong><br />
+- <strong>超軽量動作</strong>: メモリ消費が極めて少なく、バックグラウンドでの長時間稼働に適しています。<br />
+- <strong>Zshとの親和性</strong>: macOS標準のシェル（Zsh）と非常に相性が良く、プロフェッショナルな操作感を提供します。</p>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>モバイル端末では「アプリをインストールする」ことよりも、「クラウド環境へアクセスする」考え方が重要です。</p>
+<h3>推奨エディタ A: GitHub Codespaces (Webブラウザ経由)</h3>
+<p><strong>【導入手順】</strong><br />
+1. <strong>アクセス</strong>: Safariで <code>github.dev</code> にアクセスし、GitHubアカウントでログインします。<br />
+2. <strong>プロジェクト選択</strong>: リポジトリを選択し「New Project」を作成すると、ブラウザ内にVS Codeの完全な操作環境が現れます。</p>
+<p><strong>【OS 特有のメリット】</strong><br />
+- <strong>アプリ不要</strong>: ストレージを圧迫せず、最新のエディタ機能をどこでも利用できます。<br />
+- <strong>iCloud連携</strong>: プロジェクトをクラウド上で管理するため、デバイス間の同期がスムーズです。</p>
+<h3>推奨エディタ B: Acode (App Store)</h3>
+<p><strong>【導入手順】</strong><br />
+1. <strong>インストール</strong>: App Storeから「Acode」をダウンロードします。<br />
+2. <strong>初期設定</strong>: 「Get Started」からプロジェクトを作成し、「Themes」タブで好みの配色に変更します。</p>
+<p><strong>【OS 特有のメリット】</strong><br />
+- <strong>省メモリ</strong>: iOSの厳しいリソース制限の中でも高速に動作します。<br />
+- <strong>ショートカット連携</strong>: Siri Shortcutsと組み合わせることで、コードをテキストファイルとして素早く共有可能です。</p>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>Androidでは自由度が高いため、ブラウザベースとネイティブアプリの両面からアプローチします。</p>
+<h3>推奨エディタ A: VS Code (Webブラウザ経由)</h3>
+<p><strong>【導入手順】</strong><br />
+1. <strong>アクセス</strong>: Chromeで <code>github.dev</code> にアクセスし、リポジトリを選択してコーディングを開始します。<br />
+2. <strong>補足</strong>: より高度な操作（Remote SSH等）を行う場合は「Termux」アプリとの連携が必要ですが、標準機能のみでは制限があるため注意が必要です。</p>
+<h3>推奨エディタ B: Acode (Play Store)</h3>
+<p><strong>【導入手順】</strong><br />
+1. <strong>インストール</strong>: Google Playから「Acode」をインストールします。<br />
+2. <strong>設定</strong>: 「Themes」と「Plugins」から言語ハイライトを追加し、自分好みの環境にカスタマイズします。</p>
+<p><strong>【OS 特有のメリット】</strong><br />
+- <strong>Gboard最適化</strong>: Android標準キーボードとの互換性が高く、スムーズな入力が可能です。<br />
+- <strong>長時間セッション</strong>: バッテリー消費を抑えつつ、移動中などの隙間時間に開発を継続できます。</p>
+<hr />
+<h2>よくあるトラブルと解決チェックリスト</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">トラブル内容</th>
+<th style="text-align: left;">原因の可能性</th>
+<th style="text-align: left;">推奨される解決策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>拡張機能がインストールできない</strong> (Win)</td>
+<td style="text-align: left;">Storeキャッシュエラー / ネットワーク制限</td>
+<td style="text-align: left;">「アプリ＆フィーチャー」で一度アンインストールし、公式サイトから再インストールする。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>「Ctrl + S」が保存されない</strong> (Win)</td>
+<td style="text-align: left;">キーバインドの競合・日本語配列問題</td>
+<td style="text-align: left;"><code>settings.json</code> で <code>"editor.quickSuggestions": true</code> を確認し、必要なら <code>keybindings.json</code> を編集。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VS Code が「応答なし」になる</strong> (Mac)</td>
+<td style="text-align: left;">アーキテクチャ不整合 / キャッシュ破損</td>
+<td style="text-align: left;"><code>~/Library/Application Support/Code/User/globalStorage</code> 内のキャッシュを削除して再起動。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vimでコマンドが反映されない</strong> (Mac)</td>
+<td style="text-align: left;"><code>.vimrc</code> の記述ミス / パス不整合</td>
+<td style="text-align: left;">ターミナルで <code>:set runtimepath?</code> を実行し、パスを確認・再定義する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>保存ボタンが反応しない</strong> (iOS)</td>
+<td style="text-align: left;">iCloud同期エラー / キャッシュ破損</td>
+<td style="text-align: left;">設定で「Auto Save」をオフにし、「Export Project」でZIPとして書き出し、後日復元。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SafariでCodespacesが表示されない</strong> (iOS)</td>
+<td style="text-align: left;">WebAssembly未対応 / ネットワーク制限</td>
+<td style="text-align: left;">iOSを最新版へ更新するか、モバイルデータ通信に切り替えて再試行。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>プログラミングの学習において、最も大切なのは「挫折せずにコードを書き続けること」です。そのためには、自分の手に馴染む道具を選ぶことが不可欠です。</p>
+<p>今回紹介した4つのエディタは、どれも強力ですが、<strong>「基本はVS Codeで学び、モバイルではCodespacesやAcodeで隙間時間に確認する」</strong>というハイブリッドな運用が最も効率的です。</p>
+<p>さらに快適な開発体験を目指すなら、以下の周辺機器・ツールの導入も検討してみてください。<br />
+- <strong>メカニカルキーボード</strong>: 打鍵感のフィードバックにより、長時間のコーディングでも疲れにくく、正確な入力が可能になります。<br />
+- <strong>ウルトラワイドモニター</strong>: コードとブラウザ（プレビュー）を同時に表示でき、視線の移動を最小限に抑えられます。<br />
+- <strong>技術書とVPS・クラウド</strong>: 基礎を固めるための書籍に加え、自分のコードを動かすためのVPSやクラウド環境を用意することで、学習のスピードは飛躍的に向上します。</p>
+<p>あなたのOSに合わせて最適なエディタを選び、今日から新しい開発体験をスタートさせましょう！</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows / macOS]</strong> <a href="https://docs.github.com/ja/codespaces/the-githubdev-web-based-editor">GitHubからの Web 用 VS Code の使用 (github.dev) - GitHubドキュメント</a></li>
+<li><strong>[共通]</strong> <a href="https://docs.github.com/ja/repositories/working-with-files/managing-files/editing-files">GitHub上でファイルを編集する - GitHubドキュメント</a></li>
+<li><strong>[iOS / Android]</strong> <a href="https://docs.github.com/ja/get-started/using-github/github-mobile">GitHub Mobile 公式ガイド - GitHubドキュメント</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>
