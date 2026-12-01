@@ -61,5 +61,12 @@
     "title": "CSV文字化け（UTF-8/Shift_JIS）の確実な直し方と実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art09_csv_encoding_mojibake_fix.md",
     "posted_at": "2026-12-01T12:07:09.546295+09:00"
+  },
+  {
+    "article_id": "art10-storage-cleanup-disk-usage",
+    "article_num": 10,
+    "title": "ストレージ容量不足の原因特定と安全な空き容量確保の実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art10_storage_cleanup_disk_usage.md",
+    "posted_at": "2026-12-02T08:05:47.418271+09:00"
   }
 ]
