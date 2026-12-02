@@ -68,5 +68,12 @@
     "title": "ストレージ容量不足の原因特定と安全な空き容量確保の実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art10_storage_cleanup_disk_usage.md",
     "posted_at": "2026-12-02T01:00:58.274936+09:00"
+  },
+  {
+    "article_id": "art11-lan-smb-file-sharing",
+    "article_num": 11,
+    "title": "自宅LANの共有フォルダ・NAS（SMB）接続とエラー解決の実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art11_lan_smb_file_sharing.md",
+    "posted_at": "2026-12-02T22:52:18.827872+09:00"
   }
 ]
