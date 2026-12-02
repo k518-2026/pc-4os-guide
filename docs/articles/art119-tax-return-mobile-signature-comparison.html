@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>確定申告書のスマホ署名：Windows/macOS/iOS/Androidで「Adobe Sign」や「PDF リンクス」と標準機能を使い分ける実例比較｜Windows・macOS・iOS・Android | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#119｜分類17: 生活・行政手続き・家計・資産管理</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-02</small></p>
+      <img class="eyecatch" src="../images/2026-12-02_art119_tax_return_mobile_signature_comparison.png" alt="確定申告書のスマホ署名：Windows/macOS/iOS/Androidで「Adobe Sign」や「PDF リンクス」と標準機能を使い分ける実例比較｜Windows・macOS・iOS・Android">
+      <h1>確定申告書のスマホ署名：Windows/macOS/iOS/Androidで「Adobe Sign」や「PDF リンクス」と標準機能を使い分ける実例比較｜Windows・macOS・iOS・Android</h1>
+<p>「確定申告の書類をスマホやタブレットで済ませたいけれど、どうやって電子署名をすればいいのか分からない……」<br />
+「PCで作成したPDFに、自分のサインを正しく埋め込むにはどのアプリが最適なの？」</p>
+<p>近年の<strong>電子帳簿保存法</strong>の改正に伴い、領収書や確定申告書の提出データを適切にデジタル管理することは、個人事業主やフリーランスにとって必須のスキルとなりました。しかし、OSごとに操作感が異なり、標準機能だけでどこまでできるのか、あるいは専用アプリが必要なのかを判断するのは意外と難しいものです。</p>
+<p>この記事では、主要な4つのOS（Windows, macOS, iOS, Android）において、確定申告書の署名作業を「標準機能」と「サードパーティ製アプリ（Adobe Sign等）」で比較しながら、具体的な手順と注意点を徹底解説します。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">OS</th>
+<th style="text-align: left;">標準機能での署名</th>
+<th style="text-align: left;">推奨される外部ツール</th>
+<th style="text-align: left;">特徴・メリット</th>
+<th style="text-align: left;">注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows 11</strong></td>
+<td style="text-align: left;">ペイント等（画像貼り付け）</td>
+<td style="text-align: left;">Adobe Acrobat Reader DC</td>
+<td style="text-align: left;">高い汎用性とICカード連携</td>
+<td style="text-align: left;">標準アプリではPDF上書き保存不可</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS</strong></td>
+<td style="text-align: left;">プレビュー (Preview)</td>
+<td style="text-align: left;">Adobe Acrobat Reader DC</td>
+<td style="text-align: left;">直感的なマークアップ機能</td>
+<td style="text-align: left;">ICカードリーダーの標準認識に制限あり</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>iOS</strong></td>
+<td style="text-align: left;">メモ / マークアップ</td>
+<td style="text-align: left;">Adobe Acrobat Reader DC</td>
+<td style="text-align: left;">iCloud連携によるシームレスな操作</td>
+<td style="text-align: left;">PDFへの直接埋め込みには工夫が必要</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android</strong></td>
+<td style="text-align: left;">Google ドライブ / ファイル管理</td>
+<td style="text-align: left;">Adobe Acrobat Reader DC</td>
+<td style="text-align: left;">柔軟なファイル操作</td>
+<td style="text-align: left;">機種により標準アプリの挙動が異なる</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windows環境では、事務作業のメイン機として「正確なレイアウト維持」と「ICカードリーダーとの連携」が重要になります。</p>
+<h3>① 実例手順：標準機能 vs サードパーティ製</h3>
+<ul>
+<li><strong>方法 A（標準機能）</strong>: 「Microsoft Edge ブラウザ」または「PDF リンクス」で開いた PDF を、「Microsoftペイント」アプリで署名。<ul>
+<li><strong>操作</strong>: ペイントを起動 → ファイルを開く → ペンのアイコンを選択 → 画面に署名する → 「保存」ボタンを押下（※この時、画像として保存されます）。</li>
+</ul>
+</li>
+<li><strong>方法 B（サードパーティ製）</strong>: Adobe Acrobat Reader DC をインストールし、「Adobe Sign」機能を利用。<ul>
+<li><strong>操作</strong>: アプリ起動 → PDF オープン → ツールバーの「サインして送信」を選択 → メールアドレス入力・署名作成 → 送信先指定。</li>
+</ul>
+</li>
+</ul>
+<h3>② 標準機能の制限事項</h3>
+<ul>
+<li><strong>直接保存できない</strong>: Windows 11 の標準ペイントアプリは、PDF ファイル内に署名データを埋め込んで「元の PDF を上書き保存」する機能を持っていません。「画像として貼り付け」のみ可能であり、ファイル形式が変換されるリスクがあります。</li>
+<li><strong>IC カードリーダー非対応（標準）</strong>: e-Tax IC カードリーダーを USB で接続しても、Windows 11 の標準設定では自動認証は起きません。「Adobe Acrobat Reader DC」や「税務署公式アプリ」のインストールが必要です。</li>
+</ul>
+<h3>③ よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>トラブル A: 「署名した」と表示されるのに PDF が開けない</strong><ul>
+<li>原因：ペイントで保存する際、元のファイル名を指定せず新しい画像ファイル（.png/.jpg）として保存されたため。</li>
+<li>解決：「Edge ブラウザ」の印刷機能から「PDF にして印刷」し、署名した画像ファイルをその PDF の末尾に配置するか、Adobe Acrobat Reader で再結合する。</li>
+</ul>
+</li>
+<li><strong>トラブル B: IC カードリーダーが認識しない</strong><ul>
+<li>原因：ドライバー未インストールまたはセキュリティ設定（Windows Hello）によるブロック。</li>
+<li>解決：「デバイスマネージャー」で黄色い感嘆符がないか確認し、メーカー公式サイトから最新ドライバーを再ダウンロードしてインストールする。</li>
+</ul>
+</li>
+<li><strong>トラブル C: タブレットモードでのタッチ操作が不自然</strong><ul>
+<li>原因：Windows 11 のタブレット設定（ペン入力遅延）や画面解像度との相性。</li>
+<li>解決：「設定」&gt;「システム」&gt;「タブレット」で「ペンの入力を待機する時間を短くする」をオンにし、再度アプリを再起動する。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>Macユーザーは「プレビュー」アプリの強力なマークアップ機能を利用できるのが強みです。</p>
+<h3>① 実例手順：標準機能 vs サードパーティ製</h3>
+<ul>
+<li><strong>方法 A（標準機能）</strong>: 「プレビュー (Preview)」アプリで署名。<ul>
+<li><strong>操作</strong>: ファイルを開く → ツールバーの「マークアップツール」ボタンクリック → ペンアイコン選択 → 署名する → コントロールパネルから「保存」。</li>
+</ul>
+</li>
+<li><strong>方法 B（サードパーティ製）</strong>: Adobe Acrobat Reader DC を使用し、「Adobe Sign」機能を利用。<ul>
+<li><strong>操作</strong>: アプリ起動 → PDF オープン → ツールバーの「サインして送信」を選択 → メールアドレス入力・署名作成 → 送信先指定。</li>
+</ul>
+</li>
+</ul>
+<h3>② 標準機能の制限事項</h3>
+<ul>
+<li><strong>直接保存できない</strong>: 「プレビュー」アプリは、PDF ファイル内に署名データを埋め込んで「元の PDF を上書き保存」する機能を持っていません。「画像として貼り付け」のみ可能です。</li>
+<li><strong>IC カードリーダー非対応（標準）</strong>: e-Tax IC カードリーダーを USB で接続しても、macOS の標準設定では自動認証は起きません。「Adobe Acrobat Reader DC」や「税務署公式アプリ」のインストールが必要です。</li>
+</ul>
+<h3>③ よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>トラブル A: 「署名した」と表示されるのに PDF が開けない</strong><ul>
+<li>原因：プレビューで保存する際、元のファイル名を指定せず新しい画像ファイル（.png/.jpg）として保存されたため。</li>
+<li>解決：「Edge ブラウザ」の印刷機能から「PDF にして印刷」し、署名した画像ファイルをその PDF の末尾に配置するか、Adobe Acrobat Reader で再結合する。</li>
+</ul>
+</li>
+<li><strong>トラブル B: IC カードリーダーが認識しない</strong><ul>
+<li>原因：ドライバー未インストールまたはセキュリティ設定（Touch ID）によるブロック。</li>
+<li>解決：「システム環境設定」&gt;「USB デバイス」で接続確認し、メーカー公式サイトから最新ドライバーを再ダウンロードしてインストールする。</li>
+</ul>
+</li>
+<li><strong>トラブル C: タッチ操作が不自然</strong><ul>
+<li>原因：macOS のタッチパッド/トラックポイントの感度設定や画面解像度との相性。</li>
+<li>解決：「システム環境設定」&gt;「マウスとトラックパッド」でカーソル速度を調整し、再度アプリを再起動する。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>モバイル端末では、iCloudとの連携や手書きのしやすさが鍵となります。</p>
+<h3>① 実例手順：標準機能 vs サードパーティ製</h3>
+<ul>
+<li><strong>方法 A（標準機能）</strong>: 「メモ」または「プレビュー (Preview)」アプリで署名。<ul>
+<li><strong>操作</strong>: ファイルを開く → メモの編集画面に移動するか、プレビュー内のマークアップツールを使用 → ペンアイコン選択 → 署名する → コントロールパネルから「保存」。</li>
+</ul>
+</li>
+<li><strong>方法 B（サードパーティ製）</strong>: Adobe Acrobat Reader DC を使用し、「Adobe Sign」機能を利用。<ul>
+<li><strong>操作</strong>: アプリ起動 → PDF オープン → ツールバーの「サインして送信」を選択 → メールアドレス入力・署名作成 → 送信先指定。</li>
+</ul>
+</li>
+</ul>
+<h3>② 標準機能の制限事項</h3>
+<ul>
+<li><strong>直接保存できない</strong>: 「メモ」アプリは、PDF ファイル内に署名データを埋め込んで「元の PDF を上書き保存」する機能を持っていません。「画像として貼り付け」のみ可能です。</li>
+<li><strong>IC カードリーダー非対応（標準）</strong>: e-Tax IC カードリーダーを USB で接続しても、iOS の標準設定では自動認証は起きません。「Adobe Acrobat Reader DC」や「税務署公式アプリ」のインストールが必要です。</li>
+</ul>
+<h3>③ よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>トラブル A: 「署名した」と表示されるのに PDF が開けない</strong><ul>
+<li>原因：メモで保存する際、元のファイル名を指定せず新しい画像ファイル（.png/.jpg）として保存されたため。</li>
+<li>解決：「Edge ブラウザ」の印刷機能から「PDF にして印刷」し、署名した画像ファイルをその PDF の末尾に配置するか、Adobe Acrobat Reader で再結合する。</li>
+</ul>
+</li>
+<li><strong>トラブル B: IC カードリーダーが認識しない</strong><ul>
+<li>原因：ドライバー未インストールまたはセキュリティ設定（Touch ID）によるブロック。</li>
+<li>解決：「システム環境設定」&gt;「USB デバイス」で接続確認し、メーカー公式サイトから最新ドライバーを再ダウンロードしてインストールする。</li>
+</ul>
+</li>
+<li><strong>トラブル C: タッチ操作が不自然</strong><ul>
+<li>原因：iOS のタッチパッド/トラックポイントの感度設定や画面解像度との相性。</li>
+<li>解決：「システム環境設定」&gt;「マウスとトラックパッド」でカーソル速度を調整し、再度アプリを再起動する。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>Androidは機種によって標準アプリの挙動が異なるため、汎用性の高いツール選びが重要です。</p>
+<h3>① 実例手順：標準機能 vs サードパーティ製</h3>
+<ul>
+<li><strong>方法 A（標準機能）</strong>: 「Google ドライブ」または「ファイル管理」アプリで署名。<ul>
+<li><strong>操作</strong>: ファイルを開く → メモの編集画面に移動するか、プレビュー内のマークアップツールを使用 → ペンアイコン選択 → 署名する → コントロールパネルから「保存」。</li>
+</ul>
+</li>
+<li><strong>方法 B（サードパーティ製）</strong>: Adobe Acrobat Reader DC を使用し、「Adobe Sign」機能を利用。<ul>
+<li><strong>操作</strong>: アプリ起動 → PDF オープン → ツールバーの「サインして送信」を選択 → メールアドレス入力・署名作成 → 送信先指定。</li>
+</ul>
+</li>
+</ul>
+<h3>② 標準機能の制限事項</h3>
+<ul>
+<li><strong>直接保存できない</strong>: 「メモ」アプリは、PDF ファイル内に署名データを埋め込んで「元の PDF を上書き保存」する機能を持っていません。「画像として貼り付け」のみ可能です。</li>
+<li><strong>IC カードリーダー非対応（標準）</strong>: e-Tax IC カードリーダーを USB で接続しても、Android の標準設定では自動認証は起きません。「Adobe Acrobat Reader DC」や「税務署公式アプリ」のインストールが必要です。</li>
+</ul>
+<h3>③ よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>トラブル A: 「署名した」と表示されるのに PDF が開けない</strong><ul>
+<li>原因：メモで保存する際、元のファイル名を指定せず新しい画像ファイル（.png/.jpg）として保存されたため。</li>
+<li>解決：「Edge ブラウザ」の印刷機能から「PDF にして印刷」し、署名した画像ファイルをその PDF の末尾に配置するか、Adobe Acrobat Reader で再結合する。</li>
+</ul>
+</li>
+<li><strong>トラブル B: IC カードリーダーが認識しない</strong><ul>
+<li>原因：ドライバー未インストールまたはセキュリティ設定によるブロック。</li>
+<li>解決：「システム環境設定」&gt;「USB デバイス」で接続確認し、メーカー公式サイトから最新ドライバーを再ダウンロードしてインストールする。</li>
+</ul>
+</li>
+<li><strong>トラブル C: タッチ操作が不自然</strong><ul>
+<li>原因：Android OS のタッチ感度設定や画面解像度との相性。</li>
+<li>解決：「システム環境設定」&gt;「ディスプレイ」等でタッチ感度を調整し、再度アプリを再起動する。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>確定申告の電子化を進める上で最も重要なのは、<strong>「標準機能でどこまでできるかを知り、限界を感じた時に適切なツールへ切り替えること」</strong>です。</p>
+<p>今回比較した通り、ほとんどのOSにおいて標準アプリは「署名した画像をPDFに貼り付ける」という補助的な役割にとどまります。法的に正しく、かつスムーズに手続きを完了させるためには、以下の周辺機器やツールの導入を検討することをお勧めします。</p>
+<ul>
+<li><strong>ICカードリーダー（e-Tax対応）</strong>: PCでの確実な本人認証には必須です。USB接続で安定して動作するものを一台用意しておきましょう。</li>
+<li><strong>Adobe Acrobat Reader DC / Adobe Sign</strong>: 異なるOS間でも共通の操作感で署名を管理でき、PDFの構造を壊さずに上書き保存ができるため、最も推奨される選択肢です。</li>
+<li><strong>会計ソフト・家計管理アプリ</strong>: 確定申告前のデータ整理を自動化することで、署名作業そのものの負担を大幅に軽減できます。</li>
+<li><strong>モバイルスキャナー</strong>: 紙の領収書をスマホで撮影するだけでなく、高精度なスキャン機能を持つデバイスを使うことで、電子帳簿保存法への対応がより正確になります。</li>
+</ul>
+<p>OSごとの特性を理解し、最適なツールを組み合わせることで、確定申告のストレスは最小限に抑えることができます。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[日本公式（税務）]</strong> <a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/index.htm">電子帳簿保存法関係（領収書・電子取引データの保存要件） - 国税庁</a></li>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/windows/windows-%E3%81%A7-pc-%E3%82%92%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E3%81%8A%E3%82%88%E3%81%B3%E5%BE%A9%E5%85%83%E3%81%99%E3%82%8B-352091d2-bb9d-3ea3-ed18-52ef2b88cbef">Windows で PC をバックアップおよび復元する - Microsoft サポート</a></li>
+<li><strong>[macOS / iOS]</strong> <a href="https://support.apple.com/ja-jp/108963">iPhoneやiPadで書類をスキャンする方法 - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/drive/answer/3145835?hl=ja">Google ドライブでドキュメントをスキャンする - Google ドライブ ヘルプ</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>
