@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python(Pandas・Jupyter Lab) で Excel や Google スプレッドシートより高機能なデータ分析をする方法｜Windows・macOS・iOS・Android | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#111｜分類09: データ分析・科学計算・AI活用</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-02</small></p>
+      <img class="eyecatch" src="../images/2026-12-02_art111_pandas_analysis_on_device_across_win_mac_ios_android.png" alt="Python(Pandas・Jupyter Lab) で Excel や Google スプレッドシートより高機能なデータ分析をする方法｜Windows・macOS・iOS・Android">
+      <h1>Python(Pandas・Jupyter Lab) で Excel や Google スプレッドシートより高機能なデータ分析をする方法｜Windows・macOS・iOS・Android</h1>
+<p>「Excelでデータ分析をしているけれど、行数が多すぎて動作が重い」「複雑な統計処理や機械学習を組み込みたいけれど、関数だけでは限界がある」……そんな悩みを感じたことはありませんか？</p>
+<p>特に数万件を超える大規模データの処理や、高度な可視化、予測モデルの構築を行う場合、ExcelやGoogleスプレッドシートの標準機能だけでは制約が多く、作業効率が著しく低下することがあります。</p>
+<p>この記事では、データ分析のデファクトスタンダードである<strong>Python（Pandasライブラリ）</strong>と、インタラクティブな実行環境である<strong>Jupyter Lab</strong>を活用した次世代の分析手法を解説します。Windows、macOSといったPC環境から、iPhoneやAndroidでのモバイル活用まで、4つのOSにおける具体的な構築手順とワークフローを徹底比較します。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">特徴</th>
+<th style="text-align: left;">Windows 11</th>
+<th style="text-align: left;">macOS</th>
+<th style="text-align: left;">iOS (iPhone/iPad)</th>
+<th style="text-align: left;">Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>推奨ツール</strong></td>
+<td style="text-align: left;">VS Code + Anaconda</td>
+<td style="text-align: left;">VS Code + Homebrew</td>
+<td style="text-align: left;">Kaggle / Google Colab</td>
+<td style="text-align: left;">Pydroid 3 / Termux</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主な用途</strong></td>
+<td style="text-align: left;">大規模データ・GPU解析</td>
+<td style="text-align: left;">クリーンな開発・研究</td>
+<td style="text-align: left;">簡易確認・モバイル閲覧</td>
+<td style="text-align: left;">モバイルでのコード実行</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>標準機能の制限</strong></td>
+<td style="text-align: left;">Python自体は非同梱</td>
+<td style="text-align: left;">Python同梱（ライブラリ別）</td>
+<td style="text-align: left;">標準でPython実行不可</td>
+<td style="text-align: left;">標準でPython実行不可</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>得意分野</strong></td>
+<td style="text-align: left;">高速計算・AI学習</td>
+<td style="text-align: left;">マルチメディア・開発</td>
+<td style="text-align: left;">クラウド連携・確認</td>
+<td style="text-align: left;">現場での簡易スクリプト</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windows環境は、強力なハードウェア性能を活かした「本格的なデータサイエンス」の拠点です。</p>
+<h3>推奨ツール</h3>
+<ul>
+<li><strong>Visual Studio Code (VS Code)</strong>: Microsoft Storeから入手可能な高機能エディタ。</li>
+<li><strong>Anaconda Distribution</strong>: PythonおよびPandasを含む主要ライブラリをまとめて管理できる環境。</li>
+</ul>
+<h3>実例手順</h3>
+<ol>
+<li><strong>環境構築</strong>: Microsoft Storeから「Visual Studio Code」をインストールし、拡張機能マーケットプレイスから「Python Extension」を追加します。または、公式サイトから「Anaconda」をインストールして「Anaconda Prompt」を使用します。</li>
+<li><strong>データ読み込み</strong>: エクスプローラーで<code>.csv</code>ファイルを選択し、VS Codeの「Open with Python Interactive Window」機能を利用します。</li>
+<li><strong>分析実行</strong>: Jupyter Notebook（.ipynb）を作成し、以下のコードを入力してセルを実行します。<br />
+<code>python
+    import pandas as pd
+    df = pd.read_csv('data.csv')
+    print(df.describe()) # 基本統計量の表示</code></li>
+</ol>
+<h3>標準機能の制限事項</h3>
+<p>Windows 11の設定アプリ内にPythonインタプリターは含まれていません。必ずAnacondaや公式サイトから個別にインストールする必要があります。また、Jupyter Labを単体で動かすにはブラウザ経由が必要ですが、VS Code内での統合環境を利用するのが現在の主流です。</p>
+<h3>よくあるトラブルと解決チェックリスト</h3>
+<ul>
+<li><strong>「ModuleNotFoundError: No module named 'pandas'」エラー</strong><ul>
+<li>原因：Python環境にPandasがインストールされていない。</li>
+<li>解決：Anaconda PromptまたはPowerShellで <code>pip install pandas jupyterlab</code> を実行してください。</li>
+</ul>
+</li>
+<li><strong>CSVファイルの文字コードエラー (UTF-8/BOM)</strong><ul>
+<li>原因：Excelで保存したCSVがBOM付きで、Pythonが正しく認識できない。</li>
+<li>解決：<code>pd.read_csv('data.csv', encoding='utf-8-sig')</code> と指定することで解決します。</li>
+</ul>
+</li>
+<li><strong>GPUアクセラレーションの活用失敗</strong><ul>
+<li>原因：CUDAドライバー未インストールまたはGPU非対応。</li>
+<li>解決：NVIDIA公式サイトから最新ドライバを導入し、PyTorch等をCUDAバージョン指定で再インストールしてください。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>Apple Silicon（M1/M2/M3）への最適化が進んでおり、非常にスムーズな開発体験が得られます。</p>
+<h3>推奨ツール</h3>
+<ul>
+<li><strong>Homebrew</strong>: macOS用パッケージ管理ツール。</li>
+<li><strong>Visual Studio Code / JupyterLab</strong>: ブラウザベースの実行環境。</li>
+</ul>
+<h3>実例手順</h3>
+<ol>
+<li><strong>環境構築</strong>: Terminalを開き、<code>brew install python</code> を実行して最新のPythonを導入します。Apple Siliconネイティブ対応により高速な動作が可能です。</li>
+<li><strong>データ読み込み</strong>: FinderからCSVファイルをVS Codeへドラッグ＆ドロップ。Numbersで作成したCSVは標準でUTF-8エンコードされるため、そのまま読み込めることが多いです（※列名の空白に注意）。</li>
+<li><strong>分析実行</strong>: VS Code上でJupyter拡張機能を使い、<code>pandas</code>を用いてデータフレームを操作します。</li>
+</ol>
+<h3>標準機能の制限事項</h3>
+<p>macOSシステム標準の「ターミナル」にはPython自体は入っていますが、Pandasなどの外部ライブラリは含まれていません。また、Apple Siliconでは一部の旧版CUDA GPUアクセラレーションと互換性が異なる場合があるため注意が必要です。</p>
+<h3>よくあるトラブルと解決チェックリスト</h3>
+<ul>
+<li><strong>「Command not found: python」エラー</strong><ul>
+<li>原因：Homebrewのパスが通っていない、またはシステムPythonとの競合。</li>
+<li>解決：<code>python3 -m venv myenv</code> で仮想環境を作成し、その中で作業することを公式に推奨します。</li>
+</ul>
+</li>
+<li><strong>JupyterLab ブラウザ表示時のレンダリングエラー</strong><ul>
+<li>原因：Safari等とJupyterカーネルの通信不備。</li>
+<li>解決：VS Code内の統合ターミナルを使用するか、Chrome/Firefoxで <code>localhost:8888</code> にアクセスしてください。</li>
+</ul>
+</li>
+<li><strong>外付け NVMe SSD のマウントと読み込み</strong><ul>
+<li>原因：Thunderbolt接続等の特殊なパス認識エラー。</li>
+<li>解決：macOSでは標準的に <code>/Volumes/...</code> パスで認識されます。ネットワーク共有(SMB)は不安定なため、ローカルパスへのコピーを推奨します。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>モバイル端末では「分析の実行」よりも「結果の確認」や「簡易的なデータ整形」に特化したワークフローが適しています。</p>
+<h3>推奨ツール</h3>
+<ul>
+<li><strong>Microsoft Excel App / Google スプレッドシート</strong>: データ入力・編集用。</li>
+<li><strong>Kaggle Kernels / Google Colab (ブラウザ経由)</strong>: クラウドベースのJupyter環境。</li>
+</ul>
+<h3>実例手順</h3>
+<ol>
+<li><strong>データ準備</strong>: iPhone/iPad上のExcelアプリやGoogleスプレッドシートでデータを編集し、CSVとして書き出します。</li>
+<li><strong>分析実行環境</strong>: iOS標準機能ではPythonを直接動かせないため、ブラウザ（Safari）から「Google Colab」や「Kaggle Kernels」にアクセスします。これらはクラウド上でJupyter Labを実行する仕組みです。</li>
+<li><strong>連携</strong>: AirDropやiCloud Driveを使い、PCで作成したCSVをモバイルへ同期し、移動中にグラフを確認します。</li>
+</ol>
+<h3>標準機能の制限事項</h3>
+<p>iOSの「ファイル」アプリや「メモ帳」にはPythonエンジンが含まれていません。標準機能のみではPandasは動作しないため、必ずクラウドベースの代替手段を利用する必要があります。</p>
+<h3>よくあるトラブルと解決チェックリスト</h3>
+<ul>
+<li><strong>「ファイルが見つからない」エラー (CSVの読み込み)</strong><ul>
+<li>原因：クラウドストレージとの認証トークン切れ。</li>
+<li>解決：Google Drive/OneDriveを再連携するか、Kaggle等のブラウザ環境で直接URLから読み込む代替手段をとります。</li>
+</ul>
+</li>
+<li><strong>グラフ描画の表示不全 (Matplotlib)</strong><ul>
+<li>原因：iOSブラウザとMatplotlibバックエンドのレンダリング不一致。</li>
+<li>解決：<code>%matplotlib inline</code> を使用するか、WebベースのPlotlyライブラリへ変更します。</li>
+</ul>
+</li>
+<li><strong>メモリ不足によるクラッシュ</strong><ul>
+<li>原因：iOSのサンドボックス制限により大規模データが保持できない。</li>
+<li>解決：ローカル実行を諦め、Google Colab等のクラウド環境へ移行してください。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>Androidは自由度が高く、特定のアプリを導入することでPCに近い操作感を実現できるのが強みです。</p>
+<h3>推奨ツール</h3>
+<ul>
+<li><strong>Pydroid 3</strong>: Google Playで入手可能なPython IDE。</li>
+<li><strong>Termux</strong>: Android上でLinux環境をエミュレートするツール。</li>
+</ul>
+<h3>実例手順</h3>
+<ol>
+<li><strong>データ準備</strong>: Googleスプレッドシートアプリでデータを管理し、CSVとしてエクスポートします。</li>
+<li><strong>分析実行環境</strong>: Play Storeから「Pydroid 3」をインストールします。このアプリは内部にPythonインタプリターを持っており、PandasのインストールもGUIから簡単に行えます。</li>
+<li><strong>分析実行</strong>: Pydroid 3内のエディタでコードを記述し、実行ボタンを押して結果を確認します。</li>
+</ol>
+<h3>標準機能の制限事項</h3>
+<p>Android標準のファイルマネージャーにはPythonエンジンは含まれていません。機種やメーカーによってメニュー階層が異なるため、汎用的なアプリ導入が必要です。</p>
+<h3>よくあるトラブルと解決チェックリスト</h3>
+<ul>
+<li><strong>ライブラリインストール失敗</strong><ul>
+<li>原因：アーキテクチャ（ARM/x86）の不一致によるビルドエラー。</li>
+<li>解決：Pydroid 3内の「Pip」メニューから、公式にサポートされているパッケージを個別にインストールしてください。</li>
+</ul>
+</li>
+<li><strong>キーボード入力の不便さ</strong><ul>
+<li>原因：特殊記号（<code>[ ]</code>, <code>{ }</code>, <code>_</code>）の入力ミス。</li>
+<li>解決：エンジニア向けカスタムキーボードアプリを使用するか、PCでコードを書き、モバイルで実行する「ハイブリッド運用」を推奨します。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>よくあるトラブルと解決チェックリスト</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">エラー内容</th>
+<th style="text-align: left;">原因</th>
+<th style="text-align: left;">解決策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ModuleNotFoundError</strong></td>
+<td style="text-align: left;">ライブラリ未インストール</td>
+<td style="text-align: left;"><code>pip install pandas</code> を実行（環境を確認）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CSV文字化け</strong></td>
+<td style="text-align: left;">ExcelのBOM付きUTF-8</td>
+<td style="text-align: left;"><code>encoding='utf-8-sig'</code> を指定して読み込む</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>メモリ不足 (Out of Memory)</strong></td>
+<td style="text-align: left;">データ量が大きすぎる</td>
+<td style="text-align: left;">データをチャンク処理(<code>chunksize</code>)するか、クラウド環境へ移行</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GPU未認識</strong></td>
+<td style="text-align: left;">ドライバー/CUDAの不整合</td>
+<td style="text-align: left;">NVIDIA公式ドライバを更新し、適切なバージョンのPyTorch等を再インストール</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>PythonとPandasを活用したデータ分析は、一度習得すればExcelの限界を超えた自由な分析が可能になります。しかし、スムーズな分析には「適切な道具選び」が不可欠です。</p>
+<p><strong>効率を最大化するためのアドバイス：</strong><br />
+*   <strong>PC環境の強化</strong>: 大規模データの処理やAIモデルの学習を行うなら、<strong>大容量メモリ（32GB以上）</strong>と<strong>GPU搭載PC</strong>は必須に近い投資です。特にNVMe SSDを外付けで活用することで、数GBのデータセットも高速に読み込めます。<br />
+*   <strong>クラウドの活用</strong>: モバイル環境（iOS/Android）では、ローカルでの処理にこだわらず、Google Colabのようなクラウド環境へ「重い処理」を逃がすのが賢い戦略です。<br />
+*   <strong>ツールの使い分け</strong>: 複雑な前処理や可視化はVS Codeで行い、現場でのクイックな数値確認はモバイルアプリで行うという「マルチOSワークフロー」を構築しましょう。</p>
+<p>これらのツールと環境を組み合わせることで、あなたのデータ分析スキルは飛躍的に向上するはずです。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/office/%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88-txt-%E3%81%BE%E3%81%9F%E3%81%AF-csv-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88%E3%81%BE%E3%81%9F%E3%81%AF%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B-5250ac4c-663c-47ce-937b-339e391393ba">テキスト (.txt) または CSV ファイルをインポートまたはエクスポートする - Microsoft サポート</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/guide/numbers/tan581f5365e/mac">Mac用Numbersユーザガイド（CSV読み込み・書き出し） - Apple サポート (日本)</a></li>
+<li><strong>[iOS / Android / 共通]</strong> <a href="https://support.google.com/docs/answer/40608?hl=ja">Google スプレッドシートでデータセット・CSVを読み込む - Google ドキュメント エディタ ヘルプ</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>
