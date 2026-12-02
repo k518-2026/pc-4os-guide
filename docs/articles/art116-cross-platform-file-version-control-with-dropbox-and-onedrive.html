@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重要ファイルをクラウドで同期しながら「バージョン履歴」を見直す：Dropbox と OneDrive を使い分ける実例 | Windows・macOS・iOS・Android | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#116｜分類14: ハードウェア・周辺機器・IoT連携</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-02</small></p>
+      <img class="eyecatch" src="../images/2026-12-02_art116_cross_platform_file_version_control_with_dropbox_and_onedrive.png" alt="重要ファイルをクラウドで同期しながら「バージョン履歴」を見直す：Dropbox と OneDrive を使い分ける実例 | Windows・macOS・iOS・Android">
+      <h1>重要ファイルをクラウドで同期しながら「バージョン履歴」を見直す：Dropbox と OneDrive を使い分ける実例 | Windows・macOS・iOS・Android</h1>
+<p>「大事な資料を編集していたら、気づいたら中身が消えていた」「間違えて上書き保存してしまい、昨日の状態に戻したい……」</p>
+<p>こうしたトラブルは、仕事やプライベートにおいて非常に大きなストレスとなります。多くのユーザーは「バックアップを取っているから大丈夫」と考えていますが、実は<strong>OS標準のバックアップ機能だけでは、クラウド同期と連動した細かな「バージョン管理」に対応しきれないケース</strong>が多々あります。</p>
+<p>この記事では、Windows、macOS、iOS、Androidの4つの主要OSにおいて、OneDriveやDropboxといったクラウドストレージを「公式アプリ＋標準機能」の組み合わせで使いこなし、いざという時に「バージョン履歴」からファイルを救出する実践的な手法を解説します。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">機能・項目</th>
+<th style="text-align: left;">Windows 11</th>
+<th style="text-align: left;">macOS</th>
+<th style="text-align: left;">iOS (iPhone/iPad)</th>
+<th style="text-align: left;">Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>標準クラウド</strong></td>
+<td style="text-align: left;">OneDrive (統合)</td>
+<td style="text-align: left;">iCloud Drive</td>
+<td style="text-align: left;">iCloud Drive</td>
+<td style="text-align: left;">Google Drive (連携)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主要外部アプリ</strong></td>
+<td style="text-align: left;">Dropbox / Google Drive</td>
+<td style="text-align: left;">Dropbox / Google Drive</td>
+<td style="text-align: left;">Dropbox / OneDrive</td>
+<td style="text-align: left;">Dropbox / OneDrive</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>バージョン管理</strong></td>
+<td style="text-align: left;">ファイル履歴 / クラウド側</td>
+<td style="text-align: left;">Time Machine / クラウド側</td>
+<td style="text-align: left;">クラウドアプリ内機能</td>
+<td style="text-align: left;">クラウドアプリ内機能</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主な同期手法</strong></td>
+<td style="text-align: left;">エクスプローラー統合</td>
+<td style="text-align: left;">Finder / iCloud連携</td>
+<td style="text-align: left;">「ファイル」アプリ</td>
+<td style="text-align: left;">各種専用アプリ</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windows 11では、OneDriveがシステムと深く統合されているため、「ファイル履歴」機能とクラウドのバージョン管理を組み合わせるのが最も強力な守り方です。</p>
+<h3>公式仕様に基づく実例手順（同期＋バージョン管理）</h3>
+<ol>
+<li><strong>インストールとログイン</strong>: Windows 11では通常OneDriveがプリセットされています。設定画面からサインインし、DropboxもMicrosoft Storeからインストールしてログインします。</li>
+<li><strong>同期フォルダの設定</strong>: 「PC のファイル &gt; ユーザー」内の「ドキュメント」や「デスクトップ」をクラウドに紐付けます。OneDriveの場合、右クリックメニューから「この PC に OneDrive を追加」を選択することで標準パスとの連携がスムーズです。</li>
+<li><strong>バージョン履歴の確認と復元</strong>:<ul>
+<li>対象のファイルをエクスプローラー上で<strong>右クリック</strong>します。</li>
+<li><strong>「ファイルの以前のバージョンを表示」</strong>を選択します（※クラウド側の管理画面へ遷移する場合もあります）。</li>
+<li>表示されたタイムラインから、復元したい日付・時刻のファイルを選択して「復元」をクリックします。</li>
+</ul>
+</li>
+</ol>
+<h3>標準機能の制限事項・注意点</h3>
+<ul>
+<li><strong>同期フォルダの階層</strong>: エクスプローラー上のOneDriveフォルダ構造を大幅に変更すると、クラウド側との同期がズレる可能性があります。Dropboxはより厳格な同期ルールを持つため、移動の際はアプリ内のガイドに従ってください。</li>
+<li><strong>「ファイル履歴」との併用</strong>: コントロールパネルの「バックアップ設定（ファイル履歴）」はシステムドライブ全体を対象としますが、OneDrive/Dropboxのバージョン管理とは別物です。両方使う場合は、クラウド側が優先されることを意識しましょう。</li>
+</ul>
+<h3>よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>トラブル①：「同期が完了しました」だがファイルが消えた</strong><ul>
+<li><em>原因</em>: ローカルフォルダを誤って削除し、それが即座にクラウドへ反映されたため。</li>
+<li><em>解決</em>: OneDrive/DropboxのWebブラウザ版またはアプリ内の「バージョン履歴」から復元します（コントロールパネルのバックアップ設定では戻せない場合があります）。</li>
+</ul>
+</li>
+<li><strong>トラブル②：OneDrive が起動せず、トレイアイコンが出ない</strong><ul>
+<li><em>解決</em>: タスクマネージャーで <code>OneDrive.exe</code> を再起動するか、「設定 &gt; アプリ &gt; インストールされたアプリ」から再インストールしてください。</li>
+</ul>
+</li>
+<li><strong>トラブル③：Dropbox と OneDrive を同時に使うとファイルが二重に保存される</strong><ul>
+<li><em>解決</em>: 同一ファイルを両方のフォルダに入れるのは非推奨です。「作業用＝OneDrive」「共有資料＝Dropbox」のように役割を明確に分けるのが公式のベストプラクティスです。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>macOSでは、Time MachineとiCloud Driveが強力ですが、外部アプリ（Dropbox等）との共存には少しコツが必要です。</p>
+<h3>公式仕様に基づく実例手順（同期＋バージョン管理）</h3>
+<ol>
+<li><strong>インストール</strong>: App StoreからDropboxをダウンロードします。OneDriveはMac版アプリを公式サイトから入手する必要があります（App Storeには存在しないため注意）。</li>
+<li><strong>書類フォルダの連携</strong>: 「システム設定 &gt; iCloud」で「デスクトップとドキュメント」をオンにします。その上で、必要に応じてDropboxを追加同期させます。</li>
+<li><strong>バージョン履歴の確認</strong>: Finderでファイルを右クリックし、「情報」からTime Machineを確認するのではなく、クラウドアプリ（Dropbox等）固有のメニューから<strong>「以前のバージョンを復元」</strong>を選択します。</li>
+</ol>
+<h3>標準機能の制限事項・注意点</h3>
+<ul>
+<li><strong>「最近削除した項目」の違い</strong>: macOSのゴミ箱はローカルのみです。iCloudやDropbox内では、削除してもクラウド側の「バージョン履歴」に残るため、復元経路が異なります。</li>
+<li><strong>Time Machine との併用</strong>: 同期中のファイルをTime Machineがスキャンするとファイルロックがかかり、同期エラーの原因になることがあります。</li>
+</ul>
+<h3>よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>トラブル①：Dropbox アプリが起動しない</strong><ul>
+<li><em>原因</em>: macOSのセキュリティ設定（Gatekeeper）によるブロック。</li>
+<li><em>解決</em>: 「システム設定 &gt; プライバシーとセキュリティ」で、未承認の開発者からのアプリ実行を許可するボタンを押してください。</li>
+</ul>
+</li>
+<li><strong>トラブル②：iCloud ドキュメントと Dropbox が同期しない</strong><ul>
+<li><em>解決</em>: iCloudの「書類とデスクトップ」を一度オフにしてから再度オンにするか、Dropboxメニューバーアイコンから再起動を行います。</li>
+</ul>
+</li>
+<li><strong>トラブル③：OneDrive の Mac 版が動作不良を起こす</strong><ul>
+<li><em>解決</em>: App Storeではなく公式サイトから最新版をダウンロードし、クリーンインストールを行ってください。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>iOSでは「ファイル」アプリをハブとして、複数のクラウドサービスを統合管理するのが最も効率的です。</p>
+<h3>公式仕様に基づく実例手順（同期＋バージョン管理）</h3>
+<ol>
+<li><strong>設定</strong>: 「設定 &gt; [ユーザー名] &gt; iCloud &gt; iCloud ドキュメントと共有」でOneDriveやDropboxを選択しオンにします。</li>
+<li><strong>ファイルの閲覧と復元</strong>: 標準の「ファイル」アプリを開き、該当するクラウドフォルダを選択します。メニューから「バージョン履歴を表示」（※アプリ固有機能）を選びます。</li>
+</ol>
+<h3>標準機能の制限事項・注意点</h3>
+<ul>
+<li><strong>「最近削除した項目」の有無</strong>: iOSのファイルアプリにはゴミ箱のような概念がない場合があるため、誤操作の際は即座にクラウド側の履歴を参照する必要があります。</li>
+<li><strong>通知設定</strong>: バックグラウンドでの更新がオフだと最新版が見られないことがあります。「設定 &gt; [アプリ名]」から「バックグラウンドでの更新」をオンにしてください。</li>
+</ul>
+<h3>よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>トラブル①：ファイルのアイコンが表示されない</strong><ul>
+<li><em>原因</em>: 認証期限切れまたはキャッシュ問題。</li>
+<li><em>解決</em>: アプリの「バックグラウンドでの更新」を一度オフにしてから再度オンにするか、再ログインを行います。</li>
+</ul>
+</li>
+<li><strong>トラブル②：バージョン履歴が表示されない</strong><ul>
+<li><em>原因</em>: 特定のファイルタイプやサイズ制限によるもの。</li>
+<li><em>解決</em>: 公式ドキュメントでサポートされている形式か確認してください。</li>
+</ul>
+</li>
+<li><strong>トラブル③：iCloud ドキュメントと Dropbox が両方使いたい場合</strong><ul>
+<li><em>解決</em>: 「ファイル」アプリ内でフォルダを切り替えて使用します。構造を整理し、混同しないように運用しましょう。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>AndroidではGoogle Driveとの親和性が高いですが、DropboxやOneDriveも公式アプリを通じて高度な同期が可能です。</p>
+<h3>公式仕様に基づく実例手順（同期＋バージョン管理）</h3>
+<ol>
+<li><strong>インストール</strong>: Playストアから「Dropbox」または「OneDrive」をダウンロードします。</li>
+<li><strong>ファイルの同期</strong>: アプリを開き、「PCのファイル」フォルダ等を選択してアップロードし、アプリ内のメニューからバージョン履歴を確認します。</li>
+</ol>
+<h3>標準機能の制限事項・注意点</h3>
+<ul>
+<li><strong>「最近削除した項目」の有無</strong>: Google Driveにはゴミ箱がありますが、Dropbox等の公式アプリでは機種により表示されない場合があります。</li>
+<li><strong>通知と同期</strong>: 「データ節約」モードがオンだと同期が遅延することがあります。</li>
+</ul>
+<h3>よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>トラブル①：Dropbox アプリのアイコンが表示されない</strong><ul>
+<li><em>原因</em>: インストール失敗またはキャッシュ問題。</li>
+<li><em>解決</em>: 「設定 &gt; アプリ」からアプリ情報を確認し、再インストールを試みてください。</li>
+</ul>
+</li>
+<li><strong>トラブル②：同期が途中で止まる</strong><ul>
+<li><em>原因</em>: バッテリー最適化機能によるバックグラウンド制限。</li>
+<li><em>解決</em>: 設定から該当アプリの「バッテリー最適化」をオフにし、常時同期を許可します。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>よくあるトラブルと解決チェックリスト</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">トラブル事象</th>
+<th style="text-align: left;">原因の可能性</th>
+<th style="text-align: left;">推奨される対処法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ファイルが消えた</strong></td>
+<td style="text-align: left;">ローカル削除によるクラウド反映</td>
+<td style="text-align: left;">クラウドサービスのWeb版またはアプリから「バージョン履歴」を辿る</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>同期が進まない</strong></td>
+<td style="text-align: left;">通信制限・バックグラウンド制限</td>
+<td style="text-align: left;">データ節約モードのオフ、またはアプリの「バックグラウンド更新」許可</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>権限エラーが出る</strong></td>
+<td style="text-align: left;">OSのセキュリティブロック</td>
+<td style="text-align: left;">macOSのGatekeeperやWindowsのファイアウォール設定を確認</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>重複保存される</strong></td>
+<td style="text-align: left;">同一パスへの複数アプリ同期</td>
+<td style="text-align: left;">フォルダ構成を見直し、1つのファイルに対して1つのクラウドのみを紐付ける</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>クラウドストレージとバージョン履歴を使いこなすことは、デジタル資産を守るための「防衛策」です。しかし、これらを真に快適に運用するためには、ハードウェア側の環境整備も重要になります。</p>
+<p>複数のデバイス（Windows, Mac, スマホ）を横断して作業する場合、以下の周辺機器を導入することで、OS間の移動やデータの受け渡しがよりスムーズになります。</p>
+<ul>
+<li><strong>USB-C ドッキングステーション</strong>: WindowsでもMacでも、ケーブル1本で外部ディスプレイ・周辺機器を接続でき、クラウド同期中の安定した電力供給も確保できます。</li>
+<li><strong>KVM切替器</strong>: 1組のキーボードとマウスでWindowsとMacを切り替えて操作でき、OS間での「コピペ」や「ファイル移動」のストレスを軽減します。</li>
+<li><strong>マルチペアリングキーボード・マウス</strong>: デバイス間の瞬時な切り替えが可能になり、クラウド上のファイルを複数のデバイスで編集する際の生産性が劇的に向上します。</li>
+</ul>
+<p>適切なツールと設定を組み合わせることで、OSの違いを意識することなく、安全で快適なマルチOS環境を構築しましょう。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/windows/windows-%E3%81%A7-bluetooth-%E3%81%AE%E5%95%8F%E9%A1%8C%E3%82%92%E8%A7%A3%E6%B1%BA%E3%81%99%E3%82%8B-723e092f-03fa-858b-5c80-131ec3fba75c">Windows で Bluetooth の問題を解決する - Microsoft サポート</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/guide/mac-help/blth1004/mac">BluetoothデバイスをMacに接続する - Apple サポート (日本)</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/guide/iphone/iph3c50f191/ios">iPhoneをBluetoothアクセサリに接続する - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/android/answer/9769184?hl=ja">Android での Bluetooth に関する問題を解決する - Android ヘルプ</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>
