@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel/Wordの保存履歴が混在しない方法：iCloud Drive と OneDrive を使い分けて、PCとスマホで「バージョン管理」を実践する実例比較 | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#115｜分類13: ファイル管理・バックアップ・データ復旧</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-02</small></p>
+      <img class="eyecatch" src="../images/2026-12-02_art115_cross_os_file_version_control_excel_docx.png" alt="Excel/Wordの保存履歴が混在しない方法：iCloud Drive と OneDrive を使い分けて、PCとスマホで「バージョン管理」を実践する実例比較">
+      <h1>Excel/Wordの保存履歴が混在しない方法：iCloud Drive と OneDrive を使い分けて、PCとスマホで「バージョン管理」を実践する実例比較</h1>
+<p>「せっかくExcelで修正したのに、スマホで開いたら前のバージョンのままだった……」<br />
+「PCでは保存できたはずなのに、なぜかファイルが消えた（あるいは上書きされた）……」</p>
+<p>このようなトラブルに直面したことはありませんか？ 複数のデバイス（Windows PC、Mac、iPhone、Android）を併用している現代では、<strong>「どこに最新のファイルがあるのか」「どの履歴が正解なのか」</strong>という管理の難易度が飛躍的に上がっています。</p>
+<p>原因の多くは、PCではローカルディスクに保存し、スマホではiCloudやGoogleドライブに自動保存されるといった「保存先の混在」にあります。</p>
+<p>この記事では、4つの主要OS（Windows 11, macOS, iOS, Android）を使い分けるユーザーに向けて、クラウドストレージとローカル保存を正しく分離し、<strong>「常に最新版を同期させ、かつ過去の履歴を確実に残す」</strong>ための実践的な管理術を解説します。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">機能・項目</th>
+<th style="text-align: left;">Windows 11</th>
+<th style="text-align: left;">macOS</th>
+<th style="text-align: left;">iOS (iPhone/iPad)</th>
+<th style="text-align: left;">Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>推奨クラウド</strong></td>
+<td style="text-align: left;">OneDrive</td>
+<td style="text-align: left;">iCloud Drive / OneDrive</td>
+<td style="text-align: left;">iCloud Drive</td>
+<td style="text-align: left;">Google Drive / OneDrive</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Office連携</strong></td>
+<td style="text-align: left;">標準（高度な同期）</td>
+<td style="text-align: left;">標準（iCloud統合）</td>
+<td style="text-align: left;">アプリ内保存が基本</td>
+<td style="text-align: left;">アプリ内同期が基本</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>バージョン管理</strong></td>
+<td style="text-align: left;">OneDrive履歴機能</td>
+<td style="text-align: left;">iCloud/Time Machine</td>
+<td style="text-align: left;">クラウド依存</td>
+<td style="text-align: left;">クラウドアプリ依存</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主なファイル管理</strong></td>
+<td style="text-align: left;">エクスプローラー</td>
+<td style="text-align: left;">Finder</td>
+<td style="text-align: left;">「ファイル」アプリ</td>
+<td style="text-align: left;">ファイルマネージャー</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windows環境では、Microsoft製品との親和性を活かした「OneDrive中心」の運用が最も安定します。</p>
+<ul>
+<li><strong>推奨構成</strong>:<br />
+    ExcelやWordのファイルは、デスクトップやドキュメントフォルダではなく、<strong>「OneDriveフォルダ内」</strong>に直接保存してください。これにより、Officeアプリの「自動保存」機能と連動し、変更のたびにクラウドへ履歴が記録されます。</li>
+<li><strong>具体的な手順</strong>:<ol>
+<li>タスクバーの雲アイコン（OneDrive）をクリックし、同期状態を確認します。</li>
+<li>Excel/Wordを開き、「ファイル」＞「保存」から「OneDrive - [ユーザー名]」を選択して保存します。</li>
+<li><strong>注意点</strong>: <code>C:\Users\...</code> などのローカルパスへの直接保存は避けてください。これらはクラウドのバージョン管理対象外となるため、スマホとの同期が断絶する原因になります。</li>
+</ol>
+</li>
+<li><strong>スマホ連携</strong>:<br />
+    スマートフォンには「Microsoft 365」アプリをインストールします。アプリ内の設定で「クラウドに同期する」を選択することで、PCで編集した内容が即座に反映されます。</li>
+</ul>
+<h2>2. macOS での実例手順</h2>
+<p>Macユーザーの場合、Apple純正のiCloud Driveと、仕事用としてOneDriveを使い分ける戦略をとります。</p>
+<ul>
+<li><strong>推奨構成</strong>:<br />
+    Officeファイルの管理は「iCloud Drive」または「OneDrive for Mac」のいずれか一方に統一します。<strong>「両方のクラウドに同じファイルを置く」ことは避けてください。</strong> 競合が発生し、どちらが最新か判断できなくなるためです。</li>
+<li><strong>具体的な手順</strong>:<ol>
+<li>Finderを開き、「iCloud Drive」内の「Documents」フォルダ、またはインストールした「OneDrive」フォルダを確認します。</li>
+<li>Excel/Wordの保存先としてこれらのパスを指定します。</li>
+<li><strong>バックアップ</strong>: Time Machineを使用する場合、iCloud同期フォルダは標準でバックアップ対象外になることがあるため、重要なプロジェクトは定期的に手動で外部ストレージへコピーすることを推奨します。</li>
+</ol>
+</li>
+<li><strong>スマホ連携</strong>:<br />
+    iOSデバイスでは「Microsoft 365」アプリを使用し、PCと同じOneDriveアカウントでログインすることで、シームレスな編集環境を構築できます。</li>
+</ul>
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>iOSでは「ファイル」アプリがハブとなります。</p>
+<ul>
+<li><strong>推奨構成</strong>:<br />
+    Excel/Wordアプリ起動時、保存場所として<strong>「iCloudドキュメント」</strong>または<strong>「OneDrive」</strong>を選択します。</li>
+<li><strong>具体的な手順</strong>:<ol>
+<li>Excel/Wordアプリを開き、「保存」をタップ。</li>
+<li>「このiPhone内」ではなく、クラウド上のフォルダ（iCloud Drive等）を選択して保存します。</li>
+<li><strong>注意点</strong>: iPhoneの内部ストレージに直接書き込むと、PC側からアクセスできず、バージョン管理も行われません。</li>
+</ol>
+</li>
+<li><strong>スマホ連携</strong>:<br />
+    「ファイル」アプリを開き、「編集」からOneDriveやGoogleドライブを追加しておけば、Officeアプリを介さずともファイルブラウザとして操作可能です。</li>
+</ul>
+<h2>4. Android での実例手順</h2>
+<p>Androidは機種（Pixel, Galaxy等）によってファイル管理アプリが異なりますが、基本はクラウドアプリの同期設定に依存します。</p>
+<ul>
+<li><strong>推奨構成</strong>:<br />
+    「Google ファイルエクスプローラー」や各メーカー標準のファイルアプリを使いつつ、<strong>OneDriveアプリの自動同期</strong>を有効にします。</li>
+<li><strong>具体的な手順</strong>:<ol>
+<li>Google Playストアから「Microsoft OneDrive」をインストール。</li>
+<li>アプリの設定で「同期オプション」を確認し、バックグラウンドでの同期を許可します。</li>
+<li>Excel/Wordアプリ起動時、「クラウドに同期する」をオンにし、OneDriveアカウントを選択して保存します。</li>
+</ol>
+</li>
+<li><strong>機種差への配慮</strong>:<br />
+    Galaxyなど一部の機種では独自のファイル管理システムが優先されるため、必ず「OneDriveアプリ内」からファイルを開くことで、最新版の取得を確実に行えます。</li>
+</ul>
+<hr />
+<h2>標準機能の制限事項と代替手段</h2>
+<p>すべてのOSにおいて、標準機能のみでは解決できない「限界点」があります。これらを知っておくことがトラブル回避の鍵です。</p>
+<ul>
+<li><strong>Windows 11</strong>: 「ファイル履歴」機能はシステムフォルダが主対象であり、OneDrive内の全ファイルが完全にカバーされない場合があります。<ul>
+<li><strong>代替手段</strong>: OneDrive独自の「バージョン履歴」機能を使用するか、週に一度外付けHDDへ手動バックアップを行うのが最も確実です。</li>
+</ul>
+</li>
+<li><strong>macOS</strong>: Time MachineはiCloud Driveの同期内容を直接バックアップ対象に含める標準設定がありません。<ul>
+<li><strong>代替手段</strong>: 重要なデータは「Time Machine」の対象外となるため、物理的な外付けドライブへの手動コピーを推奨します。</li>
+</ul>
+</li>
+<li><strong>iOS</strong>: iPhoneに外付けHDD/SSDを接続して直接保存することは（技術的に可能でも）ファイルシステムの関係で制限が多いです。<ul>
+<li><strong>代替手段</strong>: AirDropやiCloud Drive、OneDriveアプリを介した転送のみが実用的な方法です。</li>
+</ul>
+</li>
+<li><strong>Android</strong>: 機種によって「クイック共有」などの名称や手順が異なり、OS標準の同期UIが統一されていません。<ul>
+<li><strong>代替手段</strong>: 「Google ファイルエクスプローラー」でOneDriveをマウントし、手動で同期状況を確認する運用が安定します。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>よくあるトラブルと解決チェックリスト</h2>
+<h3>トラブル①：「最新版が見つからない」「ファイルがロックされている」</h3>
+<ul>
+<li><strong>現象</strong>: PCで保存したはずなのに、スマホでは古い内容が表示される。</li>
+<li><strong>原因</strong>: クラウド同期設定を誤り、ローカルディスク（Cドライブ等）に保存してしまったため、クラウド上のデータが更新されていない。</li>
+<li><strong>解決策</strong>: <ul>
+<li>ファイルのプロパティを確認し「同期中」のステータス（青い雲や緑のチェックマーク）が出ているか確認してください。</li>
+<li>Android/WindowsではOneDriveアプリを開き、手動で「今すぐ同期」を押します。</li>
+</ul>
+</li>
+</ul>
+<h3>トラブル②：「バージョン履歴が混在してしまい、過去のデータが消えた」</h3>
+<ul>
+<li><strong>現象</strong>: Wordで誤削除した際、以前のバージョンを復元できない。</li>
+<li><strong>原因</strong>: ファイルをOneDriveやiCloud Drive以外の場所（ダウンロードフォルダ等）で保存していたため、クラウドバックアップ対象外だった。</li>
+<li><strong>解決策</strong>: <ul>
+<li>保存先が「OneDrive」または「iCloud Drive」内であることを再確認してください。</li>
+<li>消えた場合、WebブラウザからOneDrive/Googleドライブにログインし、ゴミ箱から復元を試みてください。</li>
+</ul>
+</li>
+</ul>
+<h3>トラブル③：「スマホと PC でファイルサイズが一致しない」</h3>
+<ul>
+<li><strong>現象</strong>: iPhoneで編集したExcelをWindowsで開くと、数値や書式が変わっている。</li>
+<li><strong>原因</strong>: 「iCloudドキュメント」と「OneDriveフォルダ」の両方に同じ名前のファイルを保存し、競合が発生している。</li>
+<li><strong>解決策</strong>: <ul>
+<li>保存先をどちらか一方に統一します。</li>
+<li>ファイル名が重複している場合は、PC側からファイル名を変更して再同期させます。</li>
+</ul>
+</li>
+</ul>
+<h3>トラブル④：「Android で OneDrive の自動保存が止まっている」</h3>
+<ul>
+<li><strong>現象</strong>: GalaxyやPixelなどで、OneDriveの同期スイッチが見つからない。</li>
+<li><strong>原因</strong>: メーカー独自のカスタマイズによりUIが変わっている。</li>
+<li><strong>解決策</strong>: <ul>
+<li>Google Playストアから「Microsoft OneDrive」を再インストールし、「設定 &gt; アプリ &gt; Microsoft OneDrive &gt; 同期オプション」で手動同期を実行します。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>4つのOSを横断してスムーズに仕事をするための鉄則は、<strong>「保存先をクラウド（OneDriveまたはiCloud）の1つに絞り込むこと」</strong>です。</p>
+<p>標準機能だけで完結させるなら、以下のワークフローを徹底してください。</p>
+<ol>
+<li><strong>PCではOneDriveフォルダ内、スマホでも同アプリで同期設定を行う。</strong></li>
+<li><strong>ローカルディスク（C:ドライブや内部ストレージ）への直接書き込みは絶対に避ける。</strong></li>
+<li><strong>重要データは別途外付けHDD/SSDに週1回手動バックアップする。</strong></li>
+</ol>
+<p>さらに安心な環境を構築するために、以下のツールを組み合わせることも検討しましょう。<br />
+- <strong>外付けHDD/SSD</strong>: クラウドの同期エラーや通信断絶に備えた「物理的な最終防衛線」として必須です。<br />
+- <strong>データ復旧ソフト</strong>: 万が一誤操作で削除した際の救済策として、あらかじめ導入を検討しておくと安心です。<br />
+- <strong>バックアップソフト</strong>: Time MachineやWindowsバックアップを正しく設定し、システム全体の整合性を保ちます。<br />
+- <strong>クラウドバックアップ</strong>: 複数のクラウドサービス（Google Drive, OneDrive等）を併用することで、プラットフォームの障害にも備えることができます。</p>
+<p>正しい「保存先のルール」を決めるだけで、ファイル管理のストレスは劇的に軽減されます。今日からあなたのワークフローを見直してみましょう。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/windows/windows-%E3%81%A7-pc-%E3%82%92%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E3%81%8A%E3%82%88%E3%81%B3%E5%BE%A9%E5%85%83%E3%81%99%E3%82%8B-352091d2-bb9d-3ea3-ed18-52ef2b88cbef">Windows で PC をバックアップおよび復元する - Microsoft サポート</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/104984">Time MachineでMacをバックアップする - Apple サポート (日本)</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/guide/iphone/iph95baac91f/ios">iPhoneに外部ストレージデバイスを接続する - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/android/answer/9064445?hl=ja">パソコンと Android デバイス間でファイルを転送する - Android ヘルプ</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>

@@ -29,10 +29,11 @@ python -m src.main -n 1 --push
 python -m src.main -n 1 --category 11
 ```
 
-## 書き溜め済み記事一覧（全 114 本 / 最終更新: 2026-12-02 11:50 JST）
+## 書き溜め済み記事一覧（全 115 本 / 最終更新: 2026-12-02 11:54 JST）
 
 | No. | 17分類カテゴリ | 記事タイトル（Markdown） | 挿絵 | 生成日 |
 | :---: | :--- | :--- | :---: | :---: |
+| #115 | 分類13: ファイル管理・バックアップ・データ復旧 | [Excel/Wordの保存履歴が混在しない方法：iCloud Drive と OneDrive を使い分けて、PCとスマホで「バージョン管理」を実践する実例比較](content/2026-12-02_art115_cross_os_file_version_control_excel_docx.md) | あり | 2026-12-02 |
 | #114 | 分類12: セキュリティ・プライバシー対策 | [名刺と連絡先情報の「v カード」を活用して、端末間での連絡先同期と共有を安全に行う実例：iPhone の QR コードから Windows/macOS/Android に自動登録する比較手順 |Windows・macOS・iOS・Android](content/2026-12-02_art114_v_card_contact_sync_across_wos.md) | あり | 2026-12-02 |
 | #113 | 分類11: ネットワーク・サーバー・インフラ構築 | [自宅Wi-Fiを安全にするセキュリティプロトコル（WPA3）と暗号化の OS 別設定比較｜Windows・macOS・iOS・Android](content/2026-12-02_art113_network_wifi_security_protocol_comparison.md) | あり | 2026-12-02 |
 | #112 | 分類10: システム管理・OS設定・メンテナンス | [Outlook を中心とした複数 OS（Win/Mac/iOS/Android）のカレンダー連携と通知設定｜Windows・macOS・iOS・Android](content/2026-12-02_art112_calendar_event_sync_calendar.md) | あり | 2026-12-02 |
