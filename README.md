@@ -29,10 +29,11 @@ python -m src.main -n 1 --push
 python -m src.main -n 1 --category 11
 ```
 
-## 書き溜め済み記事一覧（全 119 本 / 最終更新: 2026-12-02 13:13 JST）
+## 書き溜め済み記事一覧（全 120 本 / 最終更新: 2026-12-02 13:19 JST）
 
 | No. | 17分類カテゴリ | 記事タイトル（Markdown） | 挿絵 | 生成日 |
 | :---: | :--- | :--- | :---: | :---: |
+| #120 | 分類01: 文書作成・オフィス業務・事務作業 | [Word、Pages、Docs、Google ドキュメントの「自動保存」と「クラウド同期」を徹底比較：PC とスマホで途中からどこでも続きを書く実例｜Windows・macOS・iOS・Android](content/2026-12-02_art120_word_cloud_sync_autosave_across_win_mac_ios_android.md) | あり | 2026-12-02 |
 | #119 | 分類17: 生活・行政手続き・家計・資産管理 | [確定申告書のスマホ署名：Windows/macOS/iOS/Androidで「Adobe Sign」や「PDF リンクス」と標準機能を使い分ける実例比較｜Windows・macOS・iOS・Android](content/2026-12-02_art119_tax_return_mobile_signature_comparison.md) | あり | 2026-12-02 |
 | #118 | 分類16: 学習・教育・自己啓発 | [PC・スマホで「メモ帳」の代わりとなるアプリを4OSで比較：手書き入力や図形描画も可能な、クロスプラットフォーム対応のおすすめツール｜Windows・macOS・iOS・Android](content/2026-12-02_art118_cross_platform_note_taking_app_comparison.md) | あり | 2026-12-02 |
 | #117 | 分類15: エンターテインメント・趣味 | [料理レシピと買い物リストの「クロスOS サインアップ」：Windows・macOS・iOS・Android の4OSで実例比較｜Windows・macOS・iOS・Android](content/2026-12-02_art117_cross_os_recipe_manager_comparison.md) | あり | 2026-12-02 |
