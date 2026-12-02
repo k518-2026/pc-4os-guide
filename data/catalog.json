@@ -1526,5 +1526,75 @@
       "データ復旧",
       "Excel"
     ]
+  },
+  {
+    "id": "art116-cross-platform-file-version-control-with-dropbox-and-onedrive",
+    "article_num": 116,
+    "cat_num": 14,
+    "category": "ハードウェア・周辺機器・IoT連携",
+    "task_topic": "PC・スマホ作業を Windows・macOS・iOS・Android の 4 OS で実例比較する初心者向けブログの新規記事テーマ（第116回）｜Windows・macOS・iOS・Android",
+    "title": "重要ファイルをクラウドで同期しながら「バージョン履歴」を見直す：Dropbox と OneDrive を使い分ける実例 | Windows・macOS・iOS・Android",
+    "keywords": [
+      "ファイル管理",
+      "バージョン制御",
+      "バックアップ",
+      "誤削除対応"
+    ]
+  },
+  {
+    "id": "art117-cross-os-recipe-manager-comparison",
+    "article_num": 117,
+    "cat_num": 15,
+    "category": "エンターテインメント・趣味",
+    "task_topic": "料理レシピを Windows、Mac、iPhone、Android で保存し、食材リストや買い物リストを端末間で自動同期させる実例比較",
+    "title": "料理レシピと買い物リストの「クロスOS サインアップ」：Windows・macOS・iOS・Android の4OSで実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "レシピ管理",
+      "食材リスト",
+      "クラウド連携",
+      "複数端末同期"
+    ]
+  },
+  {
+    "id": "art118-cross-platform-note-taking-app-comparison",
+    "article_num": 118,
+    "cat_num": 16,
+    "category": "学習・教育・自己啓発",
+    "task_topic": "文書作成・オフィス業務・事務作業",
+    "title": "PC・スマホで「メモ帳」の代わりとなるアプリを4OSで比較：手書き入力や図形描画も可能な、クロスプラットフォーム対応のおすすめツール｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "メモアプリ",
+      "文書作成",
+      "Cross-platform",
+      "Notion alternative"
+    ]
+  },
+  {
+    "id": "art119-tax-return-mobile-signature-comparison",
+    "article_num": 119,
+    "cat_num": 17,
+    "category": "生活・行政手続き・家計・資産管理",
+    "task_topic": "生活・行政手続き・家計・資産管理",
+    "title": "確定申告書のスマホ署名：Windows/macOS/iOS/Androidで「Adobe Sign」や「PDF リンクス」と標準機能を使い分ける実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "確定申告書",
+      "電子署名",
+      "モバイル操作",
+      "税務署提出"
+    ]
+  },
+  {
+    "id": "art120-word-cloud-sync-autosave-across-win-mac-ios-android",
+    "article_num": 120,
+    "cat_num": 1,
+    "category": "文書作成・オフィス業務・事務作業",
+    "task_topic": "文書作成・オフィス業務・事務作業",
+    "title": "Word、Pages、Docs、Google ドキュメントの「自動保存」と「クラウド同期」を徹底比較：PC とスマホで途中からどこでも続きを書く実例｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "文書作成",
+      "オフィス業務",
+      "事務作業",
+      "Word"
+    ]
   }
 ]
