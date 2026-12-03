@@ -75,5 +75,12 @@
     "title": "自宅LANの共有フォルダ・NAS（SMB）接続とエラー解決の実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art11_lan_smb_file_sharing.md",
     "posted_at": "2026-12-02T22:52:18.827872+09:00"
+  },
+  {
+    "article_id": "art12-passkey-password-security",
+    "article_num": 12,
+    "title": "パスキー・パスワード管理＆2段階認証の安全な同期実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art12_passkey_password_security.md",
+    "posted_at": "2026-12-04T03:08:55.525083+09:00"
   }
 ]
