@@ -82,5 +82,12 @@
     "title": "パスキー・パスワード管理＆2段階認証の安全な同期実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art12_passkey_password_security.md",
     "posted_at": "2026-12-04T10:26:48.720609+09:00"
+  },
+  {
+    "article_id": "art13-external-ssd-photo-backup",
+    "article_num": 13,
+    "title": "外付けSSDを4OSで共用するバックアップ手順と認識しない時の対処｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art13_external_ssd_photo_backup.md",
+    "posted_at": "2026-12-05T08:30:48.540233+09:00"
   }
 ]
