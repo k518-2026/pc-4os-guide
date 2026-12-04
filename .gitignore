@@ -11,3 +11,6 @@ preview_blogger.html
 *.log
 .DS_Store
 Thumbs.db
+
+# Claude 校閲に通らなかった原稿（公開しない）
+pending_review/
