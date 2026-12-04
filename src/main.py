@@ -220,6 +220,8 @@ def main() -> None:
         return
 
     if args.stock_count > 0 or args.article_id:
+        from src.claude_reviewer import require_api_key, review_or_hold
+        require_api_key()
         ollama_conn = generator.check_ollama_connection()
         if not ollama_conn.get("online"):
             logger.error(f"Cannot reach Ollama at {config.ollama_host}: {ollama_conn.get('error')}")
@@ -265,6 +267,10 @@ def main() -> None:
             today_str = datetime.now(JST).strftime("%Y-%m-%d")
             safe_id = item["id"].replace("-", "_")
             out_md = Path(f"content/{today_str}_{safe_id}.md")
+            reviewed = review_or_hold(full_md, out_md.stem, "pc-4os", work=item, work_id=item["id"])
+            if reviewed is None:
+                continue
+            full_md = reviewed
             out_md.parent.mkdir(parents=True, exist_ok=True)
             out_md.write_text(full_md, encoding="utf-8")
             logger.info(f"Saved Markdown: {out_md} ('{final_title}')")
