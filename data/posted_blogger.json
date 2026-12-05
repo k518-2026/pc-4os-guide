@@ -89,5 +89,12 @@
     "title": "外付けSSDを4OSで共用するバックアップ手順と認識しない時の対処｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art13_external_ssd_photo_backup.md",
     "posted_at": "2026-12-05T08:30:48.540233+09:00"
+  },
+  {
+    "article_id": "art14-bluetooth-multi-device-switch",
+    "article_num": 14,
+    "title": "Bluetooth機器のマルチペアリング設定と繋がらない時の解決法｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art14_bluetooth_multi_device_switch.md",
+    "posted_at": "2026-12-06T02:28:38.356979+09:00"
   }
 ]
