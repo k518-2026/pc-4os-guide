@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第123回 デザイン制作：Web サイトモックアップ用のチェックリストを PC とスマホで連携させ、画面サイズ別の確認項目を入力する実例比較｜Windows・macOS・iOS・Android | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#123｜分類04: 画像・イラスト・デザイン制作</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-07</small></p>
+      <img class="eyecatch" src="../images/2026-12-07_art123_design_mockup_checklist_sync.png" alt="第123回 デザイン制作：Web サイトモックアップ用のチェックリストを PC とスマホで連携させ、画面サイズ別の確認項目を入力する実例比較｜Windows・macOS・iOS・Android">
+      <h1>第123回 デザイン制作：Web サイトモックアップ用のチェックリストを PC とスマホで連携させ、画面サイズ別の確認項目を入力する実例比較｜Windows・macOS・iOS・Android</h1>
+<p>Webサイトのデザイン制作において、PC版とスマートフォン版の両方で意図した通りに表示されているかを確認するのは非常に重要な工程です。しかし、「PCでは綺麗に見えるのに、スマホで見るとボタンが小さすぎる」「画像が重すぎて読み込みが遅い」といった問題は、制作現場で頻繁に発生します。</p>
+<p>この記事では、WebモックアップのチェックリストをPCとスマートフォンで同期させながら、画面サイズごとの確認項目（解像度やファイル形式など）を効率的に管理・最適化するワークフローを解説します。Windows、macOS、iOS、Androidそれぞれの標準機能や推奨ツールを使い分け、スムーズな制作環境を構築しましょう。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">機能・項目</th>
+<th style="text-align: left;">Windows 11</th>
+<th style="text-align: left;">macOS</th>
+<th style="text-align: left;">iOS (iPhone/iPad)</th>
+<th style="text-align: left;">Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>チェックリスト管理</strong></td>
+<td style="text-align: left;">Excel / OneNote</td>
+<td style="text-align: left;">メモ / Numbers</td>
+<td style="text-align: left;">メモ / ショートカット</td>
+<td style="text-align: left;">Google Keep</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>画像リサイズ</strong></td>
+<td style="text-align: left;">PowerToys Image Resizer</td>
+<td style="text-align: left;">プレビュー / クイックアクション</td>
+<td style="text-align: left;">写真アプリ（トリミング）</td>
+<td style="text-align: left;">Gallery / Google フォト</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WebP変換</strong></td>
+<td style="text-align: left;">PowerToys (推奨)</td>
+<td style="text-align: left;">クイックアクション(カスタム)</td>
+<td style="text-align: left;">ショートカット(外部連携)</td>
+<td style="text-align: left;">Google フォト / ブラウザ</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ファイル同期</strong></td>
+<td style="text-align: left;">OneDrive / ネットワーク</td>
+<td style="text-align: left;">iCloud / AirDrop</td>
+<td style="text-align: left;">iCloud / AirDrop</td>
+<td style="text-align: left;">Google ドライブ / 近距離共有</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windows環境では、大量のモックアップ画像を効率的に一括処理（バッチ処理）できる点が強みです。</p>
+<h3>実手順（公式仕様）</h3>
+<ol>
+<li><strong>チェックリスト管理</strong>: Excel や OneNote を使用し、画面サイズ別（Desktop / Mobile / Tablet）の確認項目を入力します。</li>
+<li><strong>モックアップ作成・確認</strong>: ブラウザで Figma や Adobe XD を開き、レスポンシブ対応設計を行います。</li>
+<li><strong>画像最適化 (PowerToys Image Resizer)</strong>: </li>
+<li>完成したモックアップ画像を右クリックし、「Image Resizer」を選択します。</li>
+<li>「WebP」と「サイズ変更（例：幅1920px）」を設定して保存します。</li>
+<li><strong>ファイル共有</strong>: 最適化されたファイルを OneDrive またはローカルネットワーク経由でスマホへ同期させます。</li>
+</ol>
+<h3>標準機能の制限事項・代替手段</h3>
+<ul>
+<li><strong>制限</strong>: 「Image Resizer」がインストールされていない場合、右クリックメニューから直接サイズ変更や形式変換（WebP）を行うことはできません。<ul>
+<li><strong>代替手段</strong>: Microsoft Store から「PowerToys」を別途インストールするか、「Paint.NET」や「IrfanView」などのサードパーティ製ソフトを使用する必要があります。</li>
+</ul>
+</li>
+<li><strong>制限</strong>: 標準のフォトアプリでは、複数のチェックリスト項目ごとにバッチ処理で画像サイズを変換することができません（1枚ずつ操作が必要です）。</li>
+</ul>
+<h3>よくあるトラブルと解決法 (3 選)</h3>
+<ol>
+<li><strong>【エラー】PowerToys Image Resizer が起動しない</strong></li>
+<li><strong>原因</strong>: Windows Update で構成要素が更新され、互換性が失われた場合がある。</li>
+<li><strong>解決策</strong>: Microsoft Store の「Microsoft PowerToys」を再インストールし、「設定 &gt; アプリ &gt; 既定のアプリ」で画像拡張子の関連付けを確認する。</li>
+<li><strong>【失敗】WebP 形式への変換後、スマホ側で表示されない</strong></li>
+<li><strong>原因</strong>: Android や古い iOS デバイスでは WebP が標準サポートされていない場合がある（※iOS は最新バージョンから対応強化済みだが、OS バージョンによる差あり）。</li>
+<li><strong>解決策</strong>: 「Image Resizer」の出力形式を「JPEG/PNG」に変更するか、「Google フォト」側で再変換する。</li>
+<li><strong>【失敗】ファイルサイズが想定より大きく容量不足</strong></li>
+<li><strong>原因</strong>: 高解像度画像のまま WebP に変換している場合、圧縮率が低く大容量になることがある。</li>
+<li><strong>解決策</strong>: Image Resizer の設定で「品質（Quality）」を 80%〜90% に下げるか、「WebP Lossless」ではなく有損圧縮を選択する。</li>
+</ol>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>macOSでは、Finderの「クイックアクション」やAirDropを活用したシームレスな連携が特徴です。</p>
+<h3>実手順（公式仕様）</h3>
+<ol>
+<li><strong>チェックリスト管理</strong>: 「メモ」アプリまたは「Numbers」で画面サイズ別の確認項目を入力し、PDF/テキストとして保存します。</li>
+<li><strong>モックアップ画像の調整 (Finder クイックアクション)</strong>: </li>
+<li>Finder で画像を選択後、「プレビュー」アプリで開きます。</li>
+<li>「ファイル &gt; エクスポート…」およびツールバーのサイズスケーラを使用して、Web 用サイズへ調整します。</li>
+<li><strong>画像形式変換 (クイックアクション)</strong>: </li>
+<li>Finder の右クリックメニューから「クイックアクション &gt; WebP に変換（または JPEG）」を実行し、バッチ処理を行います。</li>
+<li><strong>同期</strong>: AirDrop または iCloud Drive を介して iPhone/iPad へファイルを転送します。</li>
+</ol>
+<h3>標準機能の制限事項・代替手段</h3>
+<ul>
+<li><strong>制限</strong>: 「クイックアクション」で直接「WebP」という形式を選択できるメニュー項目は、OS バージョンや macOS のアップデートにより非表示になることがあります（Apple サポーターガイドでは明確な WebP クイックアクション手順が常時保証されていない）。<ul>
+<li><strong>代替手段</strong>: 設定 &gt; 「クイックアクション」でカスタムアクションを追加するか、「Image Resizer for Mac」「FastStone Image Viewer」などのサードパーティ製アプリを使用します。</li>
+</ul>
+</li>
+<li><strong>制限</strong>: ショートカットキー（Command+K など）での即時なサイズ変更は標準プレビューではサポートされていません。</li>
+</ul>
+<h3>よくあるトラブルと解決法 (3 選)</h3>
+<ol>
+<li><strong>【エラー】クイックアクションメニューに「WebP」が表示されない</strong></li>
+<li><strong>原因</strong>: macOS のバージョンアップでデフォルトの形式が JPEG/PNG に固定され、WebP が標準非対応になった場合がある。</li>
+<li><strong>解決策</strong>: 「設定 &gt; クイックアクション」からカスタムアクションとして Web 変換ツールを追加するか、「プレビュー」アプリ内で手動エクスポート（ファイル形式選択）を行う。</li>
+<li><strong>【失敗】AirDrop で画像が「HEIF/HEVC」として転送され、Windows PC が開けない</strong></li>
+<li><strong>原因</strong>: iOS デバイス間や iPhone と Mac の間で HEIC 形式で保存・転送される設定になっている場合がある。</li>
+<li><strong>解決策</strong>: 「写真」アプリの設定から「HEIF/HEVC メディアを扱う」をオフにし、JPEG で保存するか、「プレビュー」で JPEG に変換してから AirDrop を行う。</li>
+<li><strong>【失敗】Finder のバッチ処理が一部ファイルだけ失敗する</strong></li>
+<li><strong>原因</strong>: ファイル名に特殊文字（日本語の全角スペースや記号）が含まれている場合、クイックアクションのスクリプト実行エラーになることがある。</li>
+<li><strong>解決策</strong>: 変換対象フォルダ内のファイル名を半角英数字のみに変更するか、「プレビュー」アプリ内で個別に処理する。</li>
+</ol>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>モバイル端末では、最終的な「ユーザー体験の確認」と「クイックな修正」に重点を置きます。</p>
+<h3>実手順（公式仕様）</h3>
+<ol>
+<li><strong>チェックリスト入力</strong>: 「メモ」または「Notes」で画面サイズ別の項目を入力し、共有ボタンから PC (Mac/Windows) と同期させます。</li>
+<li><strong>モックアップの確認・画像変換</strong>: </li>
+<li>「写真」アプリを開き、PC から受け取ったモックアップを表示します。</li>
+<li>編集モードに入り、「トリミング」「回転」を行い、画面サイズに合わせた構成を確認します。</li>
+<li><strong>形式変換と共有</strong>: </li>
+<li>「ショートカット」アプリを作成し、「写真から選択 → WebP に変換（または JPEG 圧縮）」のアクションを追加します。</li>
+<li>※iOS 標準機能のみでは直接 WebP エクスポートができないため、AirDrop で Mac/PC に戻して再処理するか、「Google フォト」でクラウド経由で最適化します。<ul>
+<li><strong>代替手段</strong>: 「写真」アプリで編集後、「共有 &gt; メッセージ/メール/AirDrop」で PC へ送信し、PC で再フォーマットします。</li>
+</ul>
+</li>
+</ol>
+<h3>標準機能の制限事項・代替手段</h3>
+<ul>
+<li><strong>制限</strong>: iOS の「写真」アプリおよびシステム設定では、画像を直接 WebP 形式にエクスポートするメニュー項目が存在しません（※Apple サポーターガイドには HEIF/HEVC の扱いのみ記載）。<ul>
+<li><strong>代替手段</strong>: 「ショートカット」アプリでサードパーティ製のアクションを追加するか、「Google フォト」のクラウド変換機能を利用し、ダウンロード時に WebP を選択します。</li>
+</ul>
+</li>
+<li><strong>制限</strong>: 標準カメラや写真アプリでは、高精細なモックアップを編集した際、自動的に解像度を下げる処理は行われません（手動でトリミングが必要です）。</li>
+</ul>
+<h3>よくあるトラブルと解決法 (3 選)</h3>
+<ol>
+<li><strong>【エラー】ショートカットで作成した WebP 変換アクションが実行できない</strong></li>
+<li><strong>原因</strong>: ショートカットアプリ内の「画像を圧縮」や「形式を変換」というアクションは、iOS の標準機能として公式に提供されていない（サードパーティ拡張が必要）。</li>
+<li><strong>解決策</strong>: 「Google フォト」の Web アプリから PC 経由で変換するか、「Image Optimizer for iOS」などの有料アプリを使用する。</li>
+<li><strong>【失敗】HEIF 形式のまま AirDrop で送信し、Windows PC が開けない</strong></li>
+<li><strong>原因</strong>: iPhone の「写真」設定がデフォルトで HEIC/HEIF を使用している場合がある。</li>
+<li><strong>解決策</strong>: 「設定 &gt; カメラ &gt; フォーマット」を「高効率 (HEIC)」から「標準 (JPEG)」に変更するか、AirDrop 送信時に形式変換オプションを選択する。</li>
+<li><strong>【失敗】トリミング後の画像が意図したサイズにならない</strong></li>
+<li><strong>原因</strong>: モックアップのグリッド表示と実際のピクセル数が一致しない場合がある（Retina ディスプレイの影響）。</li>
+<li><strong>解決策</strong>: 「写真」アプリ内で「編集 &gt; 回転/トリミング」を行う際、アスペクト比を固定して確認する。</li>
+</ol>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>AndroidはGoogleエコシステムとの親和性が高く、クラウド経由の管理がスムーズです。</p>
+<h3>実手順（公式仕様）</h3>
+<ol>
+<li><strong>チェックリスト管理</strong>: 「Google Keep」を使用し、画面サイズ別の項目を入力します。PCブラウザから同期して確認します。</li>
+<li><strong>モックアップの確認・画像変換</strong>: </li>
+<li>「Google フォト」アプリを開き、PC から共有されたモックアップを表示します。</li>
+<li>「編集」機能を使用してトリミングや明るさ調整を行い、モバイルでの視認性を確認します。</li>
+<li><strong>ファイル共有と最適化</strong>: </li>
+<li>「Google フォト」にアップロードした画像を「ダウンロード」する際、WebP形式を選択してPCへ取り込みます。</li>
+</ol>
+<h3>標準機能の制限事項・代替手段</h3>
+<ul>
+<li><strong>制限</strong>: デバイス標準のギャラリーアプリでは、複数の画像に対して一括で特定の解像度（例：幅720px）にリサイズする機能が制限されている場合があります。<ul>
+<li><strong>代替手段</strong>: 「Google フォト」の編集機能を利用するか、ブラウザ版「Google フォト」からPCへ同期して処理します。</li>
+</ul>
+</li>
+</ul>
+<h3>よくあるトラブルと解決法 (3 選)</h3>
+<ol>
+<li><strong>【エラー】共有した画像がプレビューできない</strong></li>
+<li><strong>原因</strong>: ファイル形式が特殊なWebPや高ビットレートの動画である場合、標準ギャラリーで対応していないことがある。</li>
+<li><strong>解決策</strong>: 「Google フォト」アプリを使用するか、ファイル拡張子をPNGに変換して再送する。</li>
+<li><strong>【失敗】PCとの同期が遅い</strong></li>
+<li><strong>原因</strong>: Wi-Fi環境が不安定、またはクラウドの同期設定がオフになっている。</li>
+<li><strong>解決策</strong>: Google ドライブの「オフラインで使用可能」設定を確認するか、クイック共有（Quick Share）を使用して直接転送する。</li>
+<li><strong>【失敗】画像サイズを小さくしても画質が著しく劣化する</strong></li>
+<li><strong>原因</strong>: 圧縮率が高すぎるか、リサイズ時に補間アルゴリズムが適切に適用されていない。</li>
+<li><strong>解決策</strong>: Google フォトの編集機能で「画質」を調整するか、PC側でPowerToys等を使って高品質なWebPとして書き出す。</li>
+</ol>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>Webサイト制作において、PCとスマホの両方で完璧な表示を実現するためには、単にデザインを作るだけでなく、「いかに効率よくデバイス間で情報を同期し、最適なアセットを配信するか」というワークフローの構築が鍵となります。</p>
+<p>今回紹介した4つのOSそれぞれの特性を活かしつつ、より快適な制作環境を整えるためには以下の周辺機器やツールの導入も検討してみることをおすすめします。</p>
+<ul>
+<li><strong>カラーマネジメントモニター</strong>: PCとスマホで色の再現性がズレるのを防ぐため、正確な色域を再現できるプロ向けモニターは必須です。</li>
+<li><strong>ペンタブレット</strong>: 細かなモックアップの修正や手書き風のデザイン確認を行う際、マウスよりも直感的な操作が可能になります。</li>
+<li><strong>外付けSSD</strong>: 高解像度のモックアップ素材や動画素材は容量を圧迫するため、高速な外付けSSDでプロジェクトごとに整理するのが効率的です。</li>
+<li><strong>画像編集ソフト</strong>: 標準機能では限界があるWebPの高度な圧縮やバッチ処理を行うために、Adobe PhotoshopやAffinity Photoなどの専用ソフトを組み合わせることで、制作の質とスピードが劇的に向上します。</li>
+</ul>
+<p>これらのツールとOSの機能を正しく使い分けることで、ストレスのないマルチデバイス対応のデザイン制作を実現しましょう。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://learn.microsoft.com/ja-jp/windows/powertoys/image-resizer">Image Resizer Windowsのユーティリティ - PowerToys | Microsoft Learn</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/guide/preview/prvw2015/mac">Macの「プレビュー」で画像を切り取る/サイズ変更する/回転する - Apple サポート (日本)</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/guide/mac-help/mchl97ff9142/mac">MacのFinderでクイックアクションを実行する（イメージを変換） - Apple サポート (日本)</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/116944">Apple製のデバイスでHEIF／HEVCメディアを扱う - Apple サポート (日本)</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/guide/shortcuts/welcome/ios">ショートカット ユーザガイド - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/photos/answer/6128850?hl=ja">写真を編集する - Google フォト ヘルプ</a></li>
+<li><strong>[共通]</strong> <a href="https://developers.google.com/speed/webp/docs/cwebp">cwebp | WebP Official Documentation | Google for Developers</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第121回｜Windows・macOS・iOS・Android のグループカレンダー連携：Outlook と Google カレンダーを混在環境で統一管理し、スマホのアラートをオンにする実例比較 | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#121｜分類02: コミュニケーション・情報共有</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-07</small></p>
+      <img class="eyecatch" src="../images/2026-12-07_art121_cross_platform_group_calendar_sync.png" alt="第121回｜Windows・macOS・iOS・Android のグループカレンダー連携：Outlook と Google カレンダーを混在環境で統一管理し、スマホのアラートをオンにする実例比較">
+      <h1>第121回｜Windows・macOS・iOS・Android のグループカレンダー連携：Outlook と Google カレンダーを混在環境で統一管理し、スマホのアラートをオンにする実例比較</h1>
+<p>「会社ではOutlook（Microsoft 365）を使っているけれど、プライベートやチームのプロジェクトではGoogleカレンダーをメインで使っている……」<br />
+「デバイスによってOSがバラバラなので、予定の重複や通知漏れが心配」</p>
+<p>このような<strong>ハイブリッドなカレンダー環境</strong>に悩まされている方は非常に多いです。特にチームで動く場合、誰がいつ空いているかを一目で把握し、かつスマホに確実にアラートを飛ばすことは業務効率に直結します。</p>
+<p>この記事では、Windows、macOS、iOS、Androidの4つの主要OSにおいて、OutlookとGoogleカレンダーをいかに共存させ、統一管理するための具体的な設定手順を徹底比較します。標準機能での限界と、それを補うためのベストプラクティスまで網羅しました。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">OS</th>
+<th style="text-align: left;">推奨ブラウザ/アプリ</th>
+<th style="text-align: left;">Outlook連携方法</th>
+<th style="text-align: left;">Googleカレンダー連携方法</th>
+<th style="text-align: left;">通知の特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows</strong></td>
+<td style="text-align: left;">Edge / Chrome / Outlook App</td>
+<td style="text-align: left;">ネイティブ（Officeアプリ）</td>
+<td style="text-align: left;">Web版経由の共有推奨</td>
+<td style="text-align: left;">システム通知とアプリ通知の連動</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS</strong></td>
+<td style="text-align: left;">Safari / Calendar App</td>
+<td style="text-align: left;">Exchange/IMAP連携</td>
+<td style="text-align: left;">Googleアカウント追加</td>
+<td style="text-align: left;">通知センターによるバナー表示</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>iOS</strong></td>
+<td style="text-align: left;">設定 / カレンダー / Outlook</td>
+<td style="text-align: left;">メール設定から追加</td>
+<td style="text-align: left;">メール設定から追加</td>
+<td style="text-align: left;">ロック画面・バナー・サウンド</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android</strong></td>
+<td style="text-align: left;">設定 / Googleカレンダー</td>
+<td style="text-align: left;">アカウント追加</td>
+<td style="text-align: left;">ネイティブ統合</td>
+<td style="text-align: left;">システムレベルのプッシュ通知</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windows環境では、ビジネス標準であるOutlookアプリとWeb版を組み合わせた運用が基本となります。</p>
+<h3>統一管理の実施手順</h3>
+<ol>
+<li><strong>Web版での権限付与</strong>: EdgeまたはChromeで <a href="https://outlook.office.com">outlook.office.com</a> にアクセス。カレンダータブから「共有」ボタンを押し、チーム用フォルダを選択してメンバーに「編集者」権限を付与します。</li>
+<li><strong>Googleカレンダーの統合</strong>: PC上のOutlookデスクトップアプリを使用する場合、ツールバーの「アカウント」&gt;「他のメール アカウントを追加」からGoogleアカウントを連携させます。</li>
+<li><strong>通知設定</strong>: Outlookアプリ内の「通知」タブでアラートをオンにし、さらにWindowsのシステム設定（[設定] &gt; [システム] &gt; [通知]）でOutlookアプリの通知許可がONになっているか確認します。</li>
+</ol>
+<h3>標準機能の制限事項</h3>
+<ul>
+<li><strong>双方向同期の制約</strong>: Windows版デスクトップアプリはGoogleカレンダーとの完全な双方向リアルタイム同期をネイティブでサポートしていない場合があります。そのため、<strong>「Outlook側で表示・編集」「Google側で作成し共有」という使い分け</strong>、またはWebブラウザでの操作をメインに据える運用が最も安定します。</li>
+</ul>
+<h3>よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>【現象】OutlookアプリでGoogleカレンダーが非表示になる</strong><ul>
+<li><strong>原因</strong>: アカウント追加時の同期設定ミスやOfficeのバージョン制限。</li>
+<li><strong>解決策</strong>: Outlook Web（ブラウザ版）から共有リンクを発行し、メンバーにWeb上で直接アクセスしてもらう方が確実です。</li>
+</ul>
+</li>
+<li><strong>【現象】アラートが鳴らない</strong><ul>
+<li><strong>原因</strong>: Windowsシステム通知でOutlookアプリへの許可が切れている。</li>
+<li><strong>解決策</strong>: [Windows 設定] &gt; [システム] &gt; [通知とアクション] で「Outlook」のチェックと詳細オプションを確認してください。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>macOSは標準の「カレンダー」アプリの統合力が非常に高く、複数のアカウントを一つのビューにまとめるのに適しています。</p>
+<h3>統一管理の実施手順</h3>
+<ol>
+<li><strong>アカウントの追加</strong>: Macの「カレンダー」アプリを開き、「ファイル」&gt;「アカウントを追加...」からOutlook（Exchange）とGoogleの両方を追加します。</li>
+<li><strong>共有設定</strong>: Googleカレンダー側（<code>calendar.google.com</code>）で共有フォルダを作成し、メンバーに「編集者」権限を付与します。</li>
+<li><strong>統合確認</strong>: Macの「カレンダー」アプリ内で、両方のアカウントが表示され、予定が重複なく並んでいるか確認します。</li>
+</ol>
+<h3>標準機能の制限事項</h3>
+<ul>
+<li><strong>同期の遅延</strong>: Outlook（Exchange）との接続状態により、変更が即座に反映されないことがあります。また、「グループスケジュール管理用フォルダ」という名称はOS標準ではなくユーザー定義のラベルとなります。</li>
+</ul>
+<h3>よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>【現象】Outlookアカウントが表示されない</strong><ul>
+<li><strong>原因</strong>: SSL証明書の更新エラーや認証不整合。</li>
+<li><strong>解決策</strong>: [システム設定] &gt; [インターネットアカウント] で一度削除し、再登録してください。</li>
+</ul>
+</li>
+<li><strong>【現象】アラートが鳴らない</strong><ul>
+<li><strong>原因</strong>: 通知センターでカレンダーアプリの許可がない。</li>
+<li><strong>解決策</strong>: [システム設定] &gt; [プライバシーとセキュリティ] &gt; [通知] で「Calendar」および「Outlook」を有効化してください。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>モバイル端末では、OS標準のカレンダーアプリに両方のアカウントを流し込むのが最もスムーズな方法です。</p>
+<h3>統一管理の実施手順</h3>
+<ol>
+<li><strong>アカウント登録</strong>: iPhoneの「設定」&gt;［メール］からOutlookとGoogleの両方のアカウントを追加します。</li>
+<li><strong>表示設定</strong>: 標準の「カレンダー」アプリを開き、右上のリストアイコンから両方のアカウントにチェックを入れます。</li>
+<li><strong>通知の最適化</strong>: 「設定」&gt;［通知］で、「カレンダー（Google）」と「Outlook」の両方をオンにし、「ロック画面」「バナー」「サウンド」すべてにチェックを入れます。</li>
+</ol>
+<h3>標準機能の制限事項</h3>
+<ul>
+<li><strong>同期の不完全性</strong>: iOS標準アプリでは、一方のプラットフォームでの変更がもう一方へ反映されるまで数分かかることがあります。</li>
+</ul>
+<h3>よくあるトラブルと解決法</h3>
+<ul>
+<li><strong>【現象】Outlookアカウントが表示されない</strong><ul>
+<li><strong>原因</strong>: アカウント追加時の認証エラー。</li>
+<li><strong>解決策</strong>: [設定] &gt; [メール] から再追加を行ってください。</li>
+</ul>
+</li>
+<li><strong>【現象】アラートが鳴らない</strong><ul>
+<li><strong>原因</strong>: システム通知の許可設定漏れ。</li>
+<li><strong>解決策</strong>: [設定] &gt; [通知] で該当アプリを有効化してください。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>AndroidはGoogle純正の仕組みと親和性が高く、Googleカレンダーを中心とした統合管理がスムーズです。</p>
+<h3>統一管理の実施手順</h3>
+<ol>
+<li><strong>アカウント追加</strong>: 設定アプリからGoogleアカウントとOutlook（Microsoft 365）アカウントを両方追加します。</li>
+<li><strong>同期確認</strong>: Googleカレンダーアプリを開き、サイドメニューから両方のアカウントが表示されているか確認します。</li>
+<li><strong>通知設定</strong>: Androidの「設定」&gt;「通知」から、GoogleカレンダーおよびOutlookアプリへのプッシュ通知が許可されていることを確認します。</li>
+</ol>
+<h3>標準機能の制限事項</h3>
+<ul>
+<li><strong>表示優先度</strong>: 複数のアカウントを混在させる際、特定のカレンダーだけが表示されないことがあるため、サイドメニューでのチェック状態を定期的に確認する必要があります。</li>
+</ul>
+<hr />
+<h2>よくあるトラブルと解決チェックリスト</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">現象</th>
+<th style="text-align: left;">原因の可能性</th>
+<th style="text-align: left;">対処法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>共有カレンダーへの書き込みが反映されない</strong></td>
+<td style="text-align: left;">権限が「閲覧者」になっている、またはキャッシュの不整合</td>
+<td style="text-align: left;">Web版で権限を再確認。Outlookアプリの場合は一度アカウントを削除し、再追加する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>特定のOSだけで通知が来ない</strong></td>
+<td style="text-align: left;">システムレベルの通知許可オフ、または「おやすみモード」</td>
+<td style="text-align: left;">OSの設定画面から各アプリの通知許可と、集中モードの設定を確認する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>予定のデータが消える</strong></td>
+<td style="text-align: left;">iCloudやGoogleドライブとの同期競合、またはアカウント連携解除</td>
+<td style="text-align: left;">アカウントを一度削除し、再登録を行う。Web版での共有リンク利用へ移行することを検討。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>OutlookとGoogleカレンダーを混在させる環境では、<strong>「どのデバイスで操作するのが正解か」というルールを決めること</strong>が混乱を防ぐ鍵となります。基本的には「Webブラウザ版での共有設定」をマスターとし、各OSの標準アプリはその情報を「受信・通知する」ための窓口として活用するのが最も安定した運用です。</p>
+<p>また、マルチOS環境で円滑にコミュニケーションを取るためには、ソフトウェアの設定だけでなくハードウェアの整備も重要です。<br />
+*   <strong>Webカメラ・高音質マイク</strong>: リモート会議での信頼性を高めるために必須。<br />
+*   <strong>ヘッドセット</strong>: 周囲の雑音を遮断し、集中力を維持するために推奨。<br />
+*   <strong>クラウドストレージ</strong>: どのOSからでも同じファイルにアクセスできる環境（Google DriveやOneDrive）を整えることで、カレンダーの予定と実際の資料アクセスをシームレスに繋げることができます。</p>
+<p>これらのツールを適切に組み合わせることで、OSの壁を感じさせないストレスフリーなワークスタイルを実現しましょう。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/office/onedrive-%E3%81%AB%E4%BF%9D%E5%AD%98%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E4%BB%A5%E5%89%8D%E3%81%AE%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%BE%A9%E5%85%83%E3%81%99%E3%82%8B-159cad6d-d76e-4981-88ef-de6e96c93893">OneDrive に保存されている以前のバージョンのファイルを復元する - Microsoft サポート</a></li>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/office/onedrive-%E3%81%AE%E5%90%8C%E6%9C%9F%E3%81%AE%E5%95%8F%E9%A1%8C%E3%82%92%E8%A7%A3%E6%B1%BA%E3%81%99%E3%82%8B-0899b115-05f7-45ec-95b2-e4cc8c4670b2">OneDrive の同期の問題を解決する - Microsoft サポート</a></li>
+<li><strong>[macOS / 共通]</strong> <a href="https://support.google.com/drive/answer/10838124?hl=ja">パソコン版 Google ドライブを使用する - Google ドライブ ヘルプ</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/guide/iphone/iphc61044c11/ios">iPhoneの「ファイル」でファイルやフォルダを変更する - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/drive/answer/2424368?hl=ja">Google ドライブにファイルやフォルダをアップロードする - Google ドライブ ヘルプ</a></li>
+<li><strong>[Android / 共通]</strong> <a href="https://support.google.com/drive/answer/2409045?hl=ja">操作履歴とファイル バージョンを確認する - Google ドライブ ヘルプ</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "work_id": "art123-design-mockup-checklist-sync",
+  "model": "shosetsu:latest",
+  "chunks": 5,
+  "applied": [
+    {
+      "chunk": 1,
+      "category": "誤字・脱字",
+      "original": "Google Keep / Keep",
+      "fix": "Google Keep",
+      "reason": "「Keep」が重複しているため、簡潔に修正。"
+    },
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "「WebpLossless」ではなく有損圧縮を選択する。",
+      "fix": "「WebP Lossless」ではなく有損圧縮を選択する。",
+      "reason": "WebPの表記が小文字になっているため修正。"
+    },
+    {
+      "chunk": 3,
+      "category": "誤字・脱字",
+      "original": "ショートカットキー（Command+K など）での即座なサイズ変更は標準プレビューではサポートされていません。",
+      "fix": "ショートカットキー（Command+K など）での即時なサイズ変更は標準プレビューではサポートされていません。",
+      "reason": "「即座な」という表現が不自然。文脈上「即時な」「一括での」などが適切。"
+    }
+  ],
+  "rejected": [
+    {
+      "chunk": 3,
+      "category": "誤字・脱字",
+      "original": "ショートカットキー（Command+K など）での即座なサイズ変更は標準プレビューではサポートされていません。",
+      "fix": "ショートカットキー（Command+K など）での即座なサイズ変更は標準プレビューではサポートされていません。",
+      "reason": "「即座な」という表現が不自然。文脈上「即時な」または「一括での」などが適切だが、指示に従い最小限の修正を提案。",
+      "why": "変わっていない"
+    },
+    {
+      "chunk": 4,
+      "category": "誤字・脱字",
+      "original": "iPhone の「写真」設定がデフォルトで HEIC/HEIF を使用している場合がある。",
+      "fix": "iPhone の「写真」設定がデフォルトで HEIC/HEIF を使用している場合がある。",
+      "reason": "修正不要。しかし、文脈上 HEIC が一般的であるため、正確な表記を維持。",
+      "why": "変わっていない"
+    },
+    {
+      "chunk": 4,
+      "category": "その他",
+      "original": "「Google フォト」の Web アプリから PC 経由で変換するか",
+      "fix": "「Google フォト」の Web 版アプリから PC を通じて変換するか",
+      "reason": "「Web アプリ」という表現がやや不自然なため修正。",
+      "why": "種類が「その他」（直す対象の外）"
+    },
+    {
+      "chunk": 5,
+      "category": "誤字・脱字",
+      "original": "Google ドライブの「オフラインで使用可能」設定を確認するか",
+      "fix": "Google ドライブの「オフラインで使用可能」設定を確認するか",
+      "reason": "修正不要。文章として成立しており、誤りはない。",
+      "why": "変わっていない"
+    }
+  ],
+  "seconds": 33
+}

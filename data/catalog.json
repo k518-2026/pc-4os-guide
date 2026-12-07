@@ -1596,5 +1596,89 @@
       "事務作業",
       "Word"
     ]
+  },
+  {
+    "id": "art121-cross-platform-group-calendar-sync",
+    "article_num": 121,
+    "cat_num": 2,
+    "category": "コミュニケーション・情報共有",
+    "task_topic": "第121回｜Windows・macOS・iOS・Android のグループカレンダー連携：Outlook と Google カレンダーを混在環境で統一管理し、スマホのアラートをオンにする実例比較｜Windows・macOS・iOS・Android",
+    "title": "第121回｜Windows・macOS・iOS・Android のグループカレンダー連携：Outlook と Google カレンダーを混在環境で統一管理し、スマホのアラートをオンにする実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "cross-platform-group-calendar-sync",
+      "outlook-google-integration",
+      "group-schedule-management",
+      "calendar-notification-setup"
+    ]
+  },
+  {
+    "id": "art122-web-form-auto-fill-cross-os-comparison",
+    "article_num": 122,
+    "cat_num": 3,
+    "category": "情報収集・リサーチ・Web利用",
+    "task_topic": "Web フォーム記入時の「自動入力」機能の OS 間比較と、セキュリティリスクのあるサイトでの注意点｜Windows・macOS・iOS・Android",
+    "title": "第123回 Web フォームでブラウザが勝手に記憶して変な情報登録されちゃうトラブル対策：Chrome/Edge/Safari/Firefox の「自動保存機能」を Windows/macOS/iOS/Android で管理する実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "web form",
+      "auto fill password",
+      "browser security",
+      "chrome autofill settings"
+    ]
+  },
+  {
+    "id": "art123-design-mockup-checklist-sync",
+    "article_num": 123,
+    "cat_num": 4,
+    "category": "画像・イラスト・デザイン制作",
+    "task_topic": "デザイン制作：Web サイトモックアップ用のチェックリストを PC とスマホで連携させ、画面サイズ別の確認項目を入力する実例比較｜Windows・macOS・iOS・Android",
+    "title": "「第123回」デザイン制作：Web サイトモックアップ用のチェックリストを PC とスマホで連携させ、画面サイズ別の確認項目を入力する実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "デザインチェックリスト",
+      "レスポンシブ対応設計",
+      "PC スマホ データ同期",
+      "Web モックアップ作成"
+    ]
+  },
+  {
+    "id": "art124-cross-platform-audio-recording-setup",
+    "article_num": 124,
+    "cat_num": 5,
+    "category": "動画・音声・音楽制作",
+    "task_topic": "第124回：PCとスマホを音声制作のハイブリッド環境に！Windows/Macで録音編集し、iPhone/Androidで波形確認＆SNSシェアする実例比較",
+    "title": "「Cross-Platform Audio Recording & Waveform Check」｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "音声制作",
+      "ポッドキャスト録音",
+      "DAW活用",
+      "波形確認アプリ"
+    ]
+  },
+  {
+    "id": "art125-3d-model-viewer-cross-platform-comparison",
+    "article_num": 125,
+    "cat_num": 6,
+    "category": "3D・CAD・ものづくり",
+    "task_topic": "第125回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#6: 3D・CAD・ものづくり）：Web ブラウザで開ける無料「3D モデルビューア」の機能比較と、Office ファイル（.sldprt/.step など）をスマホから PC に持ち出しつつ、ブラウザ上で形状を確認してサイズチェックする実例｜Windows・macOS・iOS・Android",
+    "title": "第125回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較（3D モデル閲覧と簡易設計確認）：Web ブラウザで開ける無料ビューアを実際に使って「Office ファイル」の形状確認やサイズチェックができるか試す｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "3Dモデル",
+      "CADデータ閲覧",
+      "STEPファイル",
+      "ブラウザでの3D表示"
+    ]
+  },
+  {
+    "id": "art126-code-editor-comparison-windows-mac-ios-android",
+    "article_num": 126,
+    "cat_num": 7,
+    "category": "プログラミング・ソフトウェア開発",
+    "task_topic": "PC・スマホ作業を Windows・macOS・iOS・Android の4OS で実例比較する初心者向けブログの新規記事テーマ（第126回）｜分類#7: プログラミング・ソフトウェア開発：VS Code を Web ブラウザ版とローカルアプリで使い分け、コードエディタの機能差を体感して「PC はブラウザ、スマホは専用アプリ」の最適なワークフロー構築",
+    "title": "第126回｜Windows・macOS・iOS・Android の VS CODE エディタ比較：Web ブラウザ版とローカルアプリでコードを書く違いを実験し、「どこでも開発できる環境」を初心者向けに整える実例｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "VS Code Web",
+      "Code Editor Comparison",
+      "Mobile Programming",
+      "Cross-platform Development"
+    ]
   }
 ]
