@@ -1680,5 +1680,47 @@
       "Mobile Programming",
       "Cross-platform Development"
     ]
+  },
+  {
+    "id": "art127-cross-platform-qr-code-generator-comparison",
+    "article_num": 127,
+    "cat_num": 8,
+    "category": "Web制作・ブログ・デジタルマーケティング",
+    "task_topic": "Web制作・ブログ・デジタルマーケティング",
+    "title": "Web用QRコード生成：WindowsでデザインしてiPhone/Androidで即座に印刷テスト｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "QRコード生成ツール比較",
+      "スマホ印刷実例",
+      "MacとiCloud連携",
+      "Androidアプリ活用"
+    ]
+  },
+  {
+    "id": "art128-data-analysis-jupyter-mobile-web-vs-desktop",
+    "article_num": 128,
+    "cat_num": 9,
+    "category": "データ分析・科学計算・AI活用",
+    "task_topic": "データ分析と科学計算入門：PC とスマホで Python (Pandas/Jupyter) を使い分ける実例比較（第128回）｜Windows・macOS・iOS・Android",
+    "title": "【第128回】データ分析と科学計算入門：PC とスマホで Python (Pandas/Jupyter) を使い分ける実例比較（Web ブラウザ版 JupyterLab vs ローカル環境）｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "Python",
+      "Jupyter Lab",
+      "データ分析",
+      "科学計算"
+    ]
+  },
+  {
+    "id": "art129-system-maintenance-disk-health-check-4-os",
+    "article_num": 129,
+    "cat_num": 10,
+    "category": "システム管理・OS設定・メンテナンス",
+    "task_topic": "システム管理のディスクヘルスチェック：S.M.A.R.T.情報の確認と予兆検知｜Windows・macOS・iOS・Android",
+    "title": "PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（第129回）：システム管理のディスクヘルスチェック：S.M.A.R.T.情報の確認と予兆検知｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "SSD寿命診断",
+      "HDD S.M.A.R.T.",
+      "Disk Utility Mac",
+      "健康状態監視"
+    ]
   }
 ]
