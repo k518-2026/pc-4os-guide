@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC・スマホ作業を Windows 11 / macOS / iOS / Android の 4 OS で実例比較する初心者向けブログの新規記事テーマ（第129回）：システム管理のディスクヘルスチェック：S.M.A.R.T.情報の確認と予兆検知｜Windows・macOS・iOS・Android | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#129｜分類10: システム管理・OS設定・メンテナンス</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-08</small></p>
+      
+      <h1>PC・スマホ作業を Windows 11 / macOS / iOS / Android の 4 OS で実例比較する初心者向けブログの新規記事テーマ（第129回）：システム管理のディスクヘルスチェック：S.M.A.R.T.情報の確認と予兆検知｜Windows・macOS・iOS・Android</h1>
+<p>「最近、パソコンやスマホの動作がなんだか重い……」「大事なデータが入っているのに、いつ壊れるか不安」そんな悩みを感じたことはありませんか？</p>
+<p>デバイスの不調は、単なるソフトのバグだけでなく、物理的なストレージ（SSDやHDD）の寿命が近づいているサインであることも少なくありません。データの消失を防ぐためには、「空き容量」をチェックするだけでなく、<strong>「ディスクの健康状態（ヘルス）」</strong>を定期的に監視することが不可欠です。</p>
+<p>この記事では、Windows 11、macOS、iOS、Androidの4つの主要OSにおいて、ストレージの健康状態を確認する方法や、注意すべき制限事項について徹底比較します。初心者の方でも実践できる手順を分かりやすく解説します。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">OS</th>
+<th style="text-align: left;">ストレージ確認方法</th>
+<th style="text-align: left;">S.M.A.R.T.詳細表示</th>
+<th style="text-align: left;">特徴・備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows 11</strong></td>
+<td style="text-align: left;">設定アプリ / コマンドプロンプト</td>
+<td style="text-align: left;">標準機能では制限あり</td>
+<td style="text-align: left;">詳細確認にはサードパーティ製ツールが推奨される。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS</strong></td>
+<td style="text-align: left;">ディスクユーティリティ</td>
+<td style="text-align: left;">Intel機のみ標準対応</td>
+<td style="text-align: left;">Apple Silicon機は標準機能での表示に制限あり。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>iOS</strong></td>
+<td style="text-align: left;">設定アプリ</td>
+<td style="text-align: left;"><strong>非対応</strong></td>
+<td style="text-align: left;">セキュリティ上、詳細なヘルス情報は公開されない。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android</strong></td>
+<td style="text-align: left;">設定アプリ / メーカー独自ツール</td>
+<td style="text-align: left;"><strong>非対応</strong></td>
+<td style="text-align: left;">機種により「デバイスケア」等の診断機能がある。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windowsでは、システムの状態を把握するための複数のアプローチがありますが、標準機能だけでは詳細な故障予兆（S.M.A.R.T.）を完全に把握できない点に注意が必要です。</p>
+<h3>公式手順・実例操作</h3>
+<ul>
+<li>
+<p><strong>方法 A（推奨）：ストレージ センサーを使用</strong></p>
+<ol>
+<li>「設定」&gt;「システム」&gt;「ストレージ」を開く。</li>
+<li>ドライブの容量使用状況グラフが表示されます。<br />
+<em>※注記：ここでの確認はあくまで「空き容量」であり、S.M.A.R.T.の詳細な健康数値（温度や再書き込み回数など）は表示されません。</em></li>
+</ol>
+</li>
+<li>
+<p><strong>方法 B（詳細確認）：コマンドプロンプトで状態取得</strong></p>
+<ol>
+<li>「Windows キー + X」を押し、「ターミナル（管理者）」または「コマンドプロンプト（管理者）」を選択します。</li>
+<li>以下のコマンドを入力して実行します。<br />
+<code>wmic diskdrive get status, model, size, capacity</code></li>
+<li><code>Status</code> が <code>OK</code> と表示されれば、物理的な致命的エラーは発生していないと判断できます。<br />
+<em>※注記：完全なS.M.A.R.T.数値の閲覧には標準機能では非対応です。詳細を知りたい場合は「CrystalDiskInfo」などのサードパーティ製ツールを併用するのが一般的です。</em></li>
+</ol>
+</li>
+<li>
+<p><strong>方法 C：デバイスマネージャーでの基本確認</strong></p>
+<ol>
+<li>「スタートボタン」を右クリックし「デバイスマネージャー」を開く。</li>
+<li>「ディスクドライブ」を展開し、対象のドライブを右クリックして「プロパティ」を選択。</li>
+<li>一部のバージョンでは「S.M.A.R.T.情報」タブが表示されることがありますが、基本的には表示されないことが多いです。</li>
+</ol>
+</li>
+</ul>
+<h3>標準機能の制限事項・注意点</h3>
+<ul>
+<li><strong>S.M.A.R.T.数値の詳細閲覧不可</strong>：標準アプリやコマンドプロンプトでは、温度や代替処理済みのセクタ数などの詳細な項目（ID:5, ID:197など）を表示できません。</li>
+<li><strong>警告メッセージの非表示化リスク</strong>：S.M.A.R.T.エラーが発生しても、標準機能だけでは即座にアラートを出す仕組みがないため、定期的な外部ツールによるチェックが推奨されます。</li>
+</ul>
+<h3>よくあるトラブルと解決法（3 選）</h3>
+<ol>
+<li><strong>「ストレージ センサー」でドライブが見つからない場合</strong></li>
+<li><strong>原因</strong>：USBドライブや外付けHDDは対象外であるか、ドライバに異常がある可能性があります。</li>
+<li><strong>解決策</strong>：内蔵SSD/HDDのみが正確に反映されることを理解し、外部接続機器は物理的な接続を再確認してください。</li>
+<li><strong>「コマンドプロンプト」でエラーが出る（アクセス拒否）</strong></li>
+<li><strong>原因</strong>：管理者権限不足またはドライブのロック状態です。</li>
+<li><strong>解決策</strong>：「Windows キー + X」から「ターミナル（管理者）」を開き、再度実行してください。</li>
+<li><strong>S.M.A.R.T.情報が正しく表示されない場合</strong></li>
+<li><strong>原因</strong>：SSD製造元の制御チップが標準プロトコルに対応していないケースがあります。</li>
+<li><strong>解決策</strong>：メーカー公式サイトから提供されている診断ソフト（例：Samsung Magician, WD Dashboard）を使用してください。</li>
+</ol>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>Macの場合、Intel製チップを搭載したモデルとAppleシリコン（M1/M2/M3等）を搭載したモデルで、標準機能の挙動が大きく異なります。</p>
+<h3>公式手順・実例操作</h3>
+<ul>
+<li>
+<p><strong>方法 A：ディスクユーティリティで S.M.A.R.T. 確認</strong></p>
+<ol>
+<li>「Finder」&gt;「アプリケーション」&gt;「ユーティリティ」を開く。</li>
+<li>「ディスクユーティリティ」を起動し、左側のドライブを選択。</li>
+<li>上部メニューの「表示」&gt;「S.M.A.R.T.情報」をクリック（※Intelチップ搭載機のみ）。</li>
+</ol>
+</li>
+<li>
+<p><strong>方法 B：システム設定からのストレージ確認</strong></p>
+<ol>
+<li>「Apple メニュー」&gt;「システム設定」&gt;「一般」&gt;「ストレージ」。</li>
+<li>ここでは空き容量の確認は可能ですが、S.M.A.R.T.の詳細数値は表示されません。</li>
+</ol>
+</li>
+</ul>
+<h3>標準機能の制限事項・注意点</h3>
+<ul>
+<li><strong>M1/M2/M3 チップ搭載 Mac の非対応</strong>：Apple Siliconを搭載したモデルでは、「ディスクユーティリティ」内の「S.M.A.R.T.情報」メニューがグレーアウトし、表示できない仕様になっています。これはAppleが意図的に標準機能から外しているためです。</li>
+<li><strong>APFS 形式の制限</strong>：近年のMacは新しいSSDとAPFS形式を組み合わせているため、数値よりもシステムログによる異常検知に依存する傾向があります。</li>
+</ul>
+<h3>よくあるトラブルと解決法（3〜4 選）</h3>
+<ol>
+<li><strong>「S.M.A.R.T.情報」メニューがグレーアウトしている場合</strong></li>
+<li><strong>原因</strong>：Apple Siliconチップ搭載Macの仕様です。</li>
+<li><strong>解決策</strong>：サードパーティ製ツール「Smart Utility for macOS」や「DriveDx」などの導入を検討してください（※これらは有料ソフトの場合が多いです）。</li>
+<li><strong>「ディスクユーティリティ」でドライブが選択できない場合</strong></li>
+<li><strong>原因</strong>：起動ボリュームとして設定されているためロックがかかっている。</li>
+<li><strong>解決策</strong>：左側のリストから「Macintosh HD」以外の外付けSSD/HDDを選択して確認してください。内蔵ストレージの確認は再起動時にのみ可能な場合があります。</li>
+<li><strong>「S.M.A.R.T.情報」をクリックしても反応しない場合</strong></li>
+<li><strong>原因</strong>：OSのバージョンアップに伴うUI変更や、ハードウェアの深刻な障害によるアクセス不能。</li>
+<li><strong>解決策</strong>：「システム設定」&gt;「一般」&gt;「ストレージ」で容量使用率を確認し、急激に増えている場合はバックアップを最優先してください。</li>
+</ol>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>iOSデバイスは非常に高度なセキュリティとプライバシー保護が施されているため、ユーザーがハードウェアの低レイヤーな情報にアクセスすることは極めて制限されています。</p>
+<h3>公式手順・実例操作</h3>
+<ul>
+<li>
+<p><strong>方法 A：設定アプリからのストレージ確認</strong></p>
+<ol>
+<li>「設定」&gt;［ユーザー名］&gt;「iPhone ストレージ」（iPadも同様）を開く。</li>
+<li>アプリごとの使用量と総容量の確認が可能です。</li>
+</ol>
+</li>
+<li>
+<p><strong>S.M.A.R.T.情報の有無</strong>：iOS標準機能では S.M.A.R.T. 数値の表示は<strong>非対応</strong>です。</p>
+</li>
+</ul>
+<h3>標準機能の制限事項・注意点</h3>
+<ul>
+<li><strong>OS の閉鎖性による情報隠蔽</strong>：Appleはセキュリティとプライバシー保護のため、ストレージコントローラーの詳細な健康状態をユーザーに公開しない設計になっています。</li>
+<li><strong>代替手段としての「再起動」</strong>：iOSでは不具合解消の第一歩として常時推奨されますが、これだけでディスク故障を検知することはできません。</li>
+</ul>
+<h3>よくあるトラブルと解決法（3 選）</h3>
+<ol>
+<li><strong>「ストレージ」画面で容量使用率が急増している場合</strong></li>
+<li><strong>原因</strong>：アプリのキャッシュ肥大や写真データの蓄積。</li>
+<li><strong>解決策</strong>：「設定」&gt;［ユーザー名］&gt;「iCloud ストレージ」&gt;「管理」から不要なデータを削除するか、大きなファイルを整理してください。</li>
+<li><strong>「ストレージ」画面が表示されない場合</strong></li>
+<li><strong>原因</strong>：OSのアップデート直後や設定の誤操作。</li>
+<li><strong>解決策</strong>：アプリを再起動し、一度ホームボタン（またはサイドボタン）から入り直してください。改善しない場合はAppleサポートへ連絡が必要です。</li>
+<li><strong>「ストレージがいっぱいで書き込めない」というエラーが出る場合</strong></li>
+<li><strong>原因</strong>：物理的なSSD寿命ではなく、論理的な容量不足である可能性が高い（S.M.A.R.T.で検知できないため）。</li>
+<li><strong>解決策</strong>：写真/ビデオをiCloudフォトライブラリに移動させたり、不要なアプリを削除したりして空き領域を作ってください。</li>
+</ol>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>AndroidもiOSと同様に、標準設定では詳細なハードウェアヘルスチェック機能は公開されていませんが、メーカー独自のツールで補完されることがあります。</p>
+<h3>公式手順・実例操作</h3>
+<ul>
+<li>
+<p><strong>方法 A：設定アプリからのストレージ確認</strong></p>
+<ol>
+<li>「設定」&gt;［ユーザー名］または「システム」&gt;「ストレージ」。</li>
+<li>アプリごとの使用量やキャッシュの確認が可能です。</li>
+</ol>
+</li>
+<li>
+<p><strong>S.M.A.R.T.情報の有無</strong>：Android標準機能では S.M.A.R.T. 数値の表示は<strong>非対応</strong>です。</p>
+</li>
+</ul>
+<h3>標準機能の制限事項・注意点</h3>
+<ul>
+<li><strong>メーカー独自 UI の多様性</strong>：Samsung Galaxyは「Device Care」アプリでストレージ診断を行うことがありますが、S.M.A.R.T.詳細までは出ないのが一般的です。PixelやSonyなどでも同様に、健康状態の詳細数値は非公開です。</li>
+<li><strong>セキュリティポリシー</strong>：Windows/macOSと異なり、Android標準ではコントローラーレベルの情報を開示しないのが原則です。</li>
+</ul>
+<h3>よくあるトラブルと解決法（3〜4 選）</h3>
+<ol>
+<li><strong>「ストレージ」画面で「保存領域が不足しています」と警告が出る場合</strong></li>
+<li><strong>原因</strong>：内部SSD/HDDの容量限界に達しているか、システムファイルへの書き込みエラーが発生した可能性。</li>
+<li><strong>解決策</strong>：Googleフォトやクラウドサービスへ写真をバックアップし、不要なアプリをアンインストールしてください。「設定」&gt;「一般管理」（機種依存的）からストレージ診断ツールを実行して整理を試みましょう。</li>
+<li><strong>「Device Care（Samsung 等）」で異常を検知した場合</strong></li>
+<li><strong>原因</strong>：システムファイルの一部破損や、メモリの不整合が発生している可能性があります。</li>
+<li><strong>解決策</strong>：まずはデバイスの再起動を行い、改善しない場合はセーフモードでの起動や、メーカー公式の診断アプリでの詳細チェックを行ってください。</li>
+<li><strong>ストレージの読み書きが極端に遅い場合</strong></li>
+<li><strong>原因</strong>：SSD/eMMCの寿命（劣化）による書き込み速度の低下。</li>
+<li><strong>解決策</strong>：標準機能では検知できないため、データのバックアップを最優先し、デバイスの交換を検討してください。</li>
+</ol>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>今回の比較で分かった通り、PC（Windows/macOS）とモバイル（iOS/Android）ではストレージ管理のアプローチが大きく異なります。特にデスクトップ・ノートPCにおいては、<strong>「S.M.A.R.T.情報の定期的なチェック」</strong>こそがデータ消失を防ぐ鍵となります。</p>
+<p>快適で安全なマルチOS環境を維持するためには、以下の準備を整えておくことをおすすめします。</p>
+<ul>
+<li><strong>予兆検知の習慣化</strong>：Windowsなら「CrystalDiskInfo」、Macなら「DriveDx」などの信頼できるツールを導入し、月に一度はヘルスチェックを行う癖をつけましょう。</li>
+<li><strong>物理的なメンテナンス</strong>：SSDやHDDの寿命を延ばすためには、熱対策も重要です。定期的に<strong>エアダスター</strong>で埃を取り除き、清潔な状態を保つことが故障防止に繋がります。</li>
+<li><strong>バックアップと換装の準備</strong>：万が一の故障に備え、<strong>クローン作成ソフト</strong>を使って外付けドライブへバックアップを取る習慣を。また、容量不足や劣化を感じた際は、<strong>SSD換装キット</strong>を用意して、より高速で信頼性の高いストレージへ移行する計画を立てておくのがプロの管理術です。</li>
+</ul>
+<p>適切なツールと知識を組み合わせることで、あなたのデバイスはより長く、安全に使い続けることができるようになります。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/windows/windows-%E3%81%A7%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%81%AE%E7%A9%BA%E3%81%8D%E9%A0%98%E5%9F%9F%E3%82%92%E5%A2%97%E3%82%84%E3%81%99-85529ccb-c365-490d-b548-831022bc9b32">Windows でドライブの空き領域を増やす（ストレージ センサー） - Microsoft サポート</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/102624">Macストレージの空き領域を増やす - Apple サポート (日本)</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/108429">iPhoneやiPadのストレージを確認・整理する方法 - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/android/answer/7431795?hl=ja">Android デバイスの空き容量を増やす - Android ヘルプ</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>

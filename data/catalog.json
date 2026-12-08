@@ -1722,5 +1722,47 @@
       "Disk Utility Mac",
       "健康状態監視"
     ]
+  },
+  {
+    "id": "art130-network-file-sync-security-scan",
+    "article_num": 130,
+    "cat_num": 11,
+    "category": "ネットワーク・サーバー・インフラ構築",
+    "task_topic": "第130回｜ネットワークセキュリティ強化：4 OS（Win/Mac/iOS/And）でローカルファイルの暗号化スキャンを比較し、共通フォルダに感染したファイルを隔離するワークフロー構築｜Windows・macOS・iOS・Android",
+    "title": "「PC スマホ作業を Windows macOS iOS Android の 4 OS で実例比較」第130回：ネットワークセキュリティ強化とファイル共有の自動スキャン設定｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "ネットワークセキュリティ",
+      "ウイルス対策ソフト比較",
+      "クラウドストレージ保護",
+      "暗号化スキャン"
+    ]
+  },
+  {
+    "id": "art131-cross-platform-password-manager-setup",
+    "article_num": 131,
+    "cat_num": 12,
+    "category": "セキュリティ・プライバシー対策",
+    "task_topic": "password_management_security_setup_guide",
+    "title": "第130回：最強のパスワード管理環境構築｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "パスワードマネージャー",
+      "セキュリティ設定",
+      "クロスプラットフォーム同期",
+      "二要素認証"
+    ]
+  },
+  {
+    "id": "art132-cross-platform-file-recovery-comparison",
+    "article_num": 132,
+    "cat_num": 13,
+    "category": "ファイル管理・バックアップ・データ復旧",
+    "task_topic": "PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（第132回）｜Windows・macOS・iOS・Android",
+    "title": "端末ごとにお気に入りの写真が消えた！Windows/Mac/iPhone/Androidで「ゴミ箱」から復元し、クラウドとローカルを併用した安全なデータ救出術",
+    "keywords": [
+      "ファイル管理",
+      "バックアップ",
+      "データ復旧",
+      "ゴミ箱削除後の回復"
+    ]
   }
 ]

@@ -1,0 +1,47 @@
+{
+  "work_id": "art129-system-maintenance-disk-health-check-4-os",
+  "model": "shosetsu:latest",
+  "chunks": 4,
+  "applied": [
+    {
+      "chunk": 1,
+      "category": "誤字・脱字",
+      "original": "wmic diskdrive get status, model,size,capacity",
+      "fix": "wmic diskdrive get status, model, size, capacity",
+      "reason": "カンマの後のスペースを補完し、可読性を高める。"
+    },
+    {
+      "chunk": 3,
+      "category": "誤字・脱字",
+      "original": "「ストレージが満タンで書き込めない」というエラーが出る場合",
+      "fix": "「ストレージがいっぱいで書き込めない」というエラーが出る場合",
+      "reason": "「満タン」は主に液体や燃料に対して使われる表現であり、デジタルストレージの容量不足には「いっぱい」または「不足」が適切です。"
+    },
+    {
+      "chunk": 4,
+      "category": "誤字・脱字",
+      "original": "Googleフォトやクラウドサービスへ写真バックアップし",
+      "fix": "Googleフォトやクラウドサービスへ写真をバックアップし",
+      "reason": "「写真」の後の助詞「を」が抜けているため。"
+    }
+  ],
+  "rejected": [
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "「S.M.A.R.T.情報」をクリック（※Intelチップ搭載機のみ）。",
+      "fix": "「S.M.A.R.T.情報」をクリック（※Intelチップ搭載機のみ）。",
+      "reason": "修正の必要なし。しかし、文脈上正しいが、指示に従い誤りがない場合は空にする。",
+      "why": "変わっていない"
+    },
+    {
+      "chunk": 3,
+      "category": "その他",
+      "original": "改善しない場合はAppleサポートへ連絡が必要です。",
+      "fix": "改善しない場合はAppleサポートへ連絡してください。",
+      "reason": "「連絡が必要です」という表現はやや不自然なため、他の項目と合わせた解決策のトーンに合わせました。",
+      "why": "種類が「その他」（直す対象の外）"
+    }
+  ],
+  "seconds": 32
+}
