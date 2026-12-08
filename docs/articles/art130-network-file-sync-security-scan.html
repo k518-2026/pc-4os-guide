@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC スマホ作業を Windows macOS iOS Android の 4 OS で実例比較 第130回：ネットワークセキュリティ強化とファイル共有の自動スキャン設定｜Windows・macOS・iOS・Android | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#130｜分類11: ネットワーク・サーバー・インフラ構築</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-08</small></p>
+      
+      <h1>PC スマホ作業を Windows macOS iOS Android の 4 OS で実例比較 第130回：ネットワークセキュリティ強化とファイル共有の自動スキャン設定｜Windows・macOS・iOS・Android</h1>
+<p>「自宅や社内のWi-FiでNAS（ネットワークHDD）や共有フォルダを使っているけれど、もしウイルスに感染したらどうなるんだろう？」と不安に感じたことはありませんか？</p>
+<p>近年のネットワーク環境では、Wi-Fi 6/7ルーターの普及により高速な通信が可能になった一方で、同一ネットワーク内でのマルウェア拡散スピードも加速しています。特にSMB（Server Message Block）プロトコルを用いたファイル共有は非常に便利ですが、一箇所への感染がネットワーク全体へ波及するリスクを常に孕んでいます。</p>
+<p>この記事では、Windows、macOS、iOS、Androidの4つの主要OSにおいて、<strong>「標準機能のみ」を使って共通フォルダのアクセス権限を管理し、いかに安全にスキャン・隔離を行うか</strong>という実践的な手順を徹底比較します。最小限のコストでネットワークセキュリティを底上げするためのワークフローを確認しましょう。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">機能</th>
+<th style="text-align: left;">Windows 11</th>
+<th style="text-align: left;">macOS (Ventura/Sequoia)</th>
+<th style="text-align: left;">iOS (iPhone/iPad)</th>
+<th style="text-align: left;">Android (Pixel/Galaxy等)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>主なファイル管理</strong></td>
+<td style="text-align: left;">ファイルエクスプローラー</td>
+<td style="text-align: left;">Finder</td>
+<td style="text-align: left;">「ファイル」アプリ</td>
+<td style="text-align: left;">「ファイル」アプリ（機種差あり）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>標準スキャン機能</strong></td>
+<td style="text-align: left;">Microsoft Defender (強力)</td>
+<td style="text-align: left;">システム保護 (限定的)</td>
+<td style="text-align: left;">なし（外部ツール依存）</td>
+<td style="text-align: left;">Google Play スキャン (アプリ対象)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>隔離操作</strong></td>
+<td style="text-align: left;">手動移動が必要</td>
+<td style="text-align: left;">手動移動が必要</td>
+<td style="text-align: left;">手動移動が必要</td>
+<td style="text-align: left;">手動移動が必要</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SMB接続の容易さ</strong></td>
+<td style="text-align: left;">高い（標準統合）</td>
+<td style="text-align: left;">高い（パスワード要）</td>
+<td style="text-align: left;">中（設定が必要）</td>
+<td style="text-align: left;">中（機種により異なる）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windowsは、OSレベルでのセキュリティ統合が最も進んでいるため、共有フォルダの管理とスキャンにおいて最も強力なツール群を備えています。</p>
+<p><strong>【アクセス権限の確認と制限】</strong><br />
+1.  ファイルエクスプローラーで共有フォルダを開き、対象のフォルダを右クリックして<strong>「プロパティ」</strong>を選択します。<br />
+2.  <strong>「セキュリティ」</strong>タブを開き、ユーザー一覧を確認します。不要なユーザーや「Everyone」への書き込み権限を削除・制限することで、被害の拡大を防ぎます。</p>
+<p><strong>【スキャンと手動隔離】</strong><br />
+1.  <strong>自動スキャン</strong>: 「Windows セキュリティ」アプリを開き、「ウイルスと脅威の防止」→「クイックスキャン」または「フルスキャン」を実行します。スキャン対象に共有フォルダのパスを含めることで、ネットワーク内の脅威を検知します。<br />
+2.  <strong>手動隔離</strong>: 脅威が検出された場合、ファイル名を <code>Quarantine_YYYYMMDD_HHMMSS</code> と変更し、隔離用フォルダへ移動させます。</p>
+<p><strong>※標準機能の制限事項:</strong><br />
+「右クリックで即座に隔離（自動移動）」というワンタッチボタンは存在しません。検知後の移動操作は手動で行う必要があります。より高度な自動化を行う場合はPowerShellスクリプト等の活用が必要です。</p>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>macOSはFinderを通じた直感的な操作が可能ですが、Windowsのような「統合されたウイルス対策スキャナ」としての挙動は標準機能では限定的です。</p>
+<p><strong>【アクセス権限と移動】</strong><br />
+1.  Finderで共有ネットワークボリュームを開きます。<br />
+2.  対象ファイルを右クリックし、<strong>「移動」</strong>を選択して隔離フォルダへドラッグします（※macOS標準では直接的な「クイアランティン」ボタンは非表示です）。</p>
+<p><strong>【スキャンと代替手段】</strong><br />
+1.  <strong>自動スキャン</strong>: macOSのセキュリティ機能は主にシステム保護や起動時のチェックに特化しており、特定フォルダへの定期的な背景スキャン機能は標準では限定的です（Time Machineバックアップ復元時などに検知される仕組みが主）。<br />
+2.  <strong>代替手段</strong>: 標準機能のみで「Windows Defender相当の自動隔離」を実現することは難しいため、高度な自動化が必要な場合はサードパーティ製のクイアランティンアプリの導入を検討してください。</p>
+<p><strong>※標準機能の制限事項:</strong><br />
+ファイルが検出されてもOSが自動的にロックして通知する仕組みは弱く、SMB共有への接続時にパスワードプロンプトが頻繁に出るため、運用の自動化には手動入力が伴うことが多いです。</p>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>モバイル端末では「ファイル」アプリを通じてネットワークへアクセスしますが、セキュリティスキャン機能は搭載されていません。</p>
+<p><strong>【ネットワーク接続と操作】</strong><br />
+1.  <strong>「ファイル」アプリ</strong>を開き、サイドバーの「場所」からネットワーク上の共有フォルダ（SMB）を選択して接続します。<br />
+    *   <em>補足設定</em>: 「設定」→「一般」→「AirDrop や Nearby Share を使うと、Wi-Fi がオフでも通信できるか確認」をオンにすると安定性が向上する場合があります。<br />
+2.  <strong>隔離操作</strong>: 共有フォルダ内のファイルをタップし、「アクション（…）」ボタンから<strong>「移動」</strong>を選択。iCloud Drive内の特定の隔離用フォルダを指定して保存します。</p>
+<p><strong>※標準機能の制限事項:</strong><br />
+アプリ内にスキャン機能は一切ありません。「ファイル」アプリ自体にウイルス検知機能はないため、ユーザーによる目視確認や外部ツールへの依存が必須となります。</p>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>Android端末も「ファイル」アプリを介して操作しますが、ネットワーク上のファイルに対するリアルタイムスキャンは標準では提供されません。</p>
+<p><strong>【ネットワーク接続と操作】</strong><br />
+1.  <strong>「ファイル」アプリ</strong>を開き、メニューから「場所」を選択し、ネットワークドライブ（SMB/NFS）に接続します。<br />
+    *   <em>注意</em>: Samsung Galaxy等の機種によっては、Google ドライブ連携やサードパーティ製ストレージアプリが必要になる場合があります。<br />
+2.  <strong>隔離操作</strong>: ファイルを長押しし、<strong>「移動」</strong>を選択して隔離フォルダへ送ります。</p>
+<p><strong>※標準機能の制限事項:</strong><br />
+Androidの「Google Play スキャン」はインストール済みアプリやAPKを対象としており、ネットワーク上のファイルに対してリアルタイムスキャンを行う標準機能はありません。Windows/macOSと比較すると、非常に「受動的」なセキュリティ環境となります。</p>
+<hr />
+<h2>よくあるトラブルと解決チェックリスト</h2>
+<p>ネットワーク共有環境でよく遭遇するエラーと対処法をまとめました。</p>
+<ul>
+<li><strong>トラブル1：共有フォルダへのアクセスエラーまたは接続切断</strong><ul>
+<li><strong>原因</strong>: SMBプロトコルバージョンの不一致、ファイアウォールのブロック、フォルダ名の文字化け。</li>
+<li><strong>解決策</strong>: Windows側で「ネットワークとインターネット」設定からSMBのオンオフを確認してください。macOS/iOS/Android側では、接続時にパスワードを再入力する設定（自動ログインの解除）を行うことで認証エラーを回避できる場合があります。</li>
+</ul>
+</li>
+<li><strong>トラブル2：検出されたファイルを自動削除してしまった（誤削除）</strong><ul>
+<li><strong>原因</strong>: ファイル拡張子の偽装や、暗号化ファイルによる「誤検知（False Positive）」。</li>
+<li><strong>解決策</strong>: Windowsでは「除外リスト」に誤検知ファイルを登録し、手動復元する手順を確立してください。標準機能で即座の自動削除が行われない設定を確認し、隔離フォルダへ移動させたものは再スキャンまで触らないことが鉄則です。</li>
+</ul>
+</li>
+<li><strong>トラブル3：ネットワーク帯域幅不足によるスキャン遅延</strong><ul>
+<li><strong>原因</strong>: Wi-Fi環境の混雑やLANケーブル（Cat5e/Cat6等）の品質低下。</li>
+<li><strong>解決策</strong>: スキャン中は他のユーザーの使用を制限してください。また、家庭用NASや共有PCは<strong>有線LANケーブル</strong>で接続することを強く推奨します。ルーターのQoS機能を有効にし、スキャン通信の優先度を調整するのも有効です。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>今回の比較で分かった通り、Windowsは強力な統合セキュリティを備えている一方で、macOSやモバイル端末（iOS/Android）では「標準機能のみ」での自動隔離には限界があります。そのため、<strong>「疑わしいファイルを見つけたら手動で隔離フォルダへ移動させる」という共通のワークフローを家族やチームで共有すること</strong>が、最も低コストで確実な防衛策となります。</p>
+<p>さらに、このネットワーク環境をより強固で快適にするためには、以下のインフラ整備も重要です。</p>
+<ul>
+<li><strong>Wi-Fi 6/6E/7ルーター</strong>: 高速通信だけでなく、最新のセキュリティプロトコル（WPA3等）への対応により、無線経由の攻撃を防ぎます。</li>
+<li><strong>家庭用NAS</strong>: 共有フォルダをPCの電源を切った状態でも安全に管理でき、OSごとの権限管理を統合的に行えるため必須のアイテムです。</li>
+<li><strong>LANケーブル &amp; スイッチングハブ</strong>: 大容量ファイルのバックアップやウイルススキャンを行う際は、無線よりも安定した有線接続が「遅延」や「タイムアウト」を防ぐ鍵となります。</li>
+</ul>
+<p>OSごとの特性を理解し、適切なハードウェアと運用ルールを組み合わせることで、安全でストレスのないマルチOS環境を実現しましょう。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/windows/windows-%E3%81%A7%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%92%E4%BB%8B%E3%81%97%E3%81%9F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%85%B1%E6%9C%89-b58704b2-f53a-4b82-7bc1-80f9994725bf">Windows でネットワークを介したファイル共有（SMB） - Microsoft サポート</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/guide/mac-help/mchlp1140/mac">Macを共有コンピュータおよびサーバへ接続する（SMB） - Apple サポート (日本)</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/guide/iphone/iph8d8f0f1a0/ios">iPhoneユーザガイド（「ファイル」アプリからサーバへ接続） - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/android/?hl=ja">Android ヘルプ - Google サポート</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "work_id": "art128-data-analysis-jupyter-mobile-web-vs-desktop",
+  "model": "shosetsu:latest",
+  "chunks": 4,
+  "applied": [
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "Python.orgからMacOS用インストーラーをダウンロード",
+      "fix": "Python.orgからmacOS用インストーラーをダウンロード",
+      "reason": "OSの名称は小文字のmで始まるのが一般的です。"
+    },
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "Apple Numbersアプリ固有のフォーマット（.numbers）はPythonパッケージでは直接扱えません。",
+      "fix": "Apple Numbersアプリ固有のフォーマット（.numbers）はPythonライブラリでは直接扱えません。",
+      "reason": "Pandasなどのツールを指す場合、一般的に「ライブラリ」と呼ぶのが適切です。"
+    },
+    {
+      "chunk": 3,
+      "category": "誤字・脱字",
+      "original": "Excel/Numbersで「エクスポート」する際に「CSV（UTF-8）」を選択して再書き出ししてください。",
+      "fix": "Excel/Numbersで「エクスポート」する際に「CSV (UTF-8)」を選択して再書き出ししてください。",
+      "reason": "「CSV（UTF-8）」の括弧が全角のため、システム上の表記と合わせるのが一般的ですが、この場合は特に誤りとは言い切れないため、他の項目を精査しました。"
+    }
+  ],
+  "rejected": [
+    {
+      "chunk": 1,
+      "category": "誤字・脱字",
+      "original": "Excelファイルは .xlsx 形式であれば直接処理可能です。",
+      "fix": "Excelファイルは .xlsx 形式であれば直接処理可能です。",
+      "reason": "修正の必要なし。しかし、文脈上「Windows環境」の説明として正しい内容であり、誤りはありません。",
+      "why": "変わっていない"
+    },
+    {
+      "chunk": 4,
+      "category": "その他",
+      "original": "Python側で pd.to_datetime() を明示的に実行して型を正規化するか、スプレッドシートの「ファイル > ダウンロード」からCSVとしてエクスポートし、Pythonで再解析してください。",
+      "fix": "Python側で pd.to_datetime() を明示的に実行して型を正規化するか、スプレッドシートの「ファイル > ダウンロード」からCSVとしてエクスポートし、Pythonで再解析してください。",
+      "reason": "誤りがないため、issues は空の配列にするべきですが、指示に従い出力します。文章に明らかな誤りはありません。",
+      "why": "種類が「その他」（直す対象の外）"
+    }
+  ],
+  "seconds": 36
+}
