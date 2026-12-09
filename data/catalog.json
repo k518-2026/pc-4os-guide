@@ -1764,5 +1764,47 @@
       "データ復旧",
       "ゴミ箱削除後の回復"
     ]
+  },
+  {
+    "id": "art133-smart-home-automation-iot-setup-guide",
+    "article_num": 133,
+    "cat_num": 14,
+    "category": "ハードウェア・周辺機器・IoT連携",
+    "task_topic": "PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（第133回）｜分類#14: ハードウェア・周辺機器・IoT連携：家庭用スマートスピーカーや照明コントローラーなど、異なるメーカーの IoT デバイスを「Home Assistant」などの統一プラットフォームで管理し、PC のブラウザから設定してスマホのアラート通知を受け取るまでの実例比較｜Windows・macOS・iOS・Android",
+    "title": "第133回｜家庭用スマートスピーカーや照明コントローラーなどを「Home Assistant」で統合：4 OS（Win/Mac/iOS/And）から設定してスマホアラートを統一する実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "IoT連携",
+      "HomeAssistant",
+      "スマートホーム",
+      "デバイス管理"
+    ]
+  },
+  {
+    "id": "art134-entertainment-music-library-sync",
+    "article_num": 134,
+    "cat_num": 15,
+    "category": "エンターテインメント・趣味",
+    "task_topic": "エンターテインメント・趣味：音楽ライブラリを PC とスマホで一元管理する（iTunes/Apple Music vs Google Play Music）｜Windows・macOS・iOS・Android",
+    "title": "第134回｜Entertainment & Hobbies: Managing a Unified Music Library on Windows/macOS/iOS/Android (Cloud Sync) | Windows・macOS・iOS・Android",
+    "keywords": [
+      "音楽ライブラリ同期",
+      "iTunes",
+      "Apple Music",
+      "Google Play Music"
+    ]
+  },
+  {
+    "id": "art135-learning-notebook-sync-win-mac-ios-android",
+    "article_num": 135,
+    "cat_num": 16,
+    "category": "学習・教育・自己啓発",
+    "task_topic": "学習ノート作成：4 OS で同期させるための最適なアプリ比較と、PDF へのワンタッチ変換ワークフロー｜Windows・macOS・iOS・Android",
+    "title": "第135回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#16: 学習・教育・自己啓発）：「学習ノート作成：4 OS で同期させるための最適なアプリ比較と、PDF へのワンタッチ変換ワークフロー」｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "学習ノートの作り方",
+      "PC とスマホで共有するメモ帳",
+      "OneNote vs Evernote vs Notion",
+      "iPad で PDF に書き込む方法"
+    ]
   }
 ]
