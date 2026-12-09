@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>端末ごとにお気に入りの写真が消えた！Windows/Mac/iPhone/Androidで「ゴミ箱」から復元し、クラウドとローカルを併用した安全なデータ救出術 | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#132｜分類13: ファイル管理・バックアップ・データ復旧</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-09</small></p>
+      <img class="eyecatch" src="../images/2026-12-09_art132_cross_platform_file_recovery_comparison.png" alt="端末ごとにお気に入りの写真が消えた！Windows/Mac/iPhone/Androidで「ゴミ箱」から復元し、クラウドとローカルを併用した安全なデータ救出術">
+      <h1>端末ごとにお気に入りの写真が消えた！Windows/Mac/iPhone/Androidで「ゴミ箱」から復元し、クラウドとローカルを併用した安全なデータ救出術</h1>
+<p>「さっきまであったはずの写真が、見つからない……」<br />
+そんな絶望的な瞬間、誰しもが経験するものです。特に大切な思い出の写真は、一度消去してしまうと取り返しがつかないのではないかと焦ってしまうことでしょう。</p>
+<p>しかし、安心してください。ほとんどのOSにおいて、「削除」ボタンを押した瞬間にデータが完全に消滅するわけではありません。多くのシステムでは、まずは「ゴミ箱」や「最近削除された項目」へ移動し、上書き可能な状態として一時的に保持されます。</p>
+<p>この記事では、Windows、macOS、iOS、Androidの4つの主要OSにおいて、標準機能を使ってデータを復元する具体的な手順と、<strong>「なぜ標準機能だけでは不十分なのか」という重要な注意点</strong>を徹底解説します。この記事を読めば、トラブル発生時の正しい初期対応と、二度とデータ紛失に怯まないためのバックアップ戦略が身につきます。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">OS</th>
+<th style="text-align: left;">ゴミ箱の名称</th>
+<th style="text-align: left;">標準的な復元期間</th>
+<th style="text-align: left;">特徴・注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows 11</strong></td>
+<td style="text-align: left;">ごみ箱</td>
+<td style="text-align: left;">無制限（手動削除まで）</td>
+<td style="text-align: left;">「ファイル履歴」との併用が推奨される。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS</strong></td>
+<td style="text-align: left;">最近削除した項目</td>
+<td style="text-align: left;">30日間</td>
+<td style="text-align: left;">Time Machineとの連携が強力な強みです。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>iOS</strong></td>
+<td style="text-align: left;">最近削除した項目</td>
+<td style="text-align: left;">30日間</td>
+<td style="text-align: left;">写真アプリ内では個別復元ボタンがない場合がある。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android</strong></td>
+<td style="text-align: left;">ゴミ箱 / Trash</td>
+<td style="text-align: left;">30〜60日間</td>
+<td style="text-align: left;">メーカー（Samsung/Pixel等）によりUIが異なる。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windowsでは、ゴミ箱から「元に戻す」操作が最も基本的な救出手段です。</p>
+<h3>A. 「ゴミ箱」から復元の公式手順</h3>
+<ol>
+<li>デスクトップにある<strong>「ごみ箱」</strong>アイコンをダブルクリックして開きます。</li>
+<li>復元したいファイルやフォルダを探します。</li>
+<li>対象の項目を<strong>右クリック</strong>し、<strong>「この項目をここに戻す」</strong>を選択します。</li>
+<li>ファイルが元の保存場所へ自動的に移動します。</li>
+</ol>
+<p><strong>【重要：制限事項】</strong><br />
+Windowsの標準機能である「ファイル履歴」は、システム設定画面から簡単に操作できるものではなく、専用ツールが必要です。初期状態では無効になっていることが多いため、あらかじめ外部ドライブを接続し、手動でスケジュール設定を行う必要があります。また、削除したファイルと同じ容量のデータを新しく書き込む前に作業を完了させることが極めて重要です。</p>
+<h3>B. よくあるトラブルと解決法</h3>
+<ol>
+<li><strong>「ごみ箱」が開かない・中身が表示されない</strong></li>
+<li><strong>原因/対策</strong>: Windows Updateの不具合やシステムファイルの破損が考えられます。<strong>コマンドプロンプト（管理者）を起動し、<code>sfc /scannow</code> を実行して修復を試みてください。</strong> それでも改善しない場合は再起動を試します。</li>
+<li><strong>「この項目をここに戻す」がグレーアウトしている</strong></li>
+<li><strong>原因/対策</strong>: ファイルの権限エラーや属性変更が原因です。<strong>「ファイルのプロパティ」&gt;「セキュリティ」タブで所有者をAdministratorsに変更するか、別のアカウントで操作を試みてください。</strong> 標準機能で解決しない場合は、データ復旧ソフトの検討が必要です。</li>
+<li><strong>File History 機能が有効だがバックアップ先が空</strong></li>
+<li><strong>原因/対策</strong>: 初期設定で外部HDDが正しく認識されていない可能性があります。<strong>「コントロールパネル」&gt;「ファイル履歴」からドライブを再追加し、スケジュールを再設定してください。</strong></li>
+</ol>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>MacではFinderの機能とTime Machineの組み合わせが非常に強力です。</p>
+<h3>A. 「最近削除した項目」と Time Machine の公式手順</h3>
+<ul>
+<li><strong>操作 1（Finder）</strong>: Finderを開き、メニューバーの<strong>「ファイル」&gt;「最近削除した項目を表示」</strong>を選択します。対象を右クリックして<strong>「元に戻す」</strong>を選択します。</li>
+<li><strong>操作 2 (Time Machine)</strong>: Appleメニュー &gt; <strong>「システム設定」&gt;「Time Machine」</strong>で外部HDDにバックアップを設定しておきます。復元時はTime Machineアイコンをクリックして時間軸を移動させ、ファイルを選択して<strong>「回復」</strong>を実行します。</li>
+</ul>
+<p><strong>【重要：制限事項】</strong><br />
+Time Machineは非常に強力ですが、初期状態では無効です。また、「最近削除した項目」はシステムフォルダ（Libraryなど）には適用されないため、システムファイルの復元にはTime Machineが必須となります。</p>
+<h3>B. よくあるトラブルと解決法</h3>
+<ol>
+<li><strong>「最近削除した項目」が空なのにデータが消えた</strong></li>
+<li><strong>原因/対策</strong>: 上書きが発生しているか、バックアップサイクルに合っていない可能性があります。<strong>直ちにTime Machineを確認し、外部HDDが接続されている状態で復元を試みてください。</strong> 未同期の場合は標準機能では不可能です。</li>
+<li><strong>「タイムマシン」のアイコンが灰色（利用不可）である</strong></li>
+<li><strong>原因/対策</strong>: ドライブのアクセス権限やフォーマット形式の問題です。<strong>「システム設定」&gt;「ディスクユーティリティ」で容量と形式を確認し、「ユーティリティ」から再マウントを試みてください。</strong></li>
+<li><strong>Time Machine 復元中にエラーが出る</strong></li>
+<li><strong>原因/対策</strong>: バックアップデータの破損です。<strong>別の外部HDDにバックアップを作成するか、Appleサポートの診断ツールを使用する必要があります。</strong></li>
+</ol>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>iOSは「ゴミ箱」という概念が写真アプリやファイルアプリの中に限定されている点に注意が必要です。</p>
+<h3>A. 標準機能での復元手順</h3>
+<ul>
+<li><strong>操作</strong>: 「写真」アプリ &gt; アルバムタブ &gt; <strong>「最近削除した項目」</strong>を開きます。ここで対象を選択し、<strong>「共有」&gt;「コピー」</strong>を行うか、別のアルバムへ移動させます。</li>
+<li><strong>注意点</strong>: iOSの標準UIには、Windowsのような「ゴミ箱から一発で元に戻す」という明確なボタンが存在しない場合があります。<strong>iCloudフォトライブラリが有効な場合のみ、Webブラウザ（icloud.com）から復元できることが公式仕様です。</strong></li>
+</ul>
+<h3>B. よくあるトラブルと解決法</h3>
+<ol>
+<li><strong>「最近削除した項目」が開かない・表示されない</strong></li>
+<li><strong>原因/対策</strong>: iCloud同期のオフやバグの可能性があります。<strong>「設定」&gt; [ユーザー名] &gt; 「iCloud」&gt;「写真」でオンにし、Wi-Fi環境で同期を待ってください。</strong></li>
+<li><strong>削除した直後にアプリ再起動しても戻らない</strong></li>
+<li><strong>原因/対策</strong>: 通常30日間保持されますが、同期エラーの可能性があります。<strong>icloud.com にアクセスし、Webブラウザから復元できるか確認してください。</strong></li>
+<li><strong>「共有」&gt;「コピー」ができない</strong></li>
+<li><strong>原因/対策</strong>: ストレージ不足またはキャッシュエラーです。<strong>「設定」&gt;「一般」&gt;「iPhoneのストレージ」で空き容量を確認し、不要なデータを削除して再試行してください。</strong></li>
+</ol>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>Androidはメーカー（Samsung, Pixel等）によってUIが大きく異なるため、自身の端末の仕様を把握することが重要です。</p>
+<h3>A. 標準機能での復元手順</h3>
+<ul>
+<li><strong>操作</strong>: 「ファイル」アプリまたは「My Files」を開き、<strong>「最近の項目」または「ゴミ箱（Trash）」</strong>を探します。対象にチェックを入れ、削除をキャンセル（復元）します。Googleフォトの場合は、アプリ内のアルバムから「ゴミ箱」へ移動後、30日以内であれば復元可能です。</li>
+</ul>
+<h3>B. よくあるトラブルと解決法</h3>
+<ol>
+<li><strong>「ファイル」アプリでゴミ箱が見つからない</strong></li>
+<li><strong>原因/対策</strong>: メーカー固有のカスタマイズによるものです。<strong>「設定」&gt;「アプリケーション」&gt;「ファイル管理」からアクセスするか、信頼できるサードパーティ製ファイルマネージャーを使用してください。</strong></li>
+<li><strong>「最近削除した項目」が即座に空になる</strong></li>
+<li><strong>原因/対策</strong>: 自動同期やバックアップソフトの設定により上書きされている可能性があります。<strong>「設定」&gt;「アプリ」&gt;「ファイル管理」で同期スケジュールを確認し、手動での復元を試みてください。</strong></li>
+<li><strong>SDカードから削除したデータを標準機能では戻せない</strong></li>
+<li><strong>原因/対策</strong>: Androidの標準OSにはSDカードのデータ復旧機能がないことが多いです。<strong>外付けストレージやPCを介して手動でコピーするか、専用ソフトを検討する必要があります。</strong></li>
+</ol>
+<hr />
+<h2>よくあるトラブルと解決チェックリスト</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">トラブル事象</th>
+<th style="text-align: left;">原因の可能性</th>
+<th style="text-align: left;">推奨される対処法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ゴミ箱から復元できない（グレーアウト）</strong></td>
+<td style="text-align: left;">ファイル権限エラー、または既に上書き済み</td>
+<td style="text-align: left;">管理者権限での操作、またはデータ復旧ソフトの使用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>削除したはずのファイルが消えない</strong></td>
+<td style="text-align: left;">クラウド同期の遅延、または「隠しファイル」化</td>
+<td style="text-align: left;">同期状態の確認、またはOS標準の検索機能を利用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ゴミ箱自体が表示されない / 開けない</strong></td>
+<td style="text-align: left;">システムファイルの破損、OSのバグ</td>
+<td style="text-align: left;"><code>sfc /scannow</code> (Win) や再起動、システムアップデートの確認</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SDカード/外付けメディアのデータ消失</strong></td>
+<td style="text-align: left;">OS標準の保護対象外</td>
+<td style="text-align: left;">PCに接続し、専用のデータ復旧ソフトでスキャンを実行</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>今回のガイドで解説した通り、4つのOSすべてにおいて「ゴミ箱」や「最近削除した項目」を活用することで、うっかり消去したデータの救出は可能です。しかし、<strong>標準機能のみに頼ることはリスクを伴います。</strong> 特にiOSやAndroidではメーカー・仕様の制約が多く、WindowsやMacでも上書きが発生すれば復元は不可能になります。</p>
+<p>快適で安全なマルチOS環境を作るための「鉄則」は以下の3点です。</p>
+<ol>
+<li><strong>クラウドとローカルの併用</strong>:<br />
+   日常的な写真はGoogleフォトやiCloudで自動同期させつつ、重要なドキュメントはWindowsの「ファイル履歴」やMacの「Time Machine」を使い、<strong>外付けHDD/SSD</strong>へ定期的にバックアップを取る習慣をつけましょう。</li>
+<li><strong>ハードウェアの選定</strong>:<br />
+   高速なデータ転送が可能な外付けSSDは、バックアップのストレスを劇的に減らします。また、万が一の事態に備え、信頼性の高い<strong>データ復旧ソフト</strong>や、自動で世代管理を行う<strong>バックアップソフト</strong>を導入しておくことで、精神的な安心感を得られます。</li>
+<li><strong>「何も書かない」ことの徹底</strong>:<br />
+   データ消失に気づいた瞬間、最もやってはいけないのは「新しいデータの保存」です。PCであれば<code>chkdsk</code>などの修復コマンドを安易に実行せず（破損リスクがあるため）、スマホの使用を最小限に留め、早急にバックアップ状況を確認してください。</li>
+</ol>
+<p>正しい知識と準備があれば、大切な思い出や仕事のデータを守ることは難しくありません。今日からあなたのデバイスに「二重の守り」を構築しましょう。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/windows/windows-%E3%81%A7-pc-%E3%82%92%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E3%81%8A%E3%82%88%E3%81%B3%E5%BE%A9%E5%85%83%E3%81%99%E3%82%8B-352091d2-bb9d-3ea3-ed18-52ef2b88cbef">Windows で PC をバックアップおよび復元する - Microsoft サポート</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/104984">Time MachineでMacをバックアップする - Apple サポート (日本)</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/guide/iphone/iph95baac91f/ios">iPhoneに外部ストレージデバイスを接続する - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/android/answer/9064445?hl=ja">パソコンと Android デバイス間でファイルを転送する - Android ヘルプ</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>

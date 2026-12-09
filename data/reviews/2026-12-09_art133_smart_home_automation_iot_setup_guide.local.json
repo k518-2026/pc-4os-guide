@@ -1,0 +1,32 @@
+{
+  "work_id": "art133-smart-home-automation-iot-setup-guide",
+  "model": "shosetsu:latest",
+  "chunks": 3,
+  "applied": [
+    {
+      "chunk": 1,
+      "category": "誤字・脱字",
+      "original": "4 OS（Win/Mac/iOS/And）",
+      "fix": "4 OS（Win/Mac/iOS/Android）",
+      "reason": "「And」は「Android」の略称として一般的ではなく、他のOS名がフルで書かれているため統一。"
+    },
+    {
+      "chunk": 1,
+      "category": "誤字・脱字",
+      "original": "4つの主要OS（Windows 11, macOS, iOS, Android）",
+      "fix": "4つの主要OS（Windows 11、macOS、iOS、Android）",
+      "reason": "日本語の文章中では、カンマよりも読点「、」を用いるのが一般的。"
+    }
+  ],
+  "rejected": [
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "Apple「ホーム」アプリとの統合",
+      "fix": "Apple「ホーム」アプリとの統合",
+      "reason": "修正の必要なし（元の文が正しい）。",
+      "why": "変わっていない"
+    }
+  ],
+  "seconds": 14
+}
