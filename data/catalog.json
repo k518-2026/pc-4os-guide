@@ -1806,5 +1806,47 @@
       "OneNote vs Evernote vs Notion",
       "iPad で PDF に書き込む方法"
     ]
+  },
+  {
+    "id": "art136-online-banking-and-asset-management-workflow",
+    "article_num": 136,
+    "cat_num": 17,
+    "category": "生活・行政手続き・家計・資産管理",
+    "task_topic": "第136回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#17: 生活・行政手続き・家計・資産管理）：ネット銀行や証券アプリでの「振込・資産確認」と、CSV出力によるPCでの「家計簿・資産推移グラフ作成」を連携させる最適なOS別ワークフロー比較｜Windows・macOS・iOS・Android",
+    "title": "第136回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#17: 生活・行政手続き・家計・資産管理）：ネット銀行や証券アプリでの「振込・資産確認」と、CSV出力によるPCでの「家計簿・資産推移グラフ作成」を連携させる最適なOS別ワークフロー比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "ネット銀行",
+      "資産管理",
+      "家計簿",
+      "CSV操作"
+    ]
+  },
+  {
+    "id": "art137-pdf-annotation-and-sharing-workflow",
+    "article_num": 137,
+    "cat_num": 1,
+    "category": "文書作成・オフィス業務・事務作業",
+    "task_topic": "第137回｜PDF資料の校閲と共有：PCで詳細な注釈（アノテーション）を入れ、スマホで移動中に内容を確認・承認するマルチデバイス実例比較（分類#1: 文書作成・オフィス業務・事務作業）",
+    "title": "第137回｜PDF資料の校閲と共有：PCで詳細な注釈（アノテーション）を入れ、スマホで移動中に内容を確認・承認するマルチデバイス実例比較（分類#1: 文書作成・オフィス業務・事務作業）｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "PDF編集",
+      "校閲",
+      "アノテーション",
+      "ビジネス文書"
+    ]
+  },
+  {
+    "id": "art138-real-time-meeting-notes-sync",
+    "article_num": 138,
+    "cat_num": 2,
+    "category": "コミュニケーション・情報共有",
+    "task_topic": "第138回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#2: コミュニケーション・情報共有）：Web会議中に「PCで議事録を作成」しながら「スマホでホワイトボードや資料を共有・操作」し、リアルタイムでチームに同期させるマルチデバイス活用術の実例比較｜Windows・macOS・iOS・Android",
+    "title": "第138回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#2: コミュニケーション・情報共有）：Web会議中に「PCで議事録を作成」しながら「スマホでホワイトボードや資料を共有・操作」し、リアルタイムでチームに同期させるマルチデバイス活用術の実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "Web会議",
+      "議事録",
+      "同時編集",
+      "マルチデバイス"
+    ]
   }
 ]
