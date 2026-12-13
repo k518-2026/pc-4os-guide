@@ -1,0 +1,23 @@
+{
+  "work_id": "art135-learning-notebook-sync-win-mac-ios-android",
+  "model": "shosetsu-qat:latest",
+  "chunks": 3,
+  "applied": [
+    {
+      "chunk": 1,
+      "category": "誤字・脱字",
+      "original": "4OS比較早見表",
+      "fix": "4 OS 比較早見表",
+      "reason": "「4」と「OS」の間に半角スペースを挿入し、他の箇所との表記揺れを修正。"
+    },
+    {
+      "chunk": 1,
+      "category": "誤字・脱字",
+      "original": "OneNoteでのiPad連携",
+      "fix": "OneNoteでのノート作成",
+      "reason": "見出しの文脈が「macOS での実例手順」であり、他と整合性を取るため修正。"
+    }
+  ],
+  "rejected": [],
+  "seconds": 12
+}
