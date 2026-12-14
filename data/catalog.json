@@ -1848,5 +1848,75 @@
       "同時編集",
       "マルチデバイス"
     ]
+  },
+  {
+    "id": "art139-web-research-scraping-comparison",
+    "article_num": 139,
+    "cat_num": 3,
+    "category": "情報収集・リサーチ・Web利用",
+    "task_topic": "第139回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#3: 情報収集・リサーチ・Web利用）：ブラウザの「お気に入り」や「ブックマーク」機能と、スクラップツールを活用した情報のストック術。PCで効率的に収集し、スマホで隙間時間に読み返すためのOS別最適ワークフロー比較｜Windows・macOS・iOS・Android",
+    "title": "第139回｜ブラウザの「お気に入り」や「ブックマーク」機能と、スクラップツールを活用した情報のストック術。PCで効率的に収集し、スマホで隙間時間に読み返すためのOS別最適ワークフロー比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "情報収集",
+      "リサーチ",
+      "ブックマーク",
+      "Web利用"
+    ]
+  },
+  {
+    "id": "art140-design-asset-management-workflow",
+    "article_num": 140,
+    "cat_num": 4,
+    "category": "画像・イラスト・デザイン制作",
+    "task_topic": "第140回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#4: 画像・イラスト・デザイン制作）：SNS投稿用のバナーやロゴ制作における「素材収集・加工・書き出し」の分業術。PCで高精細なレイヤー編集を行い、スマホでプレビュー確認とSNSへの即時アップロードを完結させるOS別連携ワークフローの実例比較｜Windows・macOS・iOS・Android",
+    "title": "デザイン制作における「素材収集・加工・書き出し」の分業術：PCで高精細編集し、スマホでプレビュー確認とSNS投稿を完結させる実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "画像編集",
+      "デザイン制作",
+      "マルチデバイス連携",
+      "SNS運用"
+    ]
+  },
+  {
+    "id": "art141-podcast-audio-editing-cross-platform",
+    "article_num": 141,
+    "cat_num": 5,
+    "category": "動画・音声・音楽制作",
+    "task_topic": "第141回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#5: 動画・音声・音楽制作）：ポッドキャストやASMR等の「音声コンテンツ制作」における、PCでの高精度編集とスマホでのフィールドレコーディング・簡易カット編集を連携させるデバイス使い分けの実例比較｜Windows・macOS・iOS・Android",
+    "title": "第141回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#5: 動画・音声・音楽制作）：ポッドキャストやASMR等の「音声コンテンツ制作」における、PCでの高精度編集とスマホでのフィールドレコーディング・簡易カット編集を連携させるデバイス使い分けの実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "ポッドキャスト",
+      "音声編集",
+      "ASMR制作",
+      "フィールドレコーディング"
+    ]
+  },
+  {
+    "id": "art142-3d-cad-file-sharing-and-remote-viewing",
+    "article_num": 142,
+    "cat_num": 6,
+    "category": "3D・CAD・ものづくり",
+    "task_topic": "第142回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#6: 3D・CAD・ものづくり）：3Dプリンター用データ作成から出力前の形状確認まで。PCで制作したSTL/OBJファイルをクラウド経由でスマホに転送し、AR（拡張現実）機能を使って実際のサイズ感や配置をシミュレーションするOS別連携ワークフローの実例比較｜Windows・macOS・iOS・Android",
+    "title": "3Dプリンター用データ作成から出力前の形状確認まで。PCで制作したSTL/OBJファイルをクラウド経由でスマホに転送し、AR（拡張現実）機能を使って実際のサイズ感や配置をシミュレーションするOS別連携ワークフローの実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "3Dプリンター",
+      "CADデータ",
+      "STLファイル",
+      "ARシミュレーション"
+    ]
+  },
+  {
+    "id": "art143-api-testing-workflow-comparison",
+    "article_num": 143,
+    "cat_num": 7,
+    "category": "プログラミング・ソフトウェア開発",
+    "task_topic": "第143回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#7: プログラミング・ソフトウェア開発）：Web APIの動作確認とレスポンス検証における「Postman」等のツール活用術。PCで複雑なリクエストパラメータを設定し、スマホアプリから実際の挙動をデバッグするマルチデバイス実例比較｜Windows・macOS・iOS・Android",
+    "title": "第143回｜Web APIの動作確認とレスポンス検証における「Postman」等のツール活用術。PCで複雑なリクエストパラメータを設定し、スマホアプリから実際の挙動をデバッグするマルチデバイス実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "プログラミング",
+      "ソフトウェア開発",
+      "APIテスト",
+      "Postman"
+    ]
   }
 ]
