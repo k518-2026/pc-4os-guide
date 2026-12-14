@@ -1,0 +1,16 @@
+{
+  "work_id": "art140-design-asset-management-workflow",
+  "model": "shosetsu-qat:latest",
+  "chunks": 4,
+  "applied": [
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "PCで完成した画像を、隣にあるiPhone/iPadへAirDropで送信します。",
+      "fix": "Macで完成した画像を、隣にあるiPhone/iPadへAirDropで送信します。",
+      "reason": "前後の文脈から、macOSの操作手順を説明しているため「PC」ではなく「Mac」とするのが適切です。"
+    }
+  ],
+  "rejected": [],
+  "seconds": 96
+}

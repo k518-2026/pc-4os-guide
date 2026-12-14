@@ -1,0 +1,25 @@
+{
+  "work_id": "art141-podcast-audio-editing-cross-platform",
+  "model": "shosetsu-qat:latest",
+  "chunks": 3,
+  "applied": [
+    {
+      "chunk": 3,
+      "category": "誤字・脱字",
+      "original": "録音時のゲイン（入力感度）設定ミス。",
+      "fix": "録音時のゲイン（入力感度）の設定ミス。",
+      "reason": "「設定」の後に助詞を補うことで、より自然な日本語になります。"
+    }
+  ],
+  "rejected": [
+    {
+      "chunk": 3,
+      "category": "その他",
+      "original": "物理的な距離を調整して撮影してください。",
+      "fix": "物理的な距離を調整して録音してください。",
+      "reason": "文脈上「録音」に関するトラブル解決策であるため、「撮影」よりも「録音」が適切です。",
+      "why": "種類が「その他」（直す対象の外）"
+    }
+  ],
+  "seconds": 60
+}
