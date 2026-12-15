@@ -1918,5 +1918,47 @@
       "APIテスト",
       "Postman"
     ]
+  },
+  {
+    "id": "art144-web-analytics-dashboard-monitoring",
+    "article_num": 144,
+    "cat_num": 8,
+    "category": "Web制作・ブログ・デジタルマーケティング",
+    "task_topic": "第144回 | PC・スマホ作業を Windows・macOS・iOS・Android の 4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#8: Web制作・ブログ・デジタルマーケティング）：Google Analytics や Search Console を活用した「サイト運営状況の監視」における、PCでの詳細なデータ分析とスマホでのリアルタイム通知・簡易確認を使い分けるOS別ワークフローの実例比較｜Windows・macOS・iOS・Android",
+    "title": "第144回 | Webサイト運営のデータ分析：PCで深掘りしスマホで「今」を把握するマルチデバイス監視術｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "Google Analytics",
+      "Search Console",
+      "Webマーケティング",
+      "データ分析"
+    ]
+  },
+  {
+    "id": "art145-google-sheets-ai-data-analysis",
+    "article_num": 145,
+    "cat_num": 9,
+    "category": "データ分析・科学計算・AI活用",
+    "task_topic": "第145回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#9: データ分析・科学計算・AI活用）：Google スプレッドシートと AI 連携機能を活用した「売上予測・データ集計」の実践。PCで大規模な関数やAIによる一括処理を行い、スマホでリアルタイム更新を監視するOS別使い分け比較｜Windows・macOS・iOS・Android",
+    "title": "Google スプレッドシートと AI 連携機能を活用した「売上予測・データ集計」の実践。PCで大規模な関数やAIによる一括処理を行い、スマホでリアルタイム更新を監視するOS別使い分け比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "Google スプレッドシート",
+      "AI活用",
+      "データ分析",
+      "売上予測"
+    ]
+  },
+  {
+    "id": "art146-os-backup-strategy-cloud-local",
+    "article_num": 146,
+    "cat_num": 10,
+    "category": "システム管理・OS設定・メンテナンス",
+    "task_topic": "第146回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#10: システム管理・OS設定・メンテナンス）：データの「命綱」を作るバックアップ戦略。外付けHDDやクラウドストレージを活用し、Windows/MacのPCとiPhone/Androidのスマホで、いかにして「写真・重要書類・アプリデータ」を重複なく、かつ自動で安全に保護するかをOS別に比較する実例｜Windows・macOS・iOS・Android",
+    "title": "データの「命綱」を作るバックアップ戦略：外付けHDDやクラウドを活用した4 OSの最適運用術｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "バックアップ",
+      "データ管理",
+      "ストレージ",
+      "クラウド同期"
+    ]
   }
 ]
