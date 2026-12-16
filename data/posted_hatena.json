@@ -166,5 +166,12 @@
     "title": "初心者向けMarkdownメモの書き方と全端末同期・プレビュー実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art24_markdown_editor_sync_beginners.md",
     "posted_at": "2026-12-15T14:02:52.696321+09:00"
+  },
+  {
+    "article_id": "art25-qr-code-short-url-share",
+    "article_num": 25,
+    "title": "QRコード作成・読み取りとPC〜スマホ間のURL即時共有実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art25_qr_code_short_url_share.md",
+    "posted_at": "2026-12-16T12:43:00.246501+09:00"
   }
 ]
