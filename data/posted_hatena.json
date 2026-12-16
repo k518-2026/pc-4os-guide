@@ -173,5 +173,12 @@
     "title": "QRコード作成・読み取りとPC〜スマホ間のURL即時共有実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art25_qr_code_short_url_share.md",
     "posted_at": "2026-12-16T12:43:00.246501+09:00"
+  },
+  {
+    "article_id": "art26-ai-chat-history-prompt-sync",
+    "article_num": 26,
+    "title": "生成AI（ChatGPT/Gemini）をPCとスマホで連携・履歴活用する実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art26_ai_chat_history_prompt_sync.md",
+    "posted_at": "2026-12-17T08:02:31.603963+09:00"
   }
 ]
