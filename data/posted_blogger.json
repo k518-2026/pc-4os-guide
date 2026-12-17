@@ -180,5 +180,12 @@
     "title": "生成AI（ChatGPT/Gemini）をPCとスマホで連携・履歴活用する実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art26_ai_chat_history_prompt_sync.md",
     "posted_at": "2026-12-17T06:22:23.592025+09:00"
+  },
+  {
+    "article_id": "art27-os-update-stuck-recovery",
+    "article_num": 27,
+    "title": "OSアップデートが終わらない・失敗するときの安全な対処手順｜Windows・macOS・iOS・Android の比較ガイド",
+    "md_path": "content/2026-11-23_art27_os_update_stuck_recovery.md",
+    "posted_at": "2026-12-18T00:21:07.994310+09:00"
   }
 ]
