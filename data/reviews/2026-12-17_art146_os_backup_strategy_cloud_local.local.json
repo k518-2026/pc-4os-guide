@@ -1,0 +1,25 @@
+{
+  "work_id": "art146-os-backup-strategy-cloud-local",
+  "model": "shosetsu-qat:latest",
+  "chunks": 4,
+  "applied": [
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "ストレージ センサーが動かない",
+      "fix": "ストレージセンサーが動かない",
+      "reason": "不要なスペースが含まれているため。"
+    }
+  ],
+  "rejected": [
+    {
+      "chunk": 2,
+      "category": "中国語・英字の混入",
+      "original": "`File Explorer Workflow` サービス",
+      "fix": "Storage Sense サービス",
+      "reason": "Windowsのストレージセンサー機能に対応する正しい名称は「Storage Sense」であるため。",
+      "why": "記号（| ** # 「」 など）が変わる"
+    }
+  ],
+  "seconds": 13
+}

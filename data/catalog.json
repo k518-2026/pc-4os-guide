@@ -1960,5 +1960,47 @@
       "ストレージ",
       "クラウド同期"
     ]
+  },
+  {
+    "id": "art147-vpn-setup-remote-access",
+    "article_num": 147,
+    "cat_num": 11,
+    "category": "ネットワーク・サーバー・インフラ構築",
+    "task_topic": "第147回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#11: ネットワーク・サーバー・インフラ構築）：外出先から自宅や社内ネットワークへ安全にアクセスするための「VPN」接続と、公共Wi-Fiを利用する際のセキュリティ対策を4 OSで実践比較。各OSでのアプリ設定の違いや、接続の安定性、速度への影響を検証し、テレワークや移動中の安全なネット環境構築術を紹介｜Windows・macOS・iOS・Android",
+    "title": "外出先から自宅へ安全に！VPN接続と公共Wi-Fi活用術を4 OSで比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "VPN",
+      "ネットワークセキュリティ",
+      "テレワーク",
+      "公共Wi-Fi"
+    ]
+  },
+  {
+    "id": "art148-two-factor-authentication-otp-workflow",
+    "article_num": 148,
+    "cat_num": 12,
+    "category": "セキュリティ・プライバシー対策",
+    "task_topic": "第148回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#12: セキュリティ・プライバシー対策）：二段階認証（2FA）とワンタイムパスワード（OTP）の運用比較。PCでのログイン管理と、スマホアプリ（Google Authenticator等）やSMSを用いた認証フローを4 OSで実例比較し、利便性と安全性のバランスを最適化するデバイス連携術｜Windows・macOS・iOS・Android",
+    "title": "第148回｜二段階認証（2FA）とワンタイムパスワードの運用比較：PCログインとスマホアプリでの認証フローを4 OSで実践｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "セキュリティ",
+      "プライバシー対策",
+      "二段階認証",
+      "TOTP"
+    ]
+  },
+  {
+    "id": "art149-multidevice-file-recovery-and-sync",
+    "article_num": 149,
+    "cat_num": 13,
+    "category": "ファイル管理・バックアップ・データ復旧",
+    "task_topic": "第149回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#13: ファイル管理・バックアップ・データ復旧）：誤削除や故障に備える「ファイル復元」と「ストレージ整理」の実践。PCでゴミ箱から消えたデータの救出や外付けドライブの管理を行い、スマホではクラウド連携による容量不足解消と自動同期設定を4 OSで比較し、大切なデータを守るためのOS別最適ワークフローを紹介｜Windows・macOS・iOS・Android",
+    "title": "第149回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#13: ファイル管理・バックアップ・データ復旧）：誤削除や故障に備える「ファイル復元」と「ストレージ整理」の実践。PCでゴミ箱から消えたデータの救出や外付けドライブの管理を行い、スマホではクラウド連携による容量不足解消と自動同期設定を4 OSで比較し、大切なデータを守るためのOS別最適ワークフローを紹介｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "ファイル復元",
+      "データバックアップ",
+      "ストレージ管理",
+      "クラウド同期"
+    ]
   }
 ]
