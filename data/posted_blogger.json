@@ -187,5 +187,12 @@
     "title": "OSアップデートが終わらない・失敗するときの安全な対処手順｜Windows・macOS・iOS・Android の比較ガイド",
     "md_path": "content/2026-11-23_art27_os_update_stuck_recovery.md",
     "posted_at": "2026-12-18T00:21:07.994310+09:00"
+  },
+  {
+    "article_id": "art28-wifi-slow-disconnect-fix",
+    "article_num": 28,
+    "title": "Wi-Fiが遅い・突然切れる原因の切り分けと改善チェック実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art28_wifi_slow_disconnect_fix.md",
+    "posted_at": "2026-12-19T00:17:50.938528+09:00"
   }
 ]
