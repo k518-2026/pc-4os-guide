@@ -2002,5 +2002,47 @@
       "ストレージ管理",
       "クラウド同期"
     ]
+  },
+  {
+    "id": "art150-smart-home-iot-device-management",
+    "article_num": 150,
+    "cat_num": 14,
+    "category": "ハードウェア・周辺機器・IoT連携",
+    "task_topic": "第150回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#14: ハードウェア・周辺機器・IoT連携）：スマート家電やセンサーを活用した「家事の自動化」の実践。PCでIFTTTやSmartThings等のオートメーションルールを詳細に設計し、スマホアプリからワンタップで実行したり、外出先からの通知を受け取ったりするデバイス連携術とOS別のUI操作性を比較｜Windows・macOS・iOS・Android",
+    "title": "第150回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#14: ハードウェア・周辺機器・IoT連携）：スマート家電やセンサーを活用した「家事の自動化」の実践。PCでIFTTTやSmartThings等のオートメーションルールを詳細に設計し、スマホアプリからワンタップで実行したり、外出先からの通知を受け取ったりするデバイス連携術とOS別のUI操作性を比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "IoT",
+      "スマートホーム",
+      "IFTTT",
+      "SmartThings"
+    ]
+  },
+  {
+    "id": "art151-gaming-cross-platform-streaming",
+    "article_num": 151,
+    "cat_num": 15,
+    "category": "エンターテインメント・趣味",
+    "task_topic": "第151回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#15: エンターテインメント・趣味）：ゲーム配信とマルチプレイにおける「視聴・操作・実況」の役割分担。PCで高画質なゲーム実況や録画を行い、スマホをサブモニターやチャット監視、あるいは別端末での同時プレイ用として活用するデバイス連携術の実例比較｜Windows・macOS・iOS・Android",
+    "title": "第151回｜ゲーム配信とマルチプレイにおける「視聴・操作・実況」の役割分担。PCで高画質なゲーム実況や録画を行い、スマホをサブモニターやチャット監視、あるいは別端末での同時プレイ用として活用するデバイス連携術の実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "ゲーム配信",
+      "マルチプレイ",
+      "副画面",
+      "実況"
+    ]
+  },
+  {
+    "id": "art152-multilingual-language-learning-workflow",
+    "article_num": 152,
+    "cat_num": 16,
+    "category": "学習・教育・自己啓発",
+    "task_topic": "第152回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#16: 学習・教育・自己啓発）：語学学習における「インプット・アウトプット」の分業術。PCで長文読解やシャドーイングの練習を行い、スマホアプリで隙間時間の単語暗記や音声リスニングを連携させるOS別最適ワークフロー比較｜Windows・macOS・iOS・Android",
+    "title": "第152回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#16: 学習・教育・自己啓発）：語学学習における「インプット・アウトプット」の分業術。PCで長文読解やシャドーイングの練習を行い、スマホアプリで隙間時間の単語暗記や音声リスニングを連携させるOS別最適ワークフロー比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "語学学習",
+      "マルチデバイス",
+      "インプットアウトプット",
+      "単語帳アプリ"
+    ]
   }
 ]
