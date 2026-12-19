@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第149回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#13: ファイル管理・バックアップ・データ復旧）：誤削除や故障に備える「ファイル復元」と「ストレージ整理」の実践 | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#149｜分類13: ファイル管理・バックアップ・データ復旧</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-19</small></p>
+      <img class="eyecatch" src="../images/2026-12-19_art149_multidevice_file_recovery_and_sync.png" alt="第149回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#13: ファイル管理・バックアップ・データ復旧）：誤削除や故障に備える「ファイル復元」と「ストレージ整理」の実践">
+      <h1>第149回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#13: ファイル管理・バックアップ・データ復旧）：誤削除や故障に備える「ファイル復元」と「ストレージ整理」の実践</h1>
+<p>「大切な写真や仕事の資料を、うっかりゴミ箱から消してしまった……」「スマホの容量がいっぱいで、新しいアプリもダウンロードできない！」</p>
+<p>このようなトラブルは、どのOSを使っていても起こりうる切実な悩みです。特にデータ消失のリスクは、SDカードの物理的な破損やスマートフォンの故障など、予期せぬタイミングでやってきます。</p>
+<p>本記事では、主要な4つのOS（Windows / macOS / iOS / Android）において、<strong>「データを守るためのバックアップ」と「消えたデータを救出する復元」、そして「快適な動作を保つためのストレージ整理」の最適ワークフロー</strong>を徹底比較します。各OSの標準機能を正しく使いこなし、大切な資産を守るための実践的な知識を身につけましょう。</p>
+<h2>4OS比較早見表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">OS</th>
+<th style="text-align: left;">主なバックアップ機能</th>
+<th style="text-align: left;">ストレージ管理の要点</th>
+<th style="text-align: left;">データ復元の主な手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows 11</strong></td>
+<td style="text-align: left;">ファイル履歴（外付けドライブ推奨）</td>
+<td style="text-align: left;">ストレージセンサーによる自動掃除</td>
+<td style="text-align: left;">ゴミ箱からの復元 / ファイル履歴</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS</strong></td>
+<td style="text-align: left;">Time Machine</td>
+<td style="text-align: left;">Macのストレージを最適化（iCloud連携）</td>
+<td style="text-align: left;">最近削除した項目 / Time Machine</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>iOS</strong></td>
+<td style="text-align: left;">iCloudバックアップ</td>
+<td style="text-align: left;">写真の最適化 / Filesアプリでの外部接続</td>
+<td style="text-align: left;">最近削除した項目（30日間保持）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android</strong></td>
+<td style="text-align: left;">Google ドライブ / Google フォト</td>
+<td style="text-align: left;">Files by Google による整理</td>
+<td style="text-align: left;">Google フォトのゴミ箱（60日間保持）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windowsは、自由度の高いファイル管理と強力なバックアップ機能が特徴です。特に「ファイル履歴」を正しく設定することで、過去の特定の時点の状態へ戻すことが可能です。</p>
+<h3>ファイル復元・保護機能</h3>
+<ul>
+<li><strong>ゴミ箱からの復元手順</strong>: <ol>
+<li>[エクスプローラー]を開き、左ナビゲーションから[ゴミ箱]を選択します。</li>
+<li>復元したいファイルを右クリックし、[復元]を選択すると元の場所に戻ります。</li>
+</ol>
+</li>
+<li><strong>「ファイル履歴」によるバックアップ（標準機能）</strong>:<ol>
+<li>[設定] &gt; [システム] &gt; [ストレージ] &gt; [ストレージの高度な設定] &gt; [ディスクとボリューム]から外付けドライブを確認します。</li>
+<li>[コントロールパネル] &gt; [ファイル履歴の設定]を開き、バックアップに使用する外付けドライブを選択して有効化します。これにより、ファイルの変更履歴が自動で保存されます。</li>
+</ol>
+</li>
+</ul>
+<h3>ストレージ管理・外付けドライブ</h3>
+<ul>
+<li><strong>「ストレージセンサー」の活用</strong>: <br />
+    [設定] &gt; [システム] &gt; [ストレージ] から「ストレージセンサー」をオンにします。これにより、一時ファイルやゴミ箱の内容をOSが自動で定期的に削除してくれます。</li>
+<li><strong>外付けドライブの接続確認</strong>: <br />
+    新しいドライブを接続した際、認識されない場合は[ディスク管理]を開き、ドライブ文字（D:やE:など）が正しく割り当てられているか確認します。</li>
+</ul>
+<h3>標準機能の制限事項</h3>
+<p>ゴミ箱を空にした後のデータについては、<strong>Windows標準機能のみでは復元できません。</strong> この場合の救出には、サードパーティ製のデータ復旧ソフトの導入が必要となります。</p>
+<h3>トラブルシューティング（Windows 11）</h3>
+<ol>
+<li><strong>外付けドライブが認識されない</strong>: [ディスク管理]を開き、ドライブに文字が割り当てられていない場合は「変更」から適当なアルファベットを割り当てます。</li>
+<li><strong>ファイル履歴のバックアップが開始されない</strong>: ドライブが正しく接続されているか、またバックアップ先ドライブに十分な空き容量があるかを確認してください。</li>
+<li><strong>「ストレージセンサー」が動作しない</strong>: 設定アプリから一度オフにし、再度オンに切り替えてみてください。</li>
+</ol>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>macOSは、Time Machineを中心とした非常にシームレスなバックアップ体験を提供しています。また、iCloudとの親和性が高く、ストレージの節約も自動化されやすいのが特徴です。</p>
+<h3>ファイル復元・保護機能</h3>
+<ul>
+<li><strong>Time Machineを使用した復元</strong>: <ol>
+<li>[システム設定] &gt; [一般] &gt; [Time Machine] からバックアップ先を確認します。</li>
+<li>Finderで復元したいフォルダに移動し、メニューバーのTime Machineアイコンから「Time Machineをブラウズ」を選択。過去の時点を選んで[復元]をクリックします。</li>
+</ol>
+</li>
+<li><strong>「最近削除した項目」からの復元</strong>: <br />
+    iCloud DriveやFinder上のゴミ箱内にある「最近削除した項目」から、誤って消したファイルを右クリックで復元できます。</li>
+</ul>
+<h3>ストレージ管理・外付けドライブ</h3>
+<ul>
+<li><strong>「Macのストレージを最適化」機能</strong>: <br />
+    [システム設定] &gt; [一般] &gt; [ストレージ] を確認します。「iCloudに保存」を選択すると、使用頻度の低いファイルが自動的にクラウドへ移動し、ローカル容量を節約します。</li>
+<li><strong>外付けドライブの接続とフォーマット</strong>: <br />
+    認識しない場合は[ディスクユーティリティ]を開き、正しい形式（APFSやExFATなど）でフォーマットされているか確認します。</li>
+</ul>
+<h3>標準機能の制限事項</h3>
+<p>Time Machineバックアップを取っていない状態でゴミ箱を空にした場合、<strong>標準機能のみではデータの復元は不可です。</strong></p>
+<h3>トラブルシューティング（macOS）</h3>
+<ol>
+<li><strong>Time Machineのバックアップが止まる</strong>: バックアップ先のディスク容量不足、またはケーブルの接触不良を疑ってください。</li>
+<li><strong>外付けドライブが読み取り専用になる</strong>: Windowsで使っていたNTFS形式のまま接続している可能性があります。Macで書き込むにはExFAT等への再フォーマットが必要です。</li>
+<li><strong>iCloudストレージがいっぱいな場合の通知対応</strong>: 不要な大容量ファイルを削除するか、有料プランへのアップグレードを検討してください。</li>
+</ol>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>iOSは「自動化」が基本です。ユーザーが意識しなくてもバックアップが行われる仕組みですが、ストレージ不足の際は手動での最適化操作も重要になります。</p>
+<h3>ファイル復元・保護機能</h3>
+<ul>
+<li><strong>「最近削除した項目」からの写真・動画の復元</strong>: <br />
+    [写真アプリ] &gt; [アルバム]タブの一番下にある「最近削除した項目」から、削除した写真を選択して[回復]を押します。</li>
+<li><strong>iCloudバックアップの確認</strong>: <br />
+    [設定] &gt; [ユーザー名] &gt; [iCloud] &gt; [iCloudバックアップ] から、最新のバックアップ日時を確認できます。</li>
+</ul>
+<h3>ストレージ管理・クラウド連携</h3>
+<ul>
+<li><strong>「iPhoneストレージを最適化」機能</strong>: <br />
+    [設定] &gt; [写真] &gt; 「iPhoneのストレージを最適化」をオンにします。これにより、高画質な写真はiCloudに保存され、端末には低解像度のプレビューのみが保持されます。</li>
+<li><strong>外部ストレージへの接続とファイル操作</strong>: <br />
+    Lightning/USB-C端子に対応した外付けドライブを接続し、「ファイル」アプリから直接データを移動・管理できます。</li>
+</ul>
+<h3>標準機能の制限事項</h3>
+<p>iOSではAndroidのように「特定のフォルダを常時クラウドと同期する」といった自由な設定はできません。基本的にはiCloud Driveへの手動移動、または個別のアプリ内での同期となります。</p>
+<h3>トラブルシューティング（iOS）</h3>
+<ol>
+<li><strong>iCloudバックアップが完了しない</strong>: Wi-Fiに接続されているか、電源が接続されているかを確認してください。</li>
+<li><strong>外付けストレージが認識されない</strong>: 端子の電力不足の可能性があります。給電機能付きのハブを使用するか、対応しているファイルシステム（FAT32/ExFAT等）か確認してください。</li>
+<li><strong>「最近削除した項目」に写真が出てこない</strong>: 削除から30日が経過すると自動で消去されます。</li>
+</ol>
+<hr />
+<h2>4. Android (Pixel / Galaxy 等）での実例手順</h2>
+<p>AndroidはGoogleのクラウドサービスと深く統合されています。特に「Files by Google」アプリを活用することで、スマートなストレージ管理が可能です。</p>
+<h3>ファイル復元・保護機能</h3>
+<ul>
+<li><strong>Google フォトの「ゴミ箱」からの復元</strong>: <br />
+    [Google フォト]アプリを開き、左上のメニューから[ゴミ箱]を選択。削除した写真は60日間保持されるため、そこから復元可能です。</li>
+<li><strong>Google ドライブによるバックアップ設定の確認</strong>: <br />
+    [設定] &gt; [Google] &gt; [バックアップ] から、システムデータの同期状態を確認できます。</li>
+</ul>
+<h3>ストレージ管理・クラウド連携</h3>
+<ul>
+<li><strong>「Files by Google」アプリを使用した整理</strong>: <br />
+    この公式アプリを開き、「クリーン」タブをタップすると、重複ファイルや不要なキャッシュを自動で検出し、一括削除を提案してくれます。</li>
+<li><strong>パソコンとのファイル転送</strong>: <br />
+    USBでPCと接続した際、通知欄から「ファイル転送（MTP）」モードを選択することで、エクスプローラーから直接ファイルを操作できます。</li>
+</ul>
+<h3>標準機能の制限事項</h3>
+<p>機種によっては独自のバックアップツールがある場合もありますが、基本的にはGoogleアカウントを軸としたクラウド連携が標準となります。</p>
+<h3>トラブルシューティング（Android）</h3>
+<ol>
+<li><strong>PCと接続してもファイルが見られない</strong>: 通知欄のUSB接続設定が「充電のみ」になっていないか確認し、「ファイル転送」に変更してください。</li>
+<li><strong>ストレージ容量不足の警告が消えない</strong>: [設定] &gt; [ストレージ] から、キャッシュを占有しているアプリを特定して削除してください。</li>
+<li><strong>Google フォトの同期が止まる</strong>: モバイルデータ通信での制限がかかっていないか、またはWi-Fi環境下で実行されているか確認してください。</li>
+</ol>
+<hr />
+<h2>比較まとめ：OS別最適ワークフロー一覧表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">カテゴリ</th>
+<th style="text-align: left;">Windows 推奨手法</th>
+<th style="text-align: left;">macOS 推奨手法</th>
+<th style="text-align: left;">iOS 推奨手法</th>
+<th style="text-align: left;">Android 推奨手法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>バックアップ</strong></td>
+<td style="text-align: left;">ファイル履歴（外付け）</td>
+<td style="text-align: left;">Time Machine</td>
+<td style="text-align: left;">iCloud バックアップ</td>
+<td style="text-align: left;">Google ドライブ / フォト</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ストレージ節約</strong></td>
+<td style="text-align: left;">ストレージセンサー</td>
+<td style="text-align: left;">Macのストレージを最適化</td>
+<td style="text-align: left;">写真の最適化機能</td>
+<td style="text-align: left;">Files by Google</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>データ復元への備え</strong></td>
+<td style="text-align: left;">ゴミ箱を空にしない</td>
+<td style="text-align: left;">最近削除した項目を活用</td>
+<td style="text-align: left;">30日以内のゴミ箱活用</td>
+<td style="text-align: left;">60日以内のフォトゴミ箱</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>今回の比較から分かる通り、各OSにはそれぞれの「守り」と「整理」の最適解があります。</p>
+<ul>
+<li><strong>PCユーザー</strong>は、Windowsなら「ファイル履歴」、Macなら「Time Machine」を外付けドライブと組み合わせて常時稼働させるのが最も安全です。</li>
+<li><strong>スマホユーザー</strong>は、iCloudやGoogleフォトなどのクラウド連携を最大限に活用し、「端末の容量不足＝データの喪失リスク」にならないよう、自動最適化機能をオンにしておくことが重要です。</li>
+</ul>
+<p><strong>「いざという時のための備え」として以下の導入も検討しましょう：</strong><br />
+1.  <strong>外付けHDD/SSD</strong>: 物理的なバックアップは依然として最も確実な手段の一つです。特に高速な外付けSSDを併用すると、大容量の動画編集などもスムーズになります。<br />
+2.  <strong>クラウドバックアップ</strong>: 外出先でのデータ消失を防ぐため、Google DriveやiCloudなどの有料プランで常に同期状態を保つのが現代のスタンダードです。<br />
+3.  <strong>データ復旧ソフト</strong>: 万が一、ゴミ箱からも消えてしまった場合の最終手段として、信頼できるサードパーティ製の復元ツールを一つ持っておくのも賢い選択です。</p>
+<p>OSごとの特性を正しく理解し、自分に合ったバックアップ体制を構築することで、大切なデータを守りながらストレスのないデジタルライフを実現しましょう。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows]</strong> <a href="https://support.microsoft.com/ja-jp/windows/windows-%E3%81%A7-pc-%E3%82%92%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E3%81%8A%E3%82%88%E3%81%B3%E5%BE%A9%E5%85%83%E3%81%99%E3%82%8B-352091d2-bb9d-3ea3-ed18-52ef2b88cbef">Windows で PC をバックアップおよび復元する - Microsoft サポート</a></li>
+<li><strong>[macOS]</strong> <a href="https://support.apple.com/ja-jp/104984">Time MachineでMacをバックアップする - Apple サポート (日本)</a></li>
+<li><strong>[iOS]</strong> <a href="https://support.apple.com/ja-jp/guide/iphone/iph95baac91f/ios">iPhoneに外部ストレージデバイスを接続する - Apple サポート (日本)</a></li>
+<li><strong>[Android]</strong> <a href="https://support.google.com/android/answer/9064445?hl=ja">パソコンと Android デバイス間でファイルを転送する - Android ヘルプ</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>
