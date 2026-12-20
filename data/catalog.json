@@ -2044,5 +2044,47 @@
       "インプットアウトプット",
       "単語帳アプリ"
     ]
+  },
+  {
+    "id": "art153-e-tax-and-insurance-management",
+    "article_num": 153,
+    "cat_num": 17,
+    "category": "生活・行政手続き・家計・資産管理",
+    "task_topic": "第153回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#17: 生活・行政手続き・家計・資産管理）：電子申告や保険証の確認など「公的なデジタル手続き」における、PCでの複雑な入力とスマホでの本人確認・電子署名連携をスムーズに行うためのOS別最適ワークフロー比較｜Windows・macOS・iOS・Android",
+    "title": "第153回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#17: 生活・行政手続き・家計・資産管理）：電子申告や保険証の確認など「公的なデジタル手続き」における、PCでの複雑な入力とスマホでの本人確認・電子署名連携をスムーズに行うためのOS別最適ワークフロー比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "確定申告",
+      "マイナンバーカード",
+      "電子署名",
+      "公的サービス"
+    ]
+  },
+  {
+    "id": "art154-shared-office-task-automation",
+    "article_num": 154,
+    "cat_num": 1,
+    "category": "文書作成・オフィス業務・事務作業",
+    "task_topic": "第154回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#1: 文書作成・オフィス業務・事務作業）：共同編集とコメント機能を用いた「動的な議事録作成」の実践。Google ドキュメントや Microsoft 365 を活用し、PCで構造的な文章を打ち込みながら、スマホで参加者がリアルタイムに修正指示や付箋（コメント）を入れるスムーズな連携術を4 OSで比較｜Windows・macOS・iOS・Android",
+    "title": "第154回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#1: 文書作成・オフィス業務・事務作業）：共同編集とコメント機能を用いた「動的な議事録作成」の実践。Google ドキュメントや Microsoft 365 を活用し、PCで構造的な文章を打ち込みながら、スマホで参加者がリアルタイムに修正指示や付箋（コメント）を入れるスムーズな連携術を4 OSで比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "共同編集",
+      "議事録作成",
+      "Googleドキュメント",
+      "Microsoft 365"
+    ]
+  },
+  {
+    "id": "art155-real-time-team-chat-notifications",
+    "article_num": 155,
+    "cat_num": 2,
+    "category": "コミュニケーション・情報共有",
+    "task_topic": "第155回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#2: コミュニケーション・情報共有）：チームチャットにおける「通知の最適化」と「クイックレスポンス」の実践。SlackやDiscord等のツールを用い、PCでは集中を妨げない通知設定やスレッド管理を行い、スマホでは緊急連絡を見逃さないプッシュ通知や音声入力での返信を行うOS別の使い分けと連携術｜Windows・macOS・iOS・Android",
+    "title": "第155回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#2: コミュニケーション・情報共有）：チームチャットにおける「通知の最適化」と「クイックレスポンス」の実践。SlackやDiscord等のツールを用い、PCでは集中を妨げない通知設定やスレッド管理を行い、スマホでは緊急連絡を見逃さないプッシュ通知や音声入力での返信を行うOS別の使い分けと連携術｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "チームチャット",
+      "Slack",
+      "Discord",
+      "通知設定"
+    ]
   }
 ]

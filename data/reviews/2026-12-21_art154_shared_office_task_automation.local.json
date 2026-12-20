@@ -1,0 +1,25 @@
+{
+  "work_id": "art154-shared-office-task-automation",
+  "model": "shosetsu-qat:latest",
+  "chunks": 3,
+  "applied": [
+    {
+      "chunk": 1,
+      "category": "誤字・脱字",
+      "original": "「リンクを知っている全員がcan edit（編集可）」を選択し、URLをコピーまたはチームに送信します。",
+      "fix": "「リンクを知っている全員が編集可能」を選択し、URLをコピーまたはチームに送信します。",
+      "reason": "英語の混入を日本語に修正。"
+    }
+  ],
+  "rejected": [
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "Google ドキュメントまたはWordアプリを開きます。",
+      "fix": "Google ドキュメントまたはWordアプリを開きます。",
+      "reason": "修正の必要はありませんが、文脈上「Word」と「Google ドキュメント」を並列させる場合は、名称の揺れを防ぐため統一感を意識しますが、今回は原文通りで問題ありません。",
+      "why": "変わっていない"
+    }
+  ],
+  "seconds": 15
+}
