@@ -208,5 +208,12 @@
     "title": "ZIPファイルの圧縮・解凍と文字化け・開けない時の解決実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art30_zip_unzip_mojibake_password.md",
     "posted_at": "2026-12-20T23:30:56.079153+09:00"
+  },
+  {
+    "article_id": "art31-dual-monitor-external-display",
+    "article_num": 31,
+    "title": "外部モニター・サブディスプレイ接続の設定と映らない・解像度ズレ対処｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art31_dual_monitor_external_display.md",
+    "posted_at": "2026-12-22T02:53:28.541359+09:00"
   }
 ]
