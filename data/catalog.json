@@ -2128,5 +2128,47 @@
       "字幕作成",
       "音声認識"
     ]
+  },
+  {
+    "id": "art159-3d-cad-collaborative-design-review",
+    "article_num": 159,
+    "cat_num": 6,
+    "category": "3D・CAD・ものづくり",
+    "task_topic": "第159回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#6: 3D・CAD・ものづくり）：3Dモデリングデータの「設計レビュー」と「フィードバック」の連携術。PCで詳細なCAD操作を行い、スマホやタブレットでクライアントやチームメンバーとリアルタイムに形状を共有し、視覚的な意見交換を行うためのOS別最適ワークフロー比較｜Windows・macOS・iOS・Android",
+    "title": "3Dモデリングデータの「設計レビュー」と「フィードバック」の連携術。PCで詳細なCAD操作を行い、スマホやタブレットでクライアントやチームメンバーとリアルタイムに形状を共有し、視覚的な意見交換を行うためのOS別最適ワークフロー比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "3D CAD",
+      "モデリング",
+      "設計レビュー",
+      "フィードバック"
+    ]
+  },
+  {
+    "id": "art160-git-workflow-pc-mobile-comparison",
+    "article_num": 160,
+    "cat_num": 7,
+    "category": "プログラミング・ソフトウェア開発",
+    "task_topic": "第160回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#7: プログラミング・ソフトウェア開発）：Gitを用いた「バージョン管理とコードレビュー」におけるマルチデバイス活用術。PCでブランチ作成やコンフリクト解消などの重い操作を行い、スマホアプリやWebインターフェースでプルリクエストの確認や簡易的なコミットを行う実例比較｜Windows・macOS・iOS・Android",
+    "title": "第160回｜Gitを使ったバージョン管理とコードレビューのマルチデバイス活用術：PCでの重い操作とスマホでのクイック確認を使い分ける実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "プログラミング",
+      "ソフトウェア開発",
+      "Git",
+      "GitHub"
+    ]
+  },
+  {
+    "id": "art161-seo-content-planning-workflow",
+    "article_num": 161,
+    "cat_num": 8,
+    "category": "Web制作・ブログ・デジタルマーケティング",
+    "task_topic": "第161回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#8: Web制作・ブログ・デジタルマーケティング）：SEOコンテンツ制作における「キーワード選定・構成案作成」と「公開後のSNS拡散」の連携ワークフロー。PCでSEOツールを駆使した詳細なリサーチと構造化を行い、スマホでトレンドを素早くキャッチしてSNSへの投稿やリンクシェアを行うOS別の使い分け実例比較｜Windows・macOS・iOS・Android",
+    "title": "第161回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#8: Web制作・ブログ・デジタルマーケティング）：SEOコンテンツ制作における「キーワード選定・構成案作成」と「公開後のSNS拡散」の連携ワークフロー。PCでSEOツールを駆使した詳細なリサーチと構造化を行い、スマホでトレンドを素早くキャッチしてSNSへの投稿やリンクシェアを行うOS別の使い分け実例比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "Web制作",
+      "デジタルマーケティング",
+      "SEO",
+      "コンテンツ制作"
+    ]
   }
 ]

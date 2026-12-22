@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第160回｜Gitを使ったバージョン管理とコードレビューのマルチデバイス活用術：PCでの重い操作とスマホでのクイック確認を使い分ける実例比較｜Windows・macOS・iOS・Android | PC 4OS実例ガイド</title>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header.site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+  color: #fff;
+  padding: 2.2rem 1.25rem;
+}
+header.site-header .inner { max-width: 980px; margin: 0 auto; }
+header.site-header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+header.site-header p { margin: 0; opacity: 0.9; font-size: 0.96rem; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: #0369a1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #e2e8f0; }
+.card-body { padding: 1rem 1.1rem 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-title { font-size: 1.02rem; font-weight: 700; margin: 0; line-height: 1.45; }
+.card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+article.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+article.post img.eyecatch {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+article.post h1 { font-size: 1.65rem; line-height: 1.35; margin-top: 0; }
+article.post h2 {
+  font-size: 1.3rem;
+  margin-top: 2.1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+article.post h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+article.post table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+article.post th, article.post td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+article.post th { background: #f1f5f9; font-weight: 700; }
+article.post pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+article.post code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+article.post pre code { background: transparent; padding: 0; color: inherit; }
+article.post blockquote {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  border-radius: 0 8px 8px 0;
+}
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.filter-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.filter-field input[type="search"],
+.filter-field select {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid #767676;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.filter-field input[type="search"]:focus-visible,
+.filter-field select:focus-visible,
+.filter-actions button:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.filter-actions button {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+}
+.btn-primary:hover { background: #075985; }
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: #94a3b8;
+}
+.btn-secondary:hover { background: #e2e8f0; }
+.results-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.1rem;
+}
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.card[hidden],
+.empty-state[hidden] { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+@media (max-width: 720px) {
+  .filter-form { grid-template-columns: 1fr; }
+  .filter-actions { width: 100%; }
+  .filter-actions button { flex: 1; }
+}
+@media (max-width: 640px) {
+  article.post { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>PC 4OS実例ガイド</h1>
+      <p>Windows・macOS・iOS・Android の実践比較＆トラブル解決アーカイブ</p>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="../index.html">← 記事一覧へ戻る</a>
+    <article class="post">
+      <p><span class="badge">#160｜分類07: プログラミング・ソフトウェア開発</span> <small style="color:#64748b;margin-left:0.5rem;">2026-12-22</small></p>
+      <img class="eyecatch" src="../images/2026-12-22_art160_git_workflow_pc_mobile_comparison.png" alt="第160回｜Gitを使ったバージョン管理とコードレビューのマルチデバイス活用術：PCでの重い操作とスマホでのクイック確認を使い分ける実例比較｜Windows・macOS・iOS・Android">
+      <h1>第160回｜Gitを使ったバージョン管理とコードレビューのマルチデバイス活用術：PCでの重い操作とスマホでのクイック確認を使い分ける実例比較｜Windows・macOS・iOS・Android</h1>
+<p>「開発作業はPCの前でしかできない」と思っていませんか？</p>
+<p>モダンなソフトウェア開発において、効率を最大化する鍵は<strong>「デバイスの特性に応じたワークフローの切り分け」</strong>にあります。集中してコードを書くべき時間はデスクトップPC（Windows/macOS）で行い、移動中や会議の合間のわずかな隙間時間にはスマートフォン（iOS/Android）でレビューや進捗確認を行う。この使い分けをマスターするだけで、開発のスピードは劇的に向上します。</p>
+<p>本記事では、Gitを用いたバージョン管理とコードレビューにおいて、4つのOSをどのように使い分けるべきか、具体的な操作手順とともに徹底解説します。</p>
+<h2>4OS比較早見表</h2>
+<p>各デバイスにおけるGit操作の得意領域を一覧にまとめました。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">操作内容</th>
+<th style="text-align: left;">Windows / macOS (PC)</th>
+<th style="text-align: left;">iOS / Android (Mobile)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ブランチ作成</strong></td>
+<td style="text-align: left;">◎（コマンド/GUIで自由自在）</td>
+<td style="text-align: left;">△（アプリ内での限定的操作）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>コンフリクト解消</strong></td>
+<td style="text-align: left;">◎（VS Code等で視覚的に解決）</td>
+<td style="text-align: left;">×（標準機能では非対応）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>コードレビュー</strong></td>
+<td style="text-align: left;">〇（大画面で詳細なロジック確認）</td>
+<td style="text-align: left;">◎（隙間時間のクイック確認・承認）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ファイル編集</strong></td>
+<td style="text-align: left;">◎（IDE/エディタのフル機能）</td>
+<td style="text-align: left;">△（簡易的なテキスト修正のみ）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Windows 11 での実例手順</h2>
+<p>Windows環境では、強力なCLIツールとVS Codeを組み合わせた「重厚な開発」が中心となります。</p>
+<h3>ローカル環境でのブランチ管理</h3>
+<p>Git Bash または PowerShell を開き、プロジェクトのルートディレクトリで以下のコマンドを実行します。</p>
+<pre><code class="language-bash">git checkout -b feature/new-functionality
+</code></pre>
+<p>これにより、新しい機能を安全に切り分けた状態で作業を開始できます。</p>
+<h3>コンフリクト解消（VS Code活用）</h3>
+<p>マージやプルを行う際に競合が発生した場合、VS Codeの「ソース管理」パネルを使用します。<br />
+1. 競合が発生しているファイルを開く。<br />
+2. VS Codeが示す「現在の変更を取り込む」「入力側の変更を取り込む」などのボタンを視覚的に判断してクリック。<br />
+3. 修正後、ステージング（+ボタン）を行いコミットします。</p>
+<h3>Webベースの開発（github.dev）</h3>
+<p>環境構築が不要なクイックな修正が必要な場合、ブラウザでリポジトリを開き、キーボードの <code>.</code> （ピリオド）を押すと <strong>github.dev</strong> が起動します。これにより、ローカルにクローンすることなくブラウザ上でVS Codeに近い操作感でファイル編集が行えます。</p>
+<hr />
+<h2>2. macOS での実例手順</h2>
+<p>macOS環境では、ターミナルを駆使した「標準的な開発フロー」が非常にスムーズです。</p>
+<h3>ターミナルでの操作</h3>
+<p>標準の「ターミナル」または高機能な iTerm2 を使用します。Windowsと同様に <code>git checkout -b</code> 等のコマンドを使用しますが、macOS特有のショートカットやエイリアスを組み合わせることで、より高速なブランチ切り替えを実現できます。</p>
+<h3>コンフリクト解消（VS Code活用）</h3>
+<p>Windowsと同様に、VS Codeのソース管理パネルを利用します。macOSではトラックパッド操作との相性が良く、複雑なDiff（差分）の確認もスムーズに行えます。</p>
+<h3>Webベースの開発（github.dev）</h3>
+<p>ブラウザから <code>github.dev</code> を起動する手順はWindowsと共通です。リモートサーバーを介さずブラウザ上で動作するため、ネットワーク環境が不安定な場所でも簡易的なコード修正に役立ちます。</p>
+<p><strong>※PC共通の標準機能の制限事項</strong><br />
+*   <strong>モバイルとの同期遅延</strong>: ローカルリポジトリでの操作（Commit）は、<code>git push</code> を実行するまで他のデバイス（スマホ）には反映されません。<br />
+*   <strong>Webエディタの制約</strong>: <code>github.dev</code> はファイル編集のみが可能で、ビルドやテストの実行は不可です。それらを実行するには GitHub Codespaces 等の有料・外部サービスが必要です。</p>
+<hr />
+<h2>3. iOS（iPhone / iPad）での実例手順</h2>
+<p>iOSデバイスでは、GitHub Mobile 公式アプリを活用した「機動力の最大化」を狙います。</p>
+<h3>プルリクエスト（PR）のレビュー</h3>
+<ol>
+<li>GitHub Mobile アプリを開き、通知から該当するPRへ遷移します。</li>
+<li>「Files changed」タブをタップし、差分を確認します。</li>
+<li>気になる箇所をタップしてコメントを投稿するか、問題なければ「Approve」を押します。</li>
+</ol>
+<h3>簡易的なコミット</h3>
+<p>タイポ（打ち間違い）の修正など、1行程度の軽微な更新であれば、アプリ内の「Edit」機能から直接ファイルを編集し、その場でコミット・プッシュまで完結させることが可能です。</p>
+<hr />
+<h2>4. Android での実例手順</h2>
+<p>Androidデバイス（Pixel / Galaxy等）では、通知システムとIssue管理を密接に連携させます。</p>
+<h3>プッシュ通知の活用</h3>
+<p>GitHub Mobile アプリにより、リポジトリへのアクティビティ（PRの作成、Issueへの反応など）をリアルタイムで受信します。通知から直接内容へジャンプできるため、開発の「合間」を見逃しません。</p>
+<h3>Issueとの連携</h3>
+<p>モバイルアプリでIssueの内容を確認し、関連するPRへのフィードバックを送信します。特にプロジェクトマネジメント的な視点での確認（「このタスクは完了しましたか？」といった確認）において非常に強力です。</p>
+<p><strong>※モバイル共通の標準機能の制限事項</strong><br />
+*   <strong>複雑なコンフリクト解消</strong>: GitHub Mobileアプリでは、複雑なマージ競合（Conflict）を直接解決するUIは提供されていません。これらはPCでの操作が必要です。<br />
+*   <strong>大容量ファイルの扱い</strong>: 数十MBを超えるバイナリファイル等のアップロード・ダウンロードは、通信環境によっては不安定になる場合があります。</p>
+<hr />
+<h2>よくあるトラブルと解決チェックリスト</h2>
+<p>マルチデバイス運用で陥りやすいポイントをまとめました。</p>
+<h3>① 【共通】GitHub Mobileで「プッシュが失敗する」または「反映されない」</h3>
+<ul>
+<li><strong>原因</strong>: PC側での <code>git push</code> が完了していない、あるいはモバイルアプリのキャッシュが古い。</li>
+<li><strong>解決法</strong>: PC側で <code>git push</code> が成功しているか再確認してください。その後、モバイルアプリを一度再起動し、リポジトリの最新状態をプル（更新）します。</li>
+</ul>
+<h3>② 【Windows/macOS】github.dev でファイルが見つからない・編集できない</h3>
+<ul>
+<li><strong>原因</strong>: リポジトリがForkされていない、権限がない、あるいはブラウザのシークレットモード等でセッションが切れている。</li>
+<li><strong>解決法</strong>: ブラウザをリフレッシュし、GitHubに正しくログインしているか確認してください。また、正しいブランチが表示されているかチェックします。</li>
+</ul>
+<h3>③ 【iOS/Android】モバイルアプリで「コンフリクトが発生しています」と表示され操作できない</h3>
+<ul>
+<li><strong>原因</strong>: GitHub Mobileの標準機能では、マージ競合の自動解決や手動編集がサポートされていないため。</li>
+<li><strong>解決法</strong>: PC（Windows 11 / macOS）に接続し、VS Code等のツールを用いてコンフリクトを解消した後にPushを行ってください。</li>
+</ul>
+<hr />
+<h2>まとめ：快適なマルチOS環境を作るポイント</h2>
+<p>Gitを用いたマルチデバイス運用で最も重要なのは、<strong>「デバイスの得意不得意を正しく理解すること」</strong>です。</p>
+<ul>
+<li><strong>PC（Windows / macOS）</strong>: ブランチ作成、コンフリクト解消、ビルド・テスト実行など、<strong>「重い操作・集中作業」</strong>の拠点として活用する。</li>
+<li><strong>モバイル（iOS / Android）</strong>: PRレビュー、Issueへの反応、タイポ修正など、<strong>「軽い確認・クイックな承認」</strong>の拠点として活用する。</li>
+</ul>
+<p>この使い分けを徹底することで、開発のボトルネックを解消し、スムーズなワークフローを実現できます。</p>
+<p>さらに快適な環境を構築するためには、周辺機器やインフラの整備も重要です。<br />
+PCでの集中力を高めるなら、打鍵感の良い<strong>メカニカルキーボード</strong>や、コード全体を見渡せる<strong>ウルトラワイドモニター</strong>の導入が非常に効果的です。また、知識の蓄積には質の高い<strong>技術書</strong>を並行して読み込み、環境構築の手間を減らすために<strong>VPSやクラウドサービス（GitHub Codespaces等）</strong>を賢く活用することで、よりクリエイティブな開発に集中できるはずです。</p>
+<hr />
+<h2>参考文献・公式ドキュメント（一次情報ソース）</h2>
+<p>本記事の手順・仕様は以下の各OSおよびツールの公式ドキュメントに基づいています。OSアップデートによりメニュー名称や挙動が変わる場合があるため、最新仕様の確認にもご活用ください。</p>
+<ul>
+<li><strong>[Windows / macOS]</strong> <a href="https://docs.github.com/ja/codespaces/the-githubdev-web-based-editor">GitHubからの Web 用 VS Code の使用 (github.dev) - GitHubドキュメント</a></li>
+<li><strong>[共通]</strong> <a href="https://docs.github.com/ja/repositories/working-with-files/managing-files/editing-files">GitHub上でファイルを編集する - GitHubドキュメント</a></li>
+<li><strong>[iOS / Android]</strong> <a href="https://docs.github.com/ja/get-started/using-github/github-mobile">GitHub Mobile 公式ガイド - GitHubドキュメント</a></li>
+</ul>
+    </article>
+  </main>
+  <footer>Generated with Local Ollama (qwen3.5 / gemma4) &amp; Draw Things (FLUX.2 klein 4B)</footer>
+</body>
+</html>
