@@ -1,0 +1,33 @@
+{
+  "work_id": "art159-3d-cad-collaborative-design-review",
+  "model": "shosetsu-qat:latest",
+  "chunks": 4,
+  "applied": [
+    {
+      "chunk": 3,
+      "category": "誤字・脱字",
+      "original": "テクスチャをモデルに「埋め込み」て書き出す。",
+      "fix": "テクスチャをモデルに「埋め込んで」書き出す。",
+      "reason": "「埋め込み」＋「て」は不自然な日本語です。"
+    }
+  ],
+  "rejected": [
+    {
+      "chunk": 2,
+      "category": "誤字・脱字",
+      "original": "確認が必要です。",
+      "fix": "確認が必要です。",
+      "reason": "修正不要（元の文章が正しい）。",
+      "why": "変わっていない"
+    },
+    {
+      "chunk": 3,
+      "category": "誤字・脱字",
+      "original": "テクスチャをモデルに「埋め込み」て書き出す。",
+      "fix": "テクスチャをモデルに「埋め込み」て書き出す。",
+      "reason": "「埋め込み」の後の「て」が不要な、あるいは「埋め込んで」とするのが自然ですが、文脈から「埋め込んで」への修正を提案します。",
+      "why": "変わっていない"
+    }
+  ],
+  "seconds": 19
+}
