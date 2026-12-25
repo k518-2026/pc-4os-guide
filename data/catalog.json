@@ -2212,5 +2212,47 @@
       "SSH",
       "VPS"
     ]
+  },
+  {
+    "id": "art165-public-wifi-security-vpn-comparison",
+    "article_num": 165,
+    "cat_num": 12,
+    "category": "セキュリティ・プライバシー対策",
+    "task_topic": "第165回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#12: セキュリティ・プライバシー対策）：公共Wi-Fiやカフェでの「安全なネット接続」におけるVPNの導入と、各OSでの接続安定性・バッテリー消費・通信速度への影響を実測比較。外出先でも安心してWebサイト閲覧やリモートワークを行うためのOS別最適セキュリティ設定術｜Windows・macOS・iOS・Android",
+    "title": "第165回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#12: セキュリティ・プライバシー対策）：公共Wi-Fiやカフェでの「安全なネット接続」におけるVPNの導入と、各OSでの接続安定性・バッテリー消費・通信速度への影響を実測比較。外出先でも安心してWebサイト閲覧やリモートワークを行うためのOS別最適セキュリティ設定術｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "公共Wi-Fi",
+      "VPN",
+      "セキュリティ",
+      "プライバシー対策"
+    ]
+  },
+  {
+    "id": "art166-cross-platform-file-sync-management",
+    "article_num": 166,
+    "cat_num": 13,
+    "category": "ファイル管理・バックアップ・データ復旧",
+    "task_topic": "第166回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#13: ファイル管理・バックアップ・データ復旧）：『マルチデバイスでのファイル同期と整理』の実践。クラウドストレージ（Google Drive, OneDrive等）を活用し、PCで作成した資料をスマホで即座に開き、スマホで撮影した写真をPCで一括整理する際のOSごとの「自動同期の挙動」「操作感」「フォルダ構造の維持」の違いを徹底比較｜Windows・macOS・iOS・Android",
+    "title": "第166回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#13: ファイル管理・バックアップ・データ復旧）：『マルチデバイスでのファイル同期と整理』の実践。クラウドストレージ（Google Drive, OneDrive等）を活用し、PCで作成した資料をスマホで即座に開き、スマホで撮影した写真をPCで一括整理する際のOSごとの「自動同期の挙動」「操作感」「フォルダ構造の維持」の違いを徹底比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "クラウドストレージ",
+      "ファイル同期",
+      "Google Drive",
+      "OneDrive"
+    ]
+  },
+  {
+    "id": "art167-smart-home-dashboard-remote-control",
+    "article_num": 167,
+    "cat_num": 14,
+    "category": "ハードウェア・周辺機器・IoT連携",
+    "task_topic": "第167回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#14: ハードウェア・周辺機器・IoT連携）：スマートホームにおける「ダッシュボード構築と遠隔操作」の実践。PCブラウザや専用アプリで家中の照明・空調のオートメーションを詳細に設定し、スマホのウィジェットやショートカット機能を活用して外出先から一瞬で「おやすみモード」などを実行するデバイス連携術とOS別のUI操作性を比較｜Windows・macOS・iOS・Android",
+    "title": "第167回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#14: ハードウェア・周辺機器・IoT連携）：スマートホームにおける「ダッシュボード構築と遠隔操作」の実践。PCブラウザや専用アプリで家中の照明・空調のオートメーションを詳細に設定し、スマホのウィジェットやショートカット機能を活用して外出先から一瞬で「おやすみモード」などを実行するデバイス連携術とOS別のUI操作性を比較｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "スマートホーム",
+      "IoT連携",
+      "オートメーション",
+      "リモート操作"
+    ]
   }
 ]
