@@ -1,0 +1,16 @@
+{
+  "work_id": "art165-public-wifi-security-vpn-comparison",
+  "model": "shosetsu-qat:latest",
+  "chunks": 4,
+  "applied": [
+    {
+      "chunk": 1,
+      "category": "中国語・英字の混入",
+      "original": "低〜中（機種によりメニュー variar）",
+      "fix": "低〜中（機種によりメニューが異なる）",
+      "reason": "「variar」はスペイン語またはポルトガル語であり、日本語として不自然です。"
+    }
+  ],
+  "rejected": [],
+  "seconds": 10
+}
