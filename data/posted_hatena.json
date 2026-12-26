@@ -243,5 +243,12 @@
     "title": "写真・スクショから文字をコピー（OCR文字認識）する標準機能の実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art35_text_ocr_image_to_text.md",
     "posted_at": "2026-12-25T14:59:05.072478+09:00"
+  },
+  {
+    "article_id": "art36-web-meeting-mic-camera-trouble",
+    "article_num": 36,
+    "title": "Web会議（Zoom/Teams/Meet）でマイク・カメラが使えない時の解決実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art36_web_meeting_mic_camera_trouble.md",
+    "posted_at": "2026-12-26T14:49:40.356763+09:00"
   }
 ]
