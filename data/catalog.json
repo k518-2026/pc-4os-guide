@@ -2242,17 +2242,55 @@
     ]
   },
   {
-    "id": "art167-smart-home-dashboard-remote-control",
+    "id": "art167-topic-167",
     "article_num": 167,
     "cat_num": 14,
     "category": "ハードウェア・周辺機器・IoT連携",
-    "task_topic": "第167回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#14: ハードウェア・周辺機器・IoT連携）：スマートホームにおける「ダッシュボード構築と遠隔操作」の実践。PCブラウザや専用アプリで家中の照明・空調のオートメーションを詳細に設定し、スマホのウィジェットやショートカット機能を活用して外出先から一瞬で「おやすみモード」などを実行するデバイス連携術とOS別のUI操作性を比較｜Windows・macOS・iOS・Android",
-    "title": "第167回｜PC・スマホ作業を Windows・macOS・iOS・Android の4 OS で実例比較する初心者向けブログの新規記事テーマ（分類#14: ハードウェア・周辺機器・IoT連携）：スマートホームにおける「ダッシュボード構築と遠隔操作」の実践。PCブラウザや専用アプリで家中の照明・空調のオートメーションを詳細に設定し、スマホのウィジェットやショートカット機能を活用して外出先から一瞬で「おやすみモード」などを実行するデバイス連携術とOS別のUI操作性を比較｜Windows・macOS・iOS・Android",
+    "task_topic": "マウスとトラックパッドの速度やジェスチャーの調整",
+    "title": "マウスとトラックパッドの速度やジェスチャーの調整｜Windows・macOS・iOS・Android",
     "keywords": [
-      "スマートホーム",
-      "IoT連携",
-      "オートメーション",
-      "リモート操作"
+      "ハードウェア・周辺機器・IoT連携",
+      "4OS比較"
+    ],
+    "pool_topic": "マウスとトラックパッドの速度やジェスチャーの調整"
+  },
+  {
+    "id": "art168-topic-168",
+    "article_num": 168,
+    "cat_num": 15,
+    "category": "エンターテインメント・趣味",
+    "task_topic": "天体や植物を調べる標準カメラの画像検索",
+    "pool_topic": "天体や植物を調べる標準カメラの画像検索",
+    "title": "天体や植物を調べる標準カメラの画像検索｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "エンターテインメント・趣味",
+      "4OS比較"
+    ]
+  },
+  {
+    "id": "art169-topic-169",
+    "article_num": 169,
+    "cat_num": 16,
+    "category": "学習・教育・自己啓発",
+    "task_topic": "数式を手書きや入力で文書に入れる",
+    "pool_topic": "数式を手書きや入力で文書に入れる",
+    "title": "数式を手書きや入力で文書に入れる｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "学習・教育・自己啓発",
+      "4OS比較"
+    ]
+  },
+  {
+    "id": "art170-topic-170",
+    "article_num": 170,
+    "cat_num": 17,
+    "category": "生活・行政手続き・家計・資産管理",
+    "task_topic": "引っ越しで必要な住所変更の手続きを一覧にして管理する",
+    "pool_topic": "引っ越しで必要な住所変更の手続きを一覧にして管理する",
+    "title": "引っ越しで必要な住所変更の手続きを一覧にして管理する｜Windows・macOS・iOS・Android",
+    "keywords": [
+      "生活・行政手続き・家計・資産管理",
+      "4OS比較"
     ]
   }
 ]
