@@ -264,5 +264,12 @@
     "title": "写真の背景切り抜き・透過PNG作成を標準機能＆無料で行う実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art38_photo_background_remove_cutout.md",
     "posted_at": "2026-12-28T00:37:49.782721+09:00"
+  },
+  {
+    "article_id": "art39-audio-format-convert-mp3",
+    "article_num": 39,
+    "title": "音声ファイル（M4A/WAV/MP3）の変換と再生できない時の解決実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art39_audio_format_convert_mp3.md",
+    "posted_at": "2026-12-28T16:20:22.157010+09:00"
   }
 ]
