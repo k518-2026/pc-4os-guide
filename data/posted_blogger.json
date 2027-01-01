@@ -299,5 +299,12 @@
     "title": "表計算ソフトでグラフ作成＆スマホでの確認・修正実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art43_spreadsheet_graph_chart_mobile.md",
     "posted_at": "2027-01-01T01:43:00.826707+09:00"
+  },
+  {
+    "article_id": "art44-battery-health-power-saving",
+    "article_num": 44,
+    "title": "バッテリーの減りが早い原因特定と劣化を防ぐ充電設定の実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art44_battery_health_power_saving.md",
+    "posted_at": "2027-01-01T22:09:12.324888+09:00"
   }
 ]
