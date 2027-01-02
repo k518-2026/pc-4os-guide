@@ -306,5 +306,12 @@
     "title": "バッテリーの減りが早い原因特定と劣化を防ぐ充電設定の実例｜Windows・macOS・iOS・Android",
     "md_path": "content/2026-11-23_art44_battery_health_power_saving.md",
     "posted_at": "2027-01-01T21:46:02.968942+09:00"
+  },
+  {
+    "article_id": "art45-tethering-hotspot-connection-fix",
+    "article_num": 45,
+    "title": "スマホのテザリング（インターネット共有）接続手順と繋がらない時の解決実例｜Windows・macOS・iOS・Android",
+    "md_path": "content/2026-11-23_art45_tethering_hotspot_connection_fix.md",
+    "posted_at": "2027-01-02T15:05:07.585379+09:00"
   }
 ]
